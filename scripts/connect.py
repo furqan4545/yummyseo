@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Finds out how a site goes live, and copies its look for the blog.
-   connect.py example.com [--repo PATH] [--folder blog] [--template PAGE.html|URL] [--work undercut]
-Writes undercut/site.json and undercut/template.html. Changes nothing on the site or in the repo."""
+   connect.py example.com [--repo PATH] [--folder blog] [--template PAGE.html|URL] [--work yummyseo]
+Writes yummyseo/site.json and yummyseo/template.html. Changes nothing on the site or in the repo."""
 import argparse, html, json, os, re, subprocess, sys, urllib.parse
 import connection
 from blog import slugify
@@ -96,7 +96,7 @@ def make_template(t, page, domain, keep_host, clean=False):
     for p in (r"<title>.*?</title>", r'<meta\b[^>]*\bname=["\'](?:description|robots|googlebot|generator|keywords|author|twitter:[^"\']+)["\'][^>]*>', r'<meta\b[^>]*\bproperty=["\'](?:og|article):[^>]*>',
               r'<meta\b[^>]*\bname=["\']google-site-verification["\'][^>]*>(?:\s*<!--.*?-->)?', r'<link\b[^>]*\brel=["\'](?:canonical|alternate|prev|next)["\'][^>]*>', r'(?:<!--[^>]*-->\s*)?<script\b[^>]*application/ld\+json[^>]*>.*?</script>(?:\s*<!--\s*ld:end\s*-->)?'):
         hd = re.sub(p, "", hd, flags=re.S | re.I)
-    out = t[:h.start(2)] + re.sub(r"\n\s*\n+", "\n", hd.rstrip()) + "\n<!--undercut:head-->\n" + t[h.end(2):m.start(2)] + "\n<!--undercut:main-->\n" + t[m.end(2):]
+    out = t[:h.start(2)] + re.sub(r"\n\s*\n+", "\n", hd.rstrip()) + "\n<!--yummyseo:head-->\n" + t[h.end(2):m.start(2)] + "\n<!--yummyseo:main-->\n" + t[m.end(2):]
     return absolute(re.sub(r'\saria-current=["\']page["\']', "", out), page, domain, keep_host, clean)
 
 
@@ -118,10 +118,10 @@ def plain_template(site, t, domain):
     dark = "dark" in g(r'<meta[^>]+name=["\']color-scheme["\'][^>]+content=["\']([^"\']+)').split()[:1]
     return """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="%s">
-<!--undercut:head-->
+<!--yummyseo:head-->
 <style>:root{--bg:%s;--ink:%s;--link:%s}body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif}a{color:var(--link)}header,main,footer{max-width:44rem;margin:auto;padding:1.25rem}h1{font-size:clamp(2rem,6vw,2.75rem);line-height:1.1;letter-spacing:-.02em}h2{margin-top:2em;line-height:1.2}header a{font-weight:600;text-decoration:none;color:inherit}footer{opacity:.75;font-size:.9em}</style></head>
 <body><header><a href="%s">%s</a></header><main>
-<!--undercut:main-->
+<!--yummyseo:main-->
 </main><footer><a href="%s">%s</a></footer></body></html>
 """ % ("dark" if dark else "light", col if col and dark else ("#111214" if dark else "#ffffff"), "#f5f5f7" if dark else "#1d1d1f", "#6cb4ff" if dark else "#0066cc",
        html.escape(home), html.escape(site["name"]), html.escape(home), html.escape(site["name"]))
@@ -158,7 +158,7 @@ def tell(site):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("domain", nargs="?"); ap.add_argument("--repo"); ap.add_argument("--folder", default="blog")
-    ap.add_argument("--template"); ap.add_argument("--work", default="undercut"); ap.add_argument("--sub", default="blog", help="blog.example.com is the default name"); ap.add_argument("--no-domain", metavar="NAME", help="no domain yet: use a free GitHub Pages address")
+    ap.add_argument("--template"); ap.add_argument("--work", default="yummyseo"); ap.add_argument("--sub", default="blog", help="blog.example.com is the default name"); ap.add_argument("--no-domain", metavar="NAME", help="no domain yet: use a free GitHub Pages address")
     ap.add_argument("--host", choices=["cloudflare", "github"], help="where the blog goes when the code and the domain are not connected"); a = ap.parse_args()
     if a.no_domain:
         return no_domain(a)
@@ -219,7 +219,7 @@ def main():
         tpl = make_template(t, u, domain, not on_main, on_main and site["style"] == "clean")
         if tpl:
             # the best model is a text page with a full header and footer and little else, not the home page
-            top_ = tpl.split("<!--undercut:main-->")[0]
+            top_ = tpl.split("<!--yummyseo:main-->")[0]
             score = (len(re.findall(r"<a\b", tpl)) + 6 * len(learn_classes(t)) + 3 * len(re.findall(r"<a\b", top_)) - 4 * len(re.findall(r'href="#', top_)) - len(tpl) / 4000
                      - (100 if re.sub(r"index\.html$", "", urllib.parse.urlsplit(u).path) == "/" else 0))
             if best is None or score > best[0]:

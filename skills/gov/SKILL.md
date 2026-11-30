@@ -11,7 +11,7 @@ Nobody can guarantee a .gov link. A person at a government office has to say yes
 
 ## 1. Dead links (works for anyone, anywhere)
 1. WebSearch with different words: `site:.gov "helpful links" TOPIC`, `"related links"`, `"useful links"`, `"resources"`, plus the city, county and state. Collect 15 to 30 pages that link out to non-government sites. County and city pages work best.
-2. `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/deadlinks.py URL URL ... -o undercut/dead.json`. A link counts as dead only after two checks. A page that says BLOCKED: the user opens it in their own browser and saves it, then `--html file --base URL`. Never try to get around a block.
+2. `python3 ${CLAUDE_PLUGIN_ROOT}/scripts/deadlinks.py URL URL ... -o yummyseo/dead.json`. A link counts as dead only after two checks. A page that says BLOCKED: the user opens it in their own browser and saves it, then `--html file --base URL`. Never try to get around a block.
 3. Keep a dead link only when `government` is false, the topic is the user's, and the user can honestly make a better page. Open the `was` link to see what used to be there.
 4. Write the replacement page: same job as the old page, newer, useful, no sales pitch. Not a copy of the archived text.
 5. Write the email to the office that runs the page (contact is usually in the footer). Plain and short: the page, the exact dead links (all of them, not only yours), one line offering the replacement. The user sends it.

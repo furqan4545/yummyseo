@@ -1,13 +1,13 @@
 ---
 name: publish
-description: Write the articles from a gap list, show every one on localhost in the user's own site design, and put the approved ones live on their own domain with one click. No WordPress. Use when the user types /publish, or asks to write, preview, review, approve or publish blog posts from a gap list.
+description: Write the articles from a gap list, show every one on localhost in the user's own site design, and put the approved ones live on their own domain with one click. No WordPress. Use when the user types /publish, says YummySEO, or asks to write, preview, review, approve or publish blog posts from a gap list.
 argument-hint: yourdomain.com [path to your site's code]
 allowed-tools: Bash, Read, Write, Edit, WebSearch, WebFetch
 ---
 
 # publish
 
-Scripts are in `${CLAUDE_PLUGIN_ROOT}/scripts` (on Windows use `python` if `python3` is missing). Work in `undercut/` in the user's project. The user does three things: read, approve, click Publish. You do the rest.
+Scripts are in `${CLAUDE_PLUGIN_ROOT}/scripts` (on Windows use `python` if `python3` is missing). Work in `yummyseo/` in the user's project. The user does three things: read, approve, click Publish. You do the rest.
 
 ## 1. Connect (once)
 Ask two things if you can't see them: "What is your domain?" and "Is your website's code on this computer?" Then run one:
@@ -33,11 +33,11 @@ Tell them the check result in one sentence, then only the steps marked YOU, one 
 
 Read the notes it prints:
 - **They already have a blog**: use `--folder` with another name, or write in their own blog's format by hand. Never publish over it.
-- **A plain page**: look at their site, then edit `undercut/template.html` until the preview matches. Keep the two `undercut:` comments.
+- **A plain page**: look at their site, then edit `yummyseo/template.html` until the preview matches. Keep the two `yummyseo:` comments.
 - **A script writes robots.txt**: offer to add the sitemap line to that script.
 
 ## 2. Write
-One article at a time, `undercut/posts/NAME.md`:
+One article at a time, `yummyseo/posts/NAME.md`:
 
 ```
 ---
@@ -56,7 +56,7 @@ Markdown: `##` headings, lists, tables, links, pictures from `posts/img/`, `[[‚å
 - Google treats many pages with no added value as spam. Three good ones a week beat thirty empty ones.
 
 ## 3. Review on localhost
-Run `python3 studio.py` in the background. Say: "Open http://localhost:4320. Research shows why each topic was chosen, Articles is where you read and approve, Connect shows with pictures how it goes live on your domain." They can ask for a change there. Those notes land in `undercut/state.json` with status `note`: fix the article, set it back to `draft`, and tell them. Changing an article cancels its approval on purpose.
+Run `python3 studio.py` in the background. Say: "Open http://localhost:4320. Research shows why each topic was chosen, Articles is where you read and approve, Connect shows with pictures how it goes live on your domain." They can ask for a change there. Those notes land in `yummyseo/state.json` with status `note`: fix the article, set it back to `draft`, and tell them. Changing an article cancels its approval on purpose.
 Never approve for them, and never write an approval into `state.json`.
 
 ## 4. Publish

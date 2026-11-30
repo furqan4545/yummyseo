@@ -1,9 +1,9 @@
-"""Turns undercut/posts/*.md into finished pages. Standard library only. Used by studio.py and golive.py."""
+"""Turns yummyseo/posts/*.md into finished pages. Standard library only. Used by studio.py and golive.py."""
 import datetime as dt, hashlib, html, json, os, re
 from common import overlap
 
 esc = lambda s: html.escape(s or "", quote=True)
-MARK = "undercut"
+MARK = "yummyseo"
 
 
 # ---------- files ----------
@@ -133,7 +133,7 @@ def markdown(t, site):
             while j < len(lines) and lines[j].lstrip().startswith("|"):
                 body.append(row(lines[j]))
                 j += 1
-            out.append('<div class="uc-table"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
+            out.append('<div class="ys-table"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (
                 "".join('<th scope="col">%s</th>' % il(c) for c in head),
                 "".join("<tr>%s</tr>" % "".join("<td>%s</td>" % il(c) for c in r) for r in body)))
             i = j
@@ -193,15 +193,15 @@ def index_url(site):
 
 # ---------- pages ----------
 CSS = """<style>
-.uc-article{--uc-line:color-mix(in srgb,currentColor 16%,transparent);--uc-soft:color-mix(in srgb,currentColor 6%,transparent);max-width:44rem;margin-inline:auto;overflow-wrap:break-word}
-.uc-article h1{text-wrap:balance}.uc-article .uc-meta{opacity:.8;margin:.75em 0 1.75em;font-size:.9em}
-.uc-article img,.uc-article video{max-width:100%;height:auto;border-radius:12px}.uc-article figure{margin:1.6em 0}.uc-article figcaption{font-size:.875em;opacity:.75;margin-top:.5em}
-.uc-article .uc-table{overflow-x:auto;margin:1.4em 0}.uc-article table{border-collapse:collapse;width:100%;font-size:.95em}.uc-article th,.uc-article td{text-align:start;padding:.6em .8em .6em 0;border-bottom:1px solid var(--uc-line);vertical-align:top}
-.uc-article pre{background:var(--uc-soft);padding:1em;border-radius:12px;overflow-x:auto}.uc-article code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--uc-soft);padding:.1em .35em;border-radius:5px}.uc-article pre code{background:none;padding:0}
-.uc-article kbd{white-space:nowrap;font:inherit;font-size:.9em;border:1px solid var(--uc-line);border-radius:5px;padding:.05em .4em;background:var(--uc-soft)}
-.uc-article ol:not([class]){list-style:decimal;padding-inline-start:1.5em}.uc-article ul:not([class]){list-style:disc;padding-inline-start:1.5em}.uc-article li{margin-block:.3em}
-.uc-article blockquote{margin:1.4em 0;padding-inline-start:1.1em;border-inline-start:3px solid var(--uc-line)}
-.uc-list{list-style:none;padding:0;margin:2em 0}.uc-list li{padding:1.1em 0;border-top:1px solid var(--uc-line)}.uc-list a{font-weight:600;font-size:1.1em}.uc-list p{margin:.35em 0 0}
+.ys-article{--ys-line:color-mix(in srgb,currentColor 16%,transparent);--ys-soft:color-mix(in srgb,currentColor 6%,transparent);max-width:44rem;margin-inline:auto;overflow-wrap:break-word}
+.ys-article h1{text-wrap:balance}.ys-article .ys-meta{opacity:.8;margin:.75em 0 1.75em;font-size:.9em}
+.ys-article img,.ys-article video{max-width:100%;height:auto;border-radius:12px}.ys-article figure{margin:1.6em 0}.ys-article figcaption{font-size:.875em;opacity:.75;margin-top:.5em}
+.ys-article .ys-table{overflow-x:auto;margin:1.4em 0}.ys-article table{border-collapse:collapse;width:100%;font-size:.95em}.ys-article th,.ys-article td{text-align:start;padding:.6em .8em .6em 0;border-bottom:1px solid var(--ys-line);vertical-align:top}
+.ys-article pre{background:var(--ys-soft);padding:1em;border-radius:12px;overflow-x:auto}.ys-article code{font:.9em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--ys-soft);padding:.1em .35em;border-radius:5px}.ys-article pre code{background:none;padding:0}
+.ys-article kbd{white-space:nowrap;font:inherit;font-size:.9em;border:1px solid var(--ys-line);border-radius:5px;padding:.05em .4em;background:var(--ys-soft)}
+.ys-article ol:not([class]){list-style:decimal;padding-inline-start:1.5em}.ys-article ul:not([class]){list-style:disc;padding-inline-start:1.5em}.ys-article li{margin-block:.3em}
+.ys-article blockquote{margin:1.4em 0;padding-inline-start:1.1em;border-inline-start:3px solid var(--ys-line)}
+.ys-list{list-style:none;padding:0;margin:2em 0}.ys-list li{padding:1.1em 0;border-top:1px solid var(--ys-line)}.ys-list a{font-weight:600;font-size:1.1em}.ys-list p{margin:.35em 0 0}
 </style>"""
 
 
@@ -222,7 +222,7 @@ def head(site, title, desc, url, kind, extra="", mark=""):
 
 def fill(work, site, h, main):
     t = open(os.path.join(work, site.get("template", "template.html")), encoding="utf-8").read()
-    return t.replace("<!--undercut:head-->", h).replace("<!--undercut:main-->", main)
+    return t.replace("<!--yummyseo:head-->", h).replace("<!--yummyseo:main-->", main)
 
 
 def ld(o):
@@ -235,16 +235,16 @@ def render_post(work, site, p, date):
     a = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p.get("description", ""),
          "datePublished": date, "dateModified": dt.date.today().isoformat() if p.get("updated") else date,
          "mainEntityOfPage": url, "author": {"@type": "Person", "name": p["author"]} if p.get("author") else org, "publisher": org}
-    main = '<article class="uc-article"><h1>%s</h1><p class="uc-meta"><a href="%s">Blog</a> · <time datetime="%s">%s</time></p>\n%s</article>' % (
+    main = '<article class="ys-article"><h1>%s</h1><p class="ys-meta"><a href="%s">Blog</a> · <time datetime="%s">%s</time></p>\n%s</article>' % (
         esc(p["title"]), esc(re.sub(r"^https?://[^/]+", "", index_url(site)) or "/"), date, nice(date), markdown(p["body"], site))
     title = p["title"] if site["name"].lower() in p["title"].lower() else "%s – %s" % (p["title"], site["name"])
     return fill(work, site, head(site, title, p.get("description", ""), url, "article", ld(a), p["hash"]), main)
 
 
 def render_index(work, site, items):
-    li = "".join('<li><a href="%s">%s</a><p>%s</p><p class="uc-meta"><time datetime="%s">%s</time></p></li>' % (
+    li = "".join('<li><a href="%s">%s</a><p>%s</p><p class="ys-meta"><time datetime="%s">%s</time></p></li>' % (
         esc(re.sub(r"^https?://[^/]+", "", page_url(site, p["slug"]))), esc(p["title"]), esc(p.get("description", "")), d, nice(d)) for p, d in items)
-    main = '<article class="uc-article"><h1>%s Blog</h1><ul class="uc-list">%s</ul></article>' % (esc(site["name"]), li)
+    main = '<article class="ys-article"><h1>%s Blog</h1><ul class="ys-list">%s</ul></article>' % (esc(site["name"]), li)
     return fill(work, site, head(site, "%s Blog" % site["name"], "Guides and tests from %s." % site["name"], index_url(site), "website", "", "index"), main)
 
 

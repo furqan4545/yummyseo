@@ -1,4 +1,4 @@
-"""Puts every research file in undercut/ together for the Research tab. Reads only; invents nothing."""
+"""Puts every research file in yummyseo/ together for the Research tab. Reads only; invents nothing."""
 import csv, datetime as dt, glob, json, os, re
 
 

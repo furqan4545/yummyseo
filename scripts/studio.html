@@ -148,7 +148,7 @@ let S=null, cur=null, shown='', sheetMode='';
 const ico=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const plain=u=>u.replace(/^https?:\/\//,'');
-async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Undercut':TOKEN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok){if(!body){location.reload();return new Promise(()=>{})}say(await r.text());return api('/api/state')}return r.json()}
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-YummySEO':TOKEN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok){if(!body){location.reload();return new Promise(()=>{})}say(await r.text());return api('/api/state')}return r.json()}
 function say(t){$('said').textContent=t}
 const post=()=>S.posts.find(p=>p.slug===cur);
 
@@ -250,7 +250,7 @@ const li=(ok,t)=>`<li class="${ok===true?'ok':ok===false?'no':''}">${ico(ok===tr
 function research(){
   const g=R.gap, miss=g.filter(x=>!x.have), strong=miss.filter(x=>x.demand==='strong'), c=R.competitors, me=R.site.name, T=R.notes.topics||[], ai=R.notes.ai||[], geo=R.geo;
   const toc=[{to:'r1',t:'The short answer',icon:'approved'},{to:'r2',t:'Competitors',s:pl(c.length,'site')+' read',icon:'live'},{to:'r3',t:'What people search',s:pl(g.length,'search').replace('searchs','searches'),icon:'note'},{to:'r4',t:'The gap',s:pl(miss.length,'search').replace('searchs','searches')+' you miss',icon:'skipped'},{to:'r5',t:'Why these articles',s:pl(T.filter(t=>t.slug).length,'article'),icon:'draft'},{to:'r6',t:'AI answers (GEO)',icon:'home'},{to:'r7',t:'Where the numbers come from',icon:'warn'}];
-  if(!g.length) return {toc,html:`<section id="r1"><p class="lead">No research yet.</p><p>Ask Claude: “/undercut:spy competitor.com ${esc(R.site.domain)}”. It reads their pages, checks what people search, and fills this page.</p></section>`};
+  if(!g.length) return {toc,html:`<section id="r1"><p class="lead">No research yet.</p><p>Ask Claude: “/yummyseo:spy competitor.com ${esc(R.site.domain)}”. It reads their pages, checks what people search, and fills this page.</p></section>`};
   const names=c.map(x=>x.domain).join(' and ');
   let o=`<section id="r1"><p class="lead">${esc(names)} ${c.length>1?'have':'has'} a page for ${g.length} searches in your field. ${esc(me)} has ${g.length-miss.length}. You miss ${miss.length}, and ${strong.length} of those have strong demand.</p>
     <div class="key"><span><i></i>You have a page: ${g.length-miss.length}</span><span><i class="miss"></i>You miss: ${miss.length}</span></div>

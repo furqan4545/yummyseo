@@ -1,7 +1,7 @@
 """Shared helpers. Python 3.9+, standard library only, no account, no key."""
 import gzip, html, re, socket, ssl, threading, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 
-UA = "Mozilla/5.0 (compatible; undercut/0.2; free SEO helper)"
+UA = "Mozilla/5.0 (compatible; yummyseo/0.3; free SEO helper)"
 _lock, _last, _robots = threading.Lock(), {}, {}
 
 

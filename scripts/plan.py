@@ -14,10 +14,10 @@ while n < len(rows):
 if not out:
     sys.exit("nothing missing or weak in " + a.file)
 w = csv.DictWriter(open(a.o, "w", newline=""), fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
-ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//undercut//EN"]
+ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//yummyseo//EN"]
 for i, r in enumerate(out):
     s = dt.date.fromisoformat(r["date"]); e = s + dt.timedelta(1)
-    ics += ["BEGIN:VEVENT", "UID:undercut-%d-%s" % (i, r["date"]), "DTSTAMP:%sT000000Z" % s.strftime("%Y%m%d"),
+    ics += ["BEGIN:VEVENT", "UID:yummyseo-%d-%s" % (i, r["date"]), "DTSTAMP:%sT000000Z" % s.strftime("%Y%m%d"),
             "DTSTART;VALUE=DATE:" + s.strftime("%Y%m%d"), "DTEND;VALUE=DATE:" + e.strftime("%Y%m%d"),
             "SUMMARY:Publish - " + re.sub(r"([,;\\])", r"\\\1", r["phrase"]), "END:VEVENT"]
 open(re.sub(r"\.csv$", "", a.o) + ".ics", "w", newline="").write("\r\n".join(ics + ["END:VCALENDAR", ""]))

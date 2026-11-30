@@ -1,4 +1,4 @@
-# The visual guide
+# YummySEO: the visual guide
 
 Every step, with pictures. The same pages are inside the tool: open **Connect** at `http://localhost:4320`.
 
@@ -23,13 +23,13 @@ The pictures of domain companies are drawings with the real button names, checke
 You need [Claude Code](https://code.claude.com) (terminal, or the Code tab of the desktop app) and Python 3.9 or newer. In Claude Code type:
 
 ```
-/plugin install undercut --marketplace furqan4545/undercut
+/plugin install yummyseo --marketplace furqan4545/yummyseo
 ```
 
 Then open the folder of your website (or any empty folder) and type:
 
 ```
-/undercut:spy competitor.com yoursite.com
+/yummyseo:spy competitor.com yoursite.com
 ```
 
 When it is done, open **http://localhost:4320**. It has three tabs: **Research**, **Articles**, **Connect**. It runs on your computer only. No one else can open it.
@@ -72,7 +72,7 @@ This is where you see what your competitors do, what people type into Google, an
 
 ## 3. Articles
 
-Type `/undercut:publish yoursite.com`. Claude writes the articles and shows them in your own site's design.
+Type `/yummyseo:publish yoursite.com`. Claude writes the articles and shows them in your own site's design.
 
 ![Read an article](img/articles-1-read.png)
 

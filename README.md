@@ -1,6 +1,14 @@
-# undercut
+# YummySEO
 
-Free SEO for Claude Code. It researches your competitors, shows what people search, writes the articles with you, and puts them live on your own domain with one click. No subscription, no server. Your files stay on your computer.
+**See what your customers search that your competitor has a page for and you don't. Write those pages with Claude. Put them on your own website. Free.**
+
+You built a site and nobody finds it. Normally you guess what to write, pay an agency, or pay a monthly tool. YummySEO does the work inside Claude Code:
+
+1. **Research.** Give it a competitor. It shows the searches they cover and you don't, with proof for each one.
+2. **Write.** Claude writes the missing pages in your site's design, with your own facts and tests.
+3. **Publish.** You approve, press one button, and they go live on your domain, or on a free address if you don't have one.
+
+Your files stay on your computer. No subscription, no server.
 
 ![Research](docs/img/research-1-answer.png)
 
@@ -11,7 +19,7 @@ Free SEO for Claude Code. It researches your competitors, shows what people sear
 In Claude Code (terminal or the desktop app's Code tab):
 
 ```
-/plugin install undercut --marketplace furqan4545/undercut
+/plugin install yummyseo --marketplace furqan4545/yummyseo
 ```
 
 Needs Claude Code 2.1.275+ and Python 3.9+. No API key. Claude Code itself needs a paid Claude plan or a Console account.
@@ -20,9 +28,9 @@ Needs Claude Code 2.1.275+ and Python 3.9+. No API key. Claude Code itself needs
 
 | Command | What it does |
 |---|---|
-| `/undercut:spy competitor.com yoursite.com` | Reads their pages, checks what people type into Google, finds the searches you miss, checks who AI answers name. You see it all on a local page |
-| `/undercut:publish yoursite.com` | Writes the articles, shows them in your own site's design, and puts the ones you approve live on your domain |
-| `/undercut:gov "your industry" "your state"` | Finds dead links on government pages, writes the replacement page and the email, and walks you through SAM.gov |
+| `/yummyseo:spy competitor.com yoursite.com` | Reads their pages, checks what people type into Google, finds the searches you miss, checks who AI answers name. You see it all on a local page |
+| `/yummyseo:publish yoursite.com` | Writes the articles, shows them in your own site's design, and puts the ones you approve live on your domain |
+| `/yummyseo:gov "your industry" "your state"` | Finds dead links on government pages, writes the replacement page and the email, and walks you through SAM.gov |
 
 ## Research, Articles, Connect
 
@@ -51,9 +59,11 @@ It proves that your GitHub code is what your domain shows before it sends anythi
 
 ## What it does not do
 
+- Promise a ranking. Google decides, and it can take weeks.
 - Invent search volumes. Bring a free Google Keyword Planner export for exact numbers.
 - Give a GEO score. No one outside the AI companies knows how answers are picked.
 - Promise a .gov link. A person has to say yes.
+- Schedule posts. It publishes when you press the button.
 - Swap backlinks. Google lists excessive link exchanges as spam.
 - Read sites that forbid it. It follows robots.txt, and Claude checks the terms first.
 

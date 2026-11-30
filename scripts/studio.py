@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The review page. Read every article on localhost, approve it, then publish with one click.
-   studio.py [--work undercut] [--port 4320] [--no-open]
+   studio.py [--work yummyseo] [--port 4320] [--no-open]
 Review page: http://localhost:4320      Your site with the new blog in it: http://localhost:4321/blog"""
 import argparse, http.server, json, mimetypes, os, re, secrets, sys, threading, time, urllib.parse, webbrowser
 import datetime as dt
@@ -12,7 +12,7 @@ LOCK = threading.Lock()
 JOB = {"running": False, "steps": [], "error": "", "live": [], "left": []}
 PLAN = {"key": None, "at": 0, "v": None}
 RES = {"key": None, "v": None}
-WORK, PORT = "undercut", 4320
+WORK, PORT = "yummyseo", 4320
 
 
 def snapshot():
@@ -100,7 +100,7 @@ def research_view():
 
 
 class Base(http.server.BaseHTTPRequestHandler):
-    server_version = "undercut"
+    server_version = "yummyseo"
 
     def log_message(self, *a):
         pass
@@ -131,14 +131,14 @@ class Studio(Base):
         if path == "/":
             page = open(os.path.join(HERE, "studio.html"), encoding="utf-8").read().replace("__TOKEN__", TOKEN)
             return self.send(200, page, csp="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; frame-src http://localhost:%d; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" % (PORT + 1))
-        if path == "/api/state" and self.headers.get("X-Undercut") == TOKEN:
+        if path == "/api/state" and self.headers.get("X-YummySEO") == TOKEN:
             return self.send(200, json.dumps(snapshot(), ensure_ascii=False), "application/json")
-        if path == "/api/research" and self.headers.get("X-Undercut") == TOKEN:
+        if path == "/api/research" and self.headers.get("X-YummySEO") == TOKEN:
             return self.send(200, json.dumps(research_view(), ensure_ascii=False), "application/json")
         self.send(404, "not here")
 
     def do_POST(self):
-        if not self.local() or self.headers.get("X-Undercut") != TOKEN:
+        if not self.local() or self.headers.get("X-YummySEO") != TOKEN:
             return self.send(403, "no")
         n = int(self.headers.get("Content-Length") or 0)
         if n > 20000:
@@ -205,7 +205,7 @@ class Preview(Base):
 
 def main():
     global WORK, PORT
-    ap = argparse.ArgumentParser(); ap.add_argument("--work", default="undercut"); ap.add_argument("--port", type=int, default=4320); ap.add_argument("--no-open", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--work", default="yummyseo"); ap.add_argument("--port", type=int, default=4320); ap.add_argument("--no-open", action="store_true")
     a = ap.parse_args()
     WORK, PORT = os.path.abspath(a.work), a.port
     if not os.path.exists(os.path.join(WORK, "site.json")):

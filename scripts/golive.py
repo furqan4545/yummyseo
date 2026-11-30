@@ -3,7 +3,7 @@
    golive.py --plan                 what would happen, changes nothing
    golive.py --yes                  publish everything that is approved
    golive.py --remove SLUG --yes    take one article down
-Needs undercut/site.json (connect.py) and approvals in undercut/state.json (studio.py)."""
+Needs yummyseo/site.json (connect.py) and approvals in yummyseo/state.json (studio.py)."""
 import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, time, urllib.parse
 import blog, connection
 
@@ -168,7 +168,7 @@ def to_github(work, site, files, msg, say):
     c, me = run("gh", "api", "user", "-q", ".login")
     if c:
         raise Stop("Sign in first: gh auth login")
-    full, d, repo = me.strip() + "/" + worker(site), write_site(work, site, {**files, **({} if site.get("no_domain") else {"CNAME": name.encode()}), ".nojekyll": b"", ".undercut": b"made by undercut\n"}), os.path.join(work, "pages-repo")
+    full, d, repo = me.strip() + "/" + worker(site), write_site(work, site, {**files, **({} if site.get("no_domain") else {"CNAME": name.encode()}), ".nojekyll": b"", ".yummyseo": b"made by yummyseo\n"}), os.path.join(work, "pages-repo")
     say("save", "Preparing " + full)
     cred = ["-c", "credential.helper=!gh auth git-credential"]
     shutil.rmtree(repo, ignore_errors=True)
@@ -176,7 +176,7 @@ def to_github(work, site, files, msg, say):
         c, o = run("git", *cred, "clone", "-q", "https://github.com/%s.git" % full, repo)
         if c:
             raise Stop("Could not read %s: %s" % (full, o[-200:]))
-        if os.listdir(repo) != [".git"] and not os.path.exists(os.path.join(repo, ".undercut")):
+        if os.listdir(repo) != [".git"] and not os.path.exists(os.path.join(repo, ".yummyseo")):
             raise Stop("You already have a repository called %s that this plugin did not make, so it was left alone" % full)
         for n in os.listdir(repo):
             if n != ".git":
@@ -281,7 +281,7 @@ def recheck(work):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--work", default="undercut"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--yes", action="store_true")
+    ap = argparse.ArgumentParser(); ap.add_argument("--work", default="yummyseo"); ap.add_argument("--plan", action="store_true"); ap.add_argument("--yes", action="store_true")
     ap.add_argument("--remove", action="append", default=[]); ap.add_argument("--minutes", type=float, default=6); a = ap.parse_args()
     try:
         if a.yes:
