@@ -28,11 +28,11 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 :focus-visible{outline:3px solid var(--act);outline-offset:2px}
 svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44rem) minmax(0,1fr);align-items:center;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+header{grid-column:1/-1;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;align-items:center;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
 header h1{font-size:.9375rem;font-weight:600;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header .end{justify-self:end;grid-column:3}
 /* the one signature element: the address goes from this computer to the real domain */
-.addr{display:flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .9rem;border-radius:.7rem;background:var(--fill);font-size:.9375rem;min-width:0;width:100%}
+.addr{justify-self:center;max-width:44rem;display:flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .9rem;border-radius:.7rem;background:var(--fill);font-size:.9375rem;min-width:0;width:100%}
 .addr .where{color:var(--ink2);font-size:.8125rem;flex:none;margin-left:auto;padding-left:.75rem}
 .addr.live{color:var(--live)} .addr.live .where{color:var(--live);font-weight:600}
 .addr .url{display:grid;min-width:0;overflow:hidden;height:1.5em;line-height:1.5em}
