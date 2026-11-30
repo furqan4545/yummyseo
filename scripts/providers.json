@@ -1,0 +1,454 @@
+{
+ "checked": "2026-11-30",
+ "dns": [
+  {
+   "id": "godaddy",
+   "name": "GoDaddy",
+   "aka": [],
+   "path": [
+    "Domain Portfolio",
+    "Your domain",
+    "DNS",
+    "Add New Record",
+    "Type: CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Value",
+    "ttl": "TTL"
+   },
+   "save": "Save",
+   "url": "https://www.godaddy.com/en/help/add-a-cname-record-19236",
+   "gotchas": [
+    "GoDaddy may ask for a code by app or email before it saves. That is Domain Protection."
+   ]
+  },
+  {
+   "id": "namecheap",
+   "name": "Namecheap",
+   "aka": [],
+   "path": [
+    "Domain List",
+    "Manage",
+    "Advanced DNS",
+    "Host Records: Add New Record",
+    "Type: CNAME Record"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Host",
+    "value": "Value",
+    "ttl": ""
+   },
+   "save": "Save All Changes",
+   "url": "https://www.namecheap.com/support/knowledgebase/article.aspx/9646/2237/how-to-create-a-cname-record-for-your-domain/",
+   "gotchas": [
+    "In Host type only blog. Namecheap adds the rest of your domain.",
+    "If another record already has the Host blog, remove it first."
+   ]
+  },
+  {
+   "id": "squarespace",
+   "name": "Squarespace",
+   "aka": [
+    "Google / Squarespace"
+   ],
+   "path": [
+    "Domains",
+    "Your domain",
+    "DNS",
+    "DNS Settings",
+    "Custom Records: Add record",
+    "Type: CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Data",
+    "ttl": "TTL"
+   },
+   "save": "Save",
+   "url": "https://support.squarespace.com/hc/en-us/articles/360002101888",
+   "gotchas": [
+    "Bought it at Google Domains? It moved here. Sign in with the same Google email.",
+    "Squarespace may ask for your password again."
+   ]
+  },
+  {
+   "id": "hostinger",
+   "name": "Hostinger",
+   "aka": [],
+   "path": [
+    "Domains",
+    "DNS",
+    "Your domain",
+    "DNS records",
+    "Type: CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Target",
+    "ttl": "TTL"
+   },
+   "save": "Add Record",
+   "url": "https://www.hostinger.com/support/4738777-how-to-manage-cname-records-at-hostinger/",
+   "gotchas": [
+    "In Name type only blog. Hostinger adds the rest of your domain."
+   ]
+  },
+  {
+   "id": "porkbun",
+   "name": "Porkbun",
+   "aka": [],
+   "path": [
+    "Domain Management",
+    "DNS, under your domain",
+    "Manage DNS Records: Add Record",
+    "Type: CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Host",
+    "value": "Answer/Value",
+    "ttl": "TTL"
+   },
+   "save": "Add",
+   "url": "https://kb.porkbun.com/article/231-how-to-add-dns-records-on-porkbun",
+   "gotchas": [
+    "Error “a CNAME or ALIAS record with that host already exists”? Delete the old one, then try again."
+   ]
+  },
+  {
+   "id": "ionos",
+   "name": "IONOS",
+   "aka": [],
+   "path": [
+    "Domains & SSL",
+    "Actions, next to your domain",
+    "DNS",
+    "Add record",
+    "CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Host name",
+    "value": "Points to",
+    "ttl": "TTL"
+   },
+   "save": "Save",
+   "url": "https://www.ionos.com/help/domains/configuring-cname-records-for-subdomains/configuring-a-cname-record-for-a-subdomain/",
+   "gotchas": [
+    "No https:// and no dot at the end of the value.",
+    "IONOS email stops working on blog.yoursite.com only. Your normal email is not affected."
+   ]
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "aka": [],
+   "path": [
+    "Domains",
+    "Your domain",
+    "Advanced Settings",
+    "Enable Vercel DNS, if it asks"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Value",
+    "ttl": "TTL"
+   },
+   "save": "Add",
+   "url": "https://vercel.com/docs/domains/managing-dns-records",
+   "gotchas": [
+    "Only when your domain uses Vercel’s nameservers. If not, add the record at your domain company.",
+    "One line does the same: vercel dns add yoursite.com blog CNAME your-github-name.github.io"
+   ]
+  },
+  {
+   "id": "netlify",
+   "name": "Netlify",
+   "aka": [],
+   "path": [
+    "Domains",
+    "Your domain",
+    "DNS records: Add new record",
+    "CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Value",
+    "ttl": ""
+   },
+   "save": "Save",
+   "url": "https://docs.netlify.com/manage/domains/configure-domains/dns-records/",
+   "gotchas": [
+    "Netlify does not edit records. To change one, add a new one and delete the old."
+   ]
+  },
+  {
+   "id": "route53",
+   "name": "AWS Route 53",
+   "aka": [],
+   "path": [
+    "Hosted zones",
+    "Your domain",
+    "Create record",
+    "Record type: CNAME"
+   ],
+   "fields": {
+    "type": "Record type",
+    "name": "Record name",
+    "value": "Value",
+    "ttl": "TTL"
+   },
+   "save": "Create records",
+   "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-creating.html",
+   "gotchas": []
+  },
+  {
+   "id": "wix",
+   "name": "Wix",
+   "aka": [],
+   "path": [
+    "Domains",
+    "Domain Actions, next to your domain",
+    "Manage DNS Records",
+    "CNAME (Aliases): + Add Record"
+   ],
+   "fields": {
+    "type": "Section",
+    "name": "Host Name",
+    "value": "Value",
+    "ttl": ""
+   },
+   "save": "Save, then Save Changes",
+   "url": "https://support.wix.com/en/article/connecting-a-subdomain-to-an-external-resource",
+   "gotchas": [
+    "If Wix says the host name is in use, remove the other record with that name.",
+    "Leave Wix’s own records alone, or your site can go offline."
+   ]
+  },
+  {
+   "id": "shopify",
+   "name": "Shopify",
+   "aka": [],
+   "path": [
+    "Settings",
+    "Domains",
+    "Your domain",
+    "Subdomains: Add subdomain “blog”, Save",
+    "DNS settings: Manage",
+    "blog: Actions, Edit"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Points to",
+    "ttl": ""
+   },
+   "save": "Confirm",
+   "url": "https://help.shopify.com/en/manual/domains/managing-domains/edit-dns-settings",
+   "gotchas": [
+    "Make the subdomain first, then edit its record. A new custom CNAME can get “.email” added to its name.",
+    "Never press Reset DNS settings. It deletes your subdomains."
+   ]
+  },
+  {
+   "id": "cloudflare",
+   "name": "Cloudflare",
+   "aka": [],
+   "path": [
+    "Your domain",
+    "DNS",
+    "Records",
+    "Add record",
+    "Type: CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name",
+    "value": "Target",
+    "ttl": "TTL"
+   },
+   "save": "Save",
+   "url": "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-dns-records/",
+   "gotchas": [
+    "You normally don’t need this: with a domain at Cloudflare, Publish adds the record for you. Use it only if you chose GitHub Pages."
+   ]
+  },
+  {
+   "id": "any",
+   "name": "Another company",
+   "aka": [
+    "Gandi",
+    "DNSimple"
+   ],
+   "path": [
+    "Sign in",
+    "Your domain",
+    "DNS, sometimes called DNS records, Zone editor or Advanced DNS",
+    "Add record",
+    "Type: CNAME"
+   ],
+   "fields": {
+    "type": "Type",
+    "name": "Name or Host",
+    "value": "Value, Target or Points to",
+    "ttl": "TTL"
+   },
+   "save": "Save",
+   "url": "",
+   "gotchas": [
+    "Type only blog in the name. If it insists on the full name, type blog.yoursite.com.",
+    "Type the value without https:// and without a dot at the end."
+   ]
+  }
+ ],
+ "gh_cli": {
+  "lines": [
+   "> gh auth login --web --hostname github.com --git-protocol https",
+   "! First copy your one-time code: XXXX-XXXX",
+   "Press Enter to open the address in your browser...",
+   "~(paste the code in the browser, press Authorize)",
+   "Logged in as your-github-name"
+  ],
+  "url": "https://cli.github.com/manual/gh_auth_login"
+ },
+ "wrangler_lines": [
+  "> npx wrangler login",
+  "Need to install the following packages: wrangler",
+  "Ok to proceed? (y) y",
+  "Attempting to login via OAuth...",
+  "Opening a link in your default browser",
+  "~(press Allow in the browser)"
+ ],
+ "hosts": [
+  {
+   "name": "Vercel",
+   "url": "https://vercel.com/docs/cli/git",
+   "steps": [
+    {
+     "t": "Put the code on GitHub",
+     "who": "Claude, after you say yes",
+     "lines": [
+      "> gh repo create my-site --private --source=. --push"
+     ]
+    },
+    {
+     "t": "Connect it to your Vercel project",
+     "who": "Claude, after you say yes",
+     "lines": [
+      "> npx vercel git connect"
+     ]
+    },
+    {
+     "t": "Check your domain is on the project",
+     "who": "you",
+     "d": "Vercel: your project, Settings, Domains. If it is missing, press Add Existing and type it."
+    },
+    {
+     "t": "Run connect again",
+     "who": "Claude",
+     "d": "The check must pass before anything is published."
+    }
+   ]
+  },
+  {
+   "name": "Netlify",
+   "url": "https://docs.netlify.com/build/git-workflows/repo-permissions-linking/",
+   "steps": [
+    {
+     "t": "Put the code on GitHub",
+     "who": "Claude, after you say yes",
+     "lines": [
+      "> gh repo create my-site --private --source=. --push"
+     ]
+    },
+    {
+     "t": "Link it to your Netlify site",
+     "who": "you",
+     "d": "Project configuration, Developer settings, Continuous deployment, Repository, Link repository. Or in Terminal: npx netlify init"
+    },
+    {
+     "t": "Run connect again",
+     "who": "Claude",
+     "d": "The check must pass before anything is published."
+    }
+   ]
+  },
+  {
+   "name": "Cloudflare",
+   "url": "https://developers.cloudflare.com/workers/ci-cd/builds/",
+   "steps": [
+    {
+     "t": "Put the code on GitHub",
+     "who": "Claude, after you say yes",
+     "lines": [
+      "> gh repo create my-site --private --source=. --push"
+     ]
+    },
+    {
+     "t": "Connect it",
+     "who": "you",
+     "d": "Workers & Pages, your Worker, Settings, Builds, Connect. For a new Pages site: Create application, Pages, Connect to Git."
+    },
+    {
+     "t": "Run connect again",
+     "who": "Claude",
+     "d": "The check must pass before anything is published."
+    }
+   ]
+  }
+ ],
+ "search_console": {
+  "path": [
+   "search.google.com/search-console",
+   "Your site",
+   "Sitemaps"
+  ],
+  "field": "Add a new sitemap",
+  "save": "Submit",
+  "url": "https://support.google.com/webmasters/answer/7451001"
+ },
+ "problems": [
+  {
+   "q": "It says “Sent, not live yet”",
+   "a": "Usually the DNS record is missing, has a typo, or is still spreading. Check the three values again. The page keeps checking by itself, so you can close it. It can take up to a day."
+  },
+  {
+   "q": "It is live, but my own computer can’t open it",
+   "a": "Your computer remembers that the address did not exist. Everyone else can open it. It fixes itself in about 30 minutes, or clear that memory now. Mac first, Windows second:",
+   "cmd": "sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder",
+   "cmd2": "ipconfig /flushdns"
+  },
+  {
+   "q": "My domain company says the record already exists",
+   "a": "Something already uses the name blog. If you don’t need it, delete it and add the new one. If you do need it, ask Claude to use another name, like articles.yoursite.com."
+  },
+  {
+   "q": "I added the record, but nothing happens",
+   "a": "Your domain may be managed somewhere else. The record must be added where your nameservers are, not where you bought the domain. Ask Claude: “Where is my DNS?” It looks it up."
+  },
+  {
+   "q": "The page opens, but there is no padlock",
+   "a": "GitHub makes the padlock after it finds your record. It says this can take up to a day. Nothing to do."
+  },
+  {
+   "q": "Cloudflare shows an orange cloud",
+   "a": "Only matters if you chose GitHub Pages with a domain at Cloudflare. Switch that record to DNS only, the grey cloud."
+  },
+  {
+   "q": "I published a mistake",
+   "a": "Tell Claude: “Take down that article.” It removes the page, the list entry and the sitemap entry, and checks that it is gone."
+  },
+  {
+   "q": "I want to undo everything",
+   "a": "GitHub Pages: delete the blog repository on GitHub and the DNS record. Cloudflare: run the line below with your blog’s name; it removes the record too. Your main site was never touched.",
+   "cmd": "npx wrangler delete --name yoursite-com-blog"
+  }
+ ]
+}

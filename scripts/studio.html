@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Review</title>
+<style>
+:root{
+  --bg:#fff; --side:#f5f5f7; --line:rgba(0,0,0,.1); --ink:#1d1d1f; --ink2:#636368; --fill:rgba(0,0,0,.055); --fill-press:rgba(0,0,0,.11);
+  --act:#0066cc; --act-hover:#0059b3; --on-act:#fff; --sel:#e3eefb; --live:#12702c; --warn:#8a4b00; --stage:#e9e9ec; --shadow:0 24px 70px rgba(0,0,0,.22),0 2px 8px rgba(0,0,0,.08);
+  --spring:linear(0,0.092,0.268,0.447,0.599,0.718,0.805,0.868,0.911,0.941,0.961,0.975,0.984,0.989,0.993,0.996,1); --t:.45s;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1c1c1e; --side:#242427; --line:rgba(255,255,255,.13); --ink:#f5f5f7; --ink2:#aeaeb4; --fill:rgba(255,255,255,.1); --fill-press:rgba(255,255,255,.18);
+  --act:#0068d1; --act-hover:#0a75e0; --on-act:#fff; --sel:#1f3a5a; --live:#5fd67e; --warn:#ffbf69; --stage:#111113; --shadow:0 24px 70px rgba(0,0,0,.6),0 2px 8px rgba(0,0,0,.4);
+}}
+@media (prefers-contrast:more){:root{--line:rgba(0,0,0,.45);--ink2:#3a3a3d}}
+@media (prefers-contrast:more) and (prefers-color-scheme:dark){:root{--line:rgba(255,255,255,.5);--ink2:#dcdce0}}
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{font:.875rem/1.4 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template:auto minmax(0,1fr)/19rem minmax(0,1fr);overflow:hidden}
+button,textarea{font:inherit;color:inherit}
+button{border:0;background:var(--fill);border-radius:.6rem;min-height:2.25rem;padding:.4rem .9rem;font-weight:500;cursor:pointer;transition:transform .1s ease-out,background-color .12s;white-space:nowrap}
+button:hover{background:var(--fill-press)} button:active{transform:scale(.97)}
+button.main{background:var(--act);color:var(--on-act);font-weight:600} button.main:hover{background:var(--act-hover)}
+button:disabled{opacity:.45;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44rem) minmax(0,1fr);align-items:center;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid var(--line)}
+header h1{font-size:.9375rem;font-weight:600;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .end{justify-self:end;grid-column:3}
+/* the one signature element: the address goes from this computer to the real domain */
+.addr{display:flex;align-items:center;gap:.5rem;height:2.25rem;padding:0 .9rem;border-radius:.7rem;background:var(--fill);font-size:.9375rem;min-width:0;width:100%}
+.addr .where{color:var(--ink2);font-size:.8125rem;flex:none;margin-left:auto;padding-left:.75rem}
+.addr.live{color:var(--live)} .addr.live .where{color:var(--live);font-weight:600}
+.addr .url{display:grid;min-width:0;overflow:hidden;height:1.5em;line-height:1.5em}
+.addr .url span{grid-area:1/1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform var(--t) var(--spring),opacity .2s}
+.addr .url .pub{transform:translateY(110%);opacity:0} .addr.live .url .pub{transform:none;opacity:1} .addr.live .url .loc{transform:translateY(-110%);opacity:0}
+
+nav{background:var(--side);border-right:1px solid var(--line);overflow:auto;padding:.6rem}
+nav button{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:.1rem .6rem;width:100%;text-align:left;background:none;padding:.65rem .7rem;margin-bottom:.15rem;white-space:normal;align-items:start}
+nav button:hover{background:var(--fill)} nav button[aria-current=true]{background:var(--sel)}
+nav b{font-weight:500;line-height:1.3;text-wrap:pretty} nav svg{margin-top:.1rem;font-size:1.1rem}
+nav small{grid-column:2;font-size:.8125rem;color:var(--ink2)}
+nav .s-live svg,nav .s-live small{color:var(--live)} nav .s-changed small,nav .s-note small,nav .s-sent small{color:var(--warn)}
+
+main{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+.bar{display:flex;gap:1rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar .what{flex:1 1 16rem;min-width:0} .bar .what p{margin:0} .bar .what .q{font-weight:600} .bar .what .m{color:var(--ink2);font-size:.8125rem}
+.acts{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--fill);border-radius:.6rem;padding:2px} .seg button{background:none;min-height:2rem;padding:.25rem .7rem;border-radius:.5rem} .seg button[aria-pressed=true]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.warns{flex-basis:100%;margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;color:var(--warn);font-size:.8125rem} .warns li{display:flex;gap:.4rem;align-items:center}
+form.note{flex-basis:100%;display:flex;gap:.5rem;align-items:flex-end} form.note[hidden]{display:none}
+form.note textarea{flex:1;min-height:3.6rem;resize:vertical;border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;background:var(--bg)}
+.stage{background:var(--stage);overflow:hidden;display:grid;justify-items:center}
+iframe{border:0;width:100%;height:100%;background:#fff;transition:width var(--t) var(--spring)}
+.stage.phone{padding:1rem 0} .stage.phone iframe{width:24.375rem;max-width:100%;border-radius:1.6rem;box-shadow:var(--shadow)}
+.empty{align-self:center;max-width:26rem;text-align:center;padding:2rem;color:var(--ink2);font-size:1.0625rem}
+
+dialog{border:0;border-radius:1.1rem;padding:0;width:min(34rem,calc(100vw - 2rem));max-height:calc(100vh - 4rem);color:var(--ink);background:var(--bg);box-shadow:var(--shadow);margin:8vh auto auto;opacity:0;transform:translateY(-14px) scale(.98);transition:opacity .2s,transform var(--t) var(--spring),overlay .2s allow-discrete,display .2s allow-discrete}
+dialog[open]{opacity:1;transform:none} @starting-style{dialog[open]{opacity:0;transform:translateY(-14px) scale(.98)}}
+dialog::backdrop{background:rgba(0,0,0,.32)}
+.sheet{padding:1.5rem} .sheet h2{font-size:1.25rem;line-height:1.2;letter-spacing:-.01em;margin:0 0 .5rem;text-wrap:balance} .sheet p{margin:0 0 1rem;color:var(--ink2);font-size:.9375rem}
+.sheet ul{list-style:none;margin:0 0 1.25rem;padding:0;max-height:34vh;overflow:auto} .sheet li{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--line)} .sheet li:last-child{border:0}
+.sheet li svg{font-size:1.1rem;margin-top:.12rem} .sheet li span{min-width:0;overflow-wrap:anywhere} .sheet li small{display:block;color:var(--ink2);font-size:.8125rem}
+.sheet .ok{color:var(--live)} .sheet .wait{color:var(--ink2)} .sheet .err{color:var(--warn)}
+.sheet .row{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap} .sheet a{color:var(--act)} @media (prefers-color-scheme:dark){.sheet a{color:#6cb4ff}}
+.sheet ol.steps{list-style:none;margin:0 0 1rem;padding:0} .sheet .steps b{font-weight:600;display:block} .sheet .steps .todo b{color:var(--ink)} .sheet .steps .wait b{color:var(--ink)}
+.copyrow{display:flex;align-items:center;gap:.5rem;margin-top:.4rem} .copyrow>small{flex:none!important;width:3rem} .copyrow code{flex:1;min-width:0;overflow-wrap:anywhere;font:.875rem ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--fill);border-radius:.45rem;padding:.35rem .6rem} .copyrow button{min-height:2rem;padding:.25rem .7rem}
+.sheet .proof{display:flex;gap:.6rem;align-items:flex-start;color:var(--live)} .sheet .proof svg{font-size:1.1rem;margin-top:.12rem}
+body[data-tab=articles] #toc,body[data-tab=articles] #doc,body:not([data-tab=articles]) #list,body:not([data-tab=articles]) #art,body:not([data-tab=articles]) .addr{display:none}
+#doc{display:block;overflow:auto;scroll-behavior:smooth} #docin{max-width:58rem;margin:0 auto;padding:2.25rem 2rem 6rem} #doc:focus{outline:0}
+#docin .lead{font-size:1.75rem;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 1.25rem;text-wrap:balance} #docin section{padding-top:2.5rem;scroll-margin-top:.5rem} #docin section:first-child{padding-top:0}
+#docin h2{font-size:1.375rem;line-height:1.2;letter-spacing:-.012em;margin:0 0 .5rem} #docin h3{font-size:1.0625rem;margin:1.75rem 0 .4rem} #docin p{font-size:1rem;line-height:1.5;margin:0 0 .9rem;max-width:44rem} #docin .sub{color:var(--ink2)}
+#docin a{color:var(--act)} @media (prefers-color-scheme:dark){#docin a{color:#6cb4ff}}
+.tw{overflow-x:auto;margin:.5rem 0 1rem} .tw table{border-collapse:collapse;width:100%;font-size:.9375rem} .tw th{text-align:left;font-weight:600;color:var(--ink2);font-size:.8125rem;padding:.4rem .9rem .4rem 0;border-bottom:1px solid var(--line);white-space:nowrap} .tw td{padding:.6rem .9rem .6rem 0;border-bottom:1px solid var(--line);vertical-align:top} .tw td.n,.tw th.n{text-align:right;font-variant-numeric:tabular-nums}
+.units{display:flex;flex-wrap:wrap;gap:2px;margin:.25rem 0 .6rem;padding:0;max-width:40rem} .units button{min-height:0;width:2rem;height:2rem;padding:0;border-radius:.4rem;background:var(--act);border:2px solid var(--act)} .units button.miss{background:transparent} .units button:hover{background:var(--act-hover)} .units button.miss:hover{background:var(--fill)}
+.key{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.9375rem;margin:0 0 .35rem;align-items:center} .key i{display:inline-block;width:.9rem;height:.9rem;border-radius:.25rem;border:2px solid var(--act);background:var(--act);vertical-align:-.1rem;margin-right:.45rem} .key i.miss{background:transparent} .cap{color:var(--ink2);min-height:1.5em;font-size:.9375rem}
+.dots{display:inline-flex;gap:3px;margin-right:.45rem;vertical-align:.06rem} .dots i{width:.5rem;height:.5rem;border-radius:50%;border:1.5px solid var(--act)} .dots i.on{background:var(--act)}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.2rem 0} .chips span{background:var(--fill);border-radius:.5rem;padding:.2rem .55rem;font-size:.875rem}
+.topic{border:1px solid var(--line);border-radius:1rem;padding:1.25rem 1.4rem;margin:0 0 1rem} .topic h3{margin:0 0 .6rem!important} .topic ul,.plain{list-style:none;margin:0;padding:0} .topic li,.plain li{display:flex;gap:.65rem;padding:.3rem 0;font-size:.9375rem;line-height:1.45} .topic li svg,.plain li svg{margin-top:.2rem;font-size:1.05rem} .topic .row{margin-top:.9rem} .plain .ok svg,.topic .ok svg{color:var(--live)} .plain .no svg,.topic .no svg{color:var(--warn)}
+#docin details{border-top:1px solid var(--line)} #docin details:last-of-type{border-bottom:1px solid var(--line)} #docin summary{padding:.75rem 0;cursor:pointer;font-weight:500;min-height:2.75rem} #docin details>div{padding:0 0 1rem}
+.asks{display:flex;flex-wrap:wrap;gap:.4rem} .asks a{background:var(--fill);border-radius:.6rem;padding:.4rem .75rem;text-decoration:none;font-weight:500;color:var(--ink)!important} .asks a:hover{background:var(--fill-press)}
+#toc b{font-weight:500} #toc .grp{font-size:.8125rem;color:var(--ink2);padding:.9rem .7rem .3rem}
+/* Connect */
+.flow{display:flex;align-items:stretch;gap:0;margin:.5rem 0 1.5rem;flex-wrap:wrap} .flow div{flex:1 1 9rem;border:1px solid var(--line);border-radius:1rem;padding:.9rem 1rem;background:var(--bg)} .flow div b{display:block;font-size:.9375rem} .flow div small{color:var(--ink2);font-size:.8125rem;overflow-wrap:anywhere} .flow div.ok small{color:var(--live)} .flow>svg{align-self:center;margin:0 .35rem;font-size:1.25rem;color:var(--ink2)}
+.steps2{counter-reset:s;list-style:none;margin:0;padding:0} .steps2>li{counter-increment:s;position:relative;padding:0 0 1.6rem 3rem} .steps2>li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2rem;height:2rem;border-radius:50%;background:var(--act);color:var(--on-act);display:grid;place-items:center;font-weight:600} .steps2>li::after{content:"";position:absolute;left:.95rem;top:2.2rem;bottom:.3rem;width:2px;background:var(--line)} .steps2>li:last-child::after{display:none} .steps2>li>b{font-size:1.0625rem;display:block;margin-bottom:.25rem} .steps2 .who{font-size:.8125rem;font-weight:600;color:var(--ink2);margin-left:.4rem}
+.win{border:1px solid var(--line);border-radius:.9rem;overflow:hidden;background:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.08);margin:.75rem 0 .5rem;max-width:40rem} .win .tb{display:flex;align-items:center;gap:.45rem;background:var(--side);padding:.55rem .8rem;border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--ink2)} .win .tb i{width:.65rem;height:.65rem;border-radius:50%;background:var(--line)} .win .tb span{margin-left:.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .win .bd{padding:1rem 1.1rem 1.15rem}
+.crumb{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:0 0 .9rem;padding:0;list-style:none;font-size:.875rem} .crumb li{background:var(--fill);border-radius:.45rem;padding:.2rem .55rem} .crumb li:not(:last-child)::after{content:"›";margin-left:.45rem;color:var(--ink2)} .crumb li:not(:last-child){padding-right:.35rem}
+.fld{display:grid;grid-template-columns:8rem minmax(0,1fr) auto;gap:.6rem;align-items:center;margin:.45rem 0} .fld>span{color:var(--ink2);font-size:.875rem} .fld code{border:2px solid var(--act);border-radius:.5rem;padding:.45rem .7rem;font:.9375rem ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere} .fld.auto code{border:1px solid var(--line);color:var(--ink2)} .win .sv{display:inline-block;background:var(--act);color:var(--on-act);border-radius:.5rem;padding:.4rem .9rem;font-weight:600;font-size:.875rem;margin-top:.5rem}
+.term{background:#1c1c1e;color:#f5f5f7;border-radius:.9rem;padding:1rem 1.1rem;font:.875rem/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;max-width:40rem;margin:.6rem 0 .5rem;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere} .term .me{color:#8fd0ff;font-weight:600} .term .dim{color:#aeaeb4}
+.ladder{display:grid;grid-template-columns:minmax(0,1fr) 4.5rem minmax(0,1.25fr);gap:0;align-items:center;margin:.5rem 0 1rem} .ladder .q{border:2px solid var(--act);border-radius:1rem;padding:.9rem 1.1rem;font-weight:600;font-size:1.0625rem;line-height:1.3} .ladder .y{text-align:center;color:var(--live);font-weight:600;display:grid;justify-items:center;gap:.1rem} .ladder .y svg{font-size:1.4rem} .ladder .a{border:1px solid var(--line);border-radius:1rem;padding:.9rem 1.1rem} .ladder .a b{display:block;font-size:1.0625rem} .ladder .a small{display:block;color:var(--ink2);font-size:.875rem;line-height:1.45;margin-top:.15rem} .ladder .a .asks{margin-top:.6rem} .ladder .a button{min-height:2rem;padding:.25rem .75rem} .ladder .no{grid-column:1;display:grid;justify-items:center;color:var(--ink2);font-weight:600;padding:.35rem 0} .ladder .no svg{transform:rotate(90deg);font-size:1.4rem} .ladder .sp{grid-column:2/-1}
+.fine{font-size:.8125rem!important;color:var(--ink2)} .pick{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1.25rem} .pick button[aria-pressed=true]{background:var(--act);color:var(--on-act)}
+.notebox{border-left:3px solid var(--warn);padding:.1rem 0 .1rem .9rem;margin:.75rem 0;font-size:.9375rem!important}
+@media (max-width:56rem){#docin{padding:1.5rem 1rem 4rem} #docin .lead{font-size:1.4rem} .fld{grid-template-columns:minmax(0,1fr) auto} .fld>span{grid-column:1/-1} .flow>svg{display:none} .flow{gap:.5rem} .ladder{grid-template-columns:minmax(0,1fr)} .ladder .sp{display:none} .ladder .y svg{transform:rotate(90deg)} header .tabs{grid-column:1} }
+.spin{animation:spin 1s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-width:56rem){
+  body{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)} header{grid-template-columns:minmax(0,1fr) auto} header .end{grid-column:2} .addr{grid-column:1/-1;grid-row:2}
+  nav{border-right:0;border-bottom:1px solid var(--line);max-height:30vh}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.15s!important;transition-property:opacity,background-color!important;animation-duration:2.4s!important} button:active{transform:none} .addr .url .pub,dialog{transform:none}}
+</style>
+</head>
+<body data-tab="articles">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="draft" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2" stroke-dasharray="2.6 2.7"/></symbol>
+  <symbol id="approved" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="m6.8 10.3 2.2 2.2 4.3-4.8"/></symbol>
+  <symbol id="live" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2.4 2 3.2 4.6 3.2 7.2s-.8 5.2-3.2 7.2c-2.4-2-3.2-4.6-3.2-7.2s.8-5.2 3.2-7.2"/></symbol>
+  <symbol id="sent" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M10 5.8V10l2.8 1.8"/></symbol>
+  <symbol id="skipped" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.2"/><path d="M6.8 10h6.4"/></symbol>
+  <symbol id="note" viewBox="0 0 20 20"><path d="M3.5 4.5h13v9h-7l-3.5 3v-3h-2.5z"/></symbol>
+  <symbol id="warn" viewBox="0 0 20 20"><path d="M10 3.2 17.6 16.4H2.4zM10 8.3v3.6M10 14.1v.1"/></symbol>
+  <symbol id="home" viewBox="0 0 20 20"><path d="M3.5 4h13v9.5h-13zM7 16.5h6M10 13.5v3"/></symbol>
+  <symbol id="spin" viewBox="0 0 20 20"><path d="M10 2.8a7.2 7.2 0 1 1-7.2 7.2"/></symbol>
+</defs></svg>
+
+<header>
+  <div class="seg tabs" role="tablist" aria-label="Views"><button role="tab" id="t-research" data-tab="research" aria-pressed="false">Research</button><button role="tab" id="t-articles" data-tab="articles" aria-pressed="true">Articles</button><button role="tab" id="t-connect" data-tab="connect" aria-pressed="false">Connect</button></div><h1 id="name" class="vh"></h1>
+  <div class="addr" id="addr"><svg><use href="#home"/></svg><div class="url"><span class="loc"></span><span class="pub"></span></div><span class="where"></span></div>
+  <div class="end"><button class="main" id="publish" disabled>Publish</button></div>
+</header>
+<nav id="list" aria-label="Articles"></nav>
+<nav id="toc" aria-label="Sections"></nav>
+<main id="art">
+  <div class="bar" id="bar" hidden>
+    <div class="what"><p class="q" id="q"></p><p class="m" id="m"></p></div>
+    <div class="acts">
+      <div class="seg" role="group" aria-label="Preview size"><button id="desk" aria-pressed="true">Desktop</button><button id="phone" aria-pressed="false">Phone</button></div>
+      <button id="skip">Skip</button><button id="ask" aria-expanded="false">Ask for Change</button><button id="approve">Approve</button>
+    </div>
+    <form class="note" id="noteform" hidden><label class="vh" for="notetext">What should change?</label><textarea id="notetext" placeholder="What should change?"></textarea><button type="button" id="notecancel">Cancel</button><button type="submit">Send to Claude</button></form>
+    <ul class="warns" id="warns"></ul>
+  </div>
+  <div class="stage" id="stage"><p class="empty" id="empty">No articles yet. Ask Claude to write the first one.</p><iframe id="frame" title="Article preview" hidden sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div>
+</main>
+<main id="doc" tabindex="-1"><div id="docin"></div></main>
+<dialog id="sheet" aria-labelledby="sheettitle"><div class="sheet" id="sheetbody"></div></dialog>
+<div class="vh" aria-live="polite" id="said"></div>
+
+<script>
+const TOKEN='__TOKEN__', $=id=>document.getElementById(id);
+const WORD={draft:'Not read yet',approved:'Approved',live:'Live',sent:'Sent, not live yet',skipped:'Skipped',note:'Change asked for',changed:'Changed, read again'};
+let S=null, cur=null, shown='', sheetMode='';
+const ico=(n,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${n}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plain=u=>u.replace(/^https?:\/\//,'');
+async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:{'X-Undercut':TOKEN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});if(!r.ok){if(!body){location.reload();return new Promise(()=>{})}say(await r.text());return api('/api/state')}return r.json()}
+function say(t){$('said').textContent=t}
+const post=()=>S.posts.find(p=>p.slug===cur);
+
+function draw(){
+  $('name').textContent=S.site.name+' Blog'; document.title=S.site.name+' Blog, review';
+  if(!post()) cur=(S.posts.find(p=>p.status==='draft'||p.status==='changed')||S.posts[0]||{}).slug;
+  const key=JSON.stringify([S.posts.map(p=>[p.slug,p.title,p.status]),cur]);
+  if(key!==draw.key){draw.key=key;
+    const had=document.activeElement&&document.activeElement.closest('nav');
+    $('list').innerHTML=S.posts.map(p=>`<button data-slug="${esc(p.slug)}" class="s-${p.status}" aria-current="${p.slug===cur}">${ico(p.status==='changed'?'warn':p.status)}<b>${esc(p.title)}</b><small>${WORD[p.status]}</small></button>`).join('')+S.bad.map(b=>`<p>${esc(b)}</p>`).join('');
+    if(had) (document.querySelector('nav [aria-current=true]')||{focus(){}}).focus();
+  }
+  const p=post(), n=S.plan.new.length, waiting=S.posts.some(x=>x.status==='sent');
+  $('publish').disabled=!n&&!S.job.running&&!waiting; $('publish').textContent=S.job.running?'Publishing…':n?`Publish ${n} Article${n>1?'s':''}`:waiting?'Finish Connecting':'Publish';
+  $('addr').hidden=$('bar').hidden=$('frame').hidden=!p; $('empty').hidden=!!p; if(!p) return;
+  $('q').textContent=p.search?`Search: “${p.search}”`:p.title;
+  $('m').textContent=`${p.words} words`+(p.own?` · Yours: ${p.own}`:'')+(p.status==='note'?` · You asked: ${p.note}`:'');
+  $('warns').innerHTML=p.warnings.map(w=>`<li>${ico('warn')}${esc(w)}</li>`).join('');
+  const live=p.status==='live', gone=live||p.status==='sent';
+  for(const b of ['skip','ask','approve']) $(b).hidden=gone;
+  $('approve').textContent=p.status==='approved'?'Remove Approval':'Approve'; $('skip').textContent=p.status==='skipped'?'Bring Back':'Skip';
+  $('addr').classList.toggle('live',live);
+  $('addr').querySelector('.loc').textContent=plain(p.preview); $('addr').querySelector('.pub').textContent=plain(p.url);
+  $('addr').querySelector('.where').textContent=live?(S.plan.blind?'Live, but this computer still remembers the old answer':'Live'):p.status==='sent'?'Sent, not live yet':'Only on this computer';
+  $('addr').querySelector('use').setAttribute('href',live?'#live':p.status==='sent'?'#sent':'#home');
+  if(shown!==p.slug+p.hash){shown=p.slug+p.hash;$('frame').src=p.preview}
+}
+function select(slug){cur=slug;closeNote();draw();const b=document.querySelector('nav [aria-current=true]');if(b)b.scrollIntoView({block:'nearest'})}
+async function mark(status,extra){const p=post();S=await api('/api/post',{slug:p.slug,status,hash:p.hash,...extra})||S;say(WORD[status]);
+  if(status!=='draft'){const i=S.posts.findIndex(x=>x.slug===p.slug),o=[...S.posts.slice(i+1),...S.posts.slice(0,i)].find(x=>x.status==='draft'||x.status==='changed');if(o)cur=o.slug}
+  closeNote();draw()}
+function closeNote(){$('noteform').hidden=true;$('ask').setAttribute('aria-expanded','false')}
+
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.slug)};
+$('approve').onclick=()=>mark(post().status==='approved'?'draft':'approved');
+$('skip').onclick=()=>mark(post().status==='skipped'?'draft':'skipped');
+$('ask').onclick=()=>{const o=$('noteform').hidden;$('noteform').hidden=!o;$('ask').setAttribute('aria-expanded',o);if(o){$('notetext').value=post().note;$('notetext').focus()}};
+$('notecancel').onclick=()=>{closeNote();$('ask').focus()};
+$('noteform').onsubmit=e=>{e.preventDefault();const t=$('notetext').value.trim();if(t)mark('note',{note:t})};
+const size=ph=>{$('stage').classList.toggle('phone',ph);$('phone').setAttribute('aria-pressed',ph);$('desk').setAttribute('aria-pressed',!ph)};
+$('phone').onclick=()=>size(true);$('desk').onclick=()=>size(false);
+document.onkeydown=e=>{if(e.metaKey||e.ctrlKey||e.altKey||/textarea|input/i.test(e.target.tagName)||$('sheet').open||!S||!post()||tab!=='articles')return;
+  const i=S.posts.findIndex(p=>p.slug===cur),go=d=>{const p=S.posts[i+d];if(p){select(p.slug);e.preventDefault()}};
+  if(e.key==='ArrowDown'||e.key==='j')go(1);else if(e.key==='ArrowUp'||e.key==='k')go(-1);else if(!/live|sent/.test(post().status)&&e.key==='a')$('approve').click();else if(!/live|sent/.test(post().status)&&e.key==='s')$('skip').click()};
+
+// ---- the publish sheet ----
+const STEPS={build:'Build the pages',save:'Save them',push:'Send them to your host',dns:'Connect your domain',check:'Check the public address'};
+$('publish').onclick=()=>{sheetMode=S.job.running?'run':S.plan.new.length?'ask':'wait';drawSheet.key='';drawSheet();if(!$('sheet').open)$('sheet').showModal()};
+const STATE={done:'approved',todo:'draft',later:'sent',auto:'sent'};
+function stepList(list){return `<ol class="steps">${list.map(s=>`<li class="${s.state==='done'?'ok':s.state==='todo'?'todo':'wait'}">${ico(STATE[s.state])}<span><b>${esc(s.title)}</b>${s.detail?`<small>${esc(s.detail)}</small>`:''}${s.command&&s.state!=='done'?`<span class="copyrow"><code>${esc(s.command)}</code><button data-copy="${esc(s.command)}">Copy</button></span>`:''}${s.values&&s.state!=='done'?s.values.map(v=>`<span class="copyrow"><small>${esc(v[0])}</small><code>${esc(v[1])}</code><button data-copy="${esc(v[1])}" aria-label="Copy ${esc(v[0])}">Copy</button></span>`).join(''):''}</span></li>`).join('')}</ol>`}
+function drawSheet(){
+  const n=S.plan.new.length, j=S.job, at=j.steps.length?j.steps[j.steps.length-1].step:'';
+  if(sheetMode==='run'&&at==='sent'&&!j.running) sheetMode='wait';
+  const key=JSON.stringify([sheetMode,S.plan,j,S.posts.map(p=>p.status)]); if(key===drawSheet.key) return; drawSheet.key=key;
+  const todo=S.plan.steps.filter(s=>s.state!=='done'), where=plain(S.site.url);
+  let h='';
+  if(sheetMode==='ask') h=`<h2 id="sheettitle">${S.plan.ready?`Publish ${n} article${n>1?'s':''} to ${esc(S.site.no_domain?where:where.split('/')[0])}?`:`Connect ${esc(S.site.domain)} first`}</h2>`
+    +(S.plan.why?`<p>${esc(S.plan.why)} So the blog gets its own address, ${esc(where)}.</p>`:'')+`<p>${esc(S.plan.how)}</p>`
+    +(todo.length||!S.plan.ready?stepList(S.plan.steps):`<p class="ok proof">${ico('approved')}<span>${esc(S.plan.steps[0].detail||'Connected')}</span></p>`)
+    +`<ul>${S.plan.new.map(p=>`<li>${ico('live')}<span>${esc(plain(p.url))}<small>${esc(p.title)}</small></span></li>`).join('')}</ul>${S.plan.notes.map(x=>`<p>${esc(x)}</p>`).join('')}<div class="row"><button id="no">Cancel</button>${todo.length||!S.plan.ready?'<button id="pics">Show Me With Pictures</button>':''}${S.plan.ready?'<button class="main" id="yes">Publish Now</button>':'<button class="main" id="again">Check Again</button>'}</div>`;
+  else if(sheetMode==='wait'){const w=S.posts.filter(p=>p.status==='sent');
+    h=w.length?`<h2 id="sheettitle">Sent. Not live yet</h2><p>${todo.length?'One thing is left. This page keeps checking, so you can close it and come back.':'Your host has it, but the address does not show it yet. This page keeps checking.'}</p>${stepList(S.plan.steps)}<div class="row"><button id="no">Close</button><button id="pics">Show Me With Pictures</button><button class="main" id="again">Check Again</button></div>`
+      :`<h2 id="sheettitle">Published</h2><ul>${S.posts.filter(p=>p.status==='live').map(p=>`<li class="ok">${ico('live')}<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(plain(p.url))}</a></li>`).join('')}</ul><div class="row"><button class="main" id="no">Done</button></div>`}
+  else{
+    const done=at==='done'&&!j.running, seen=j.steps.map(s=>s.step), keys=Object.keys(STEPS).filter(k=>k!=='dns'||seen.includes('dns'));
+    h=`<h2 id="sheettitle">${done?'Published':j.error?'Not finished':'Publishing…'}</h2>`+(done?'':`<p>${j.error?esc(j.error):'You can keep this open. It usually takes about a minute.'}</p>`);
+    h+=done?`<ul>${j.live.map(u=>`<li class="ok">${ico('live')}<a href="${esc(u)}" target="_blank" rel="noopener">${esc(plain(u))}</a></li>`).join('')}</ul>`
+      :`<ul>${keys.map(k=>{const i=seen.indexOf(k),last=i===seen.length-1,ok=i>=0&&!last,now=i>=0&&last;return `<li class="${ok?'ok':now&&j.error?'err':'wait'}">${ok?ico('approved'):now?(j.error?ico('warn'):ico('spin','spin')):ico('draft')}<span>${now?esc(j.steps[i].text):STEPS[k]}</span></li>`}).join('')}</ul>`;
+    h+=`<div class="row">${j.error?'<button id="no">Close</button><button class="main" id="yes">Try Again</button>':done?'<button class="main" id="no">Done</button>':'<button id="no">Hide</button>'}</div>`;
+  }
+  const f=document.activeElement&&document.activeElement.id; $('sheetbody').innerHTML=h;
+  const no=$('no'),yes=$('yes'),again=$('again'); no.onclick=()=>$('sheet').close();
+  if(yes){yes.onclick=async()=>{yes.disabled=true;sheetMode='run';S=await api('/api/publish',{})||S;draw();drawSheet()};}
+  if($('pics'))$('pics').onclick=()=>{$('sheet').close();pick=null;go('connect')};
+  if(again)again.onclick=async()=>{again.disabled=true;again.textContent='Checking…';drawSheet.key='';S=await api('/api/again',{})||S;draw();drawSheet()};
+  (f&&$(f)||(sheetMode==='ask'?no:(yes||again||no))).focus();
+}
+$('sheetbody').addEventListener('click',e=>copier(e));
+$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
+
+// ---- tabs, Research and Connect ----
+let R=null, tab='articles', pick=null, gapShow='miss';
+const n0=x=>Number(x||0).toLocaleString('en-US'), pl=(n,w)=>`${n0(n)} ${w}${n===1?'':'s'}`, A=(u,t)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const path=u=>u.replace(/^https?:\/\/[^/]+/,'')||'/';
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
+async function go(t,at){tab=t;document.body.dataset.tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));
+  if(t!=='articles'){const before=R;R=await api('/api/research');paint();$('doc').scrollTop=0;if(at){const s=document.getElementById(at);if(s)s.scrollIntoView()}}}
+function paint(){const v=tab==='research'?research():connect();$('docin').innerHTML=v.html;
+  $('toc').innerHTML=v.toc.map(x=>x.grp?`<p class="grp">${esc(x.grp)}</p>`:`<button data-to="${esc(x.to)}" aria-current="${x.on?'true':'false'}">${ico(x.icon||'draft')}<b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</button>`).join('')}
+$('toc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(tab==='connect'){pick=b.dataset.to;paint();$('doc').scrollTop=0}else{const s=document.getElementById(b.dataset.to);if(s)s.scrollIntoView();document.querySelectorAll('#toc button').forEach(x=>x.setAttribute('aria-current',x===b))}};
+$('doc').addEventListener('click',e=>{const c=e.target.closest('[data-open]'),g=e.target.closest('[data-gap]'),p=e.target.closest('[data-prov]'), w=e.target.closest('[data-go]');
+  if(w){pick=w.dataset.go;paint();$('doc').scrollTop=0}
+  if(c){go('articles');select(c.dataset.open)} if(g){gapShow=g.dataset.gap;const y=$('doc').scrollTop;paint();$('doc').scrollTop=y} if(p){pick='other:'+p.dataset.prov;const y=$('doc').scrollTop;paint();$('doc').scrollTop=y}});
+$('doc').addEventListener('pointerover',e=>{const u=e.target.closest('.units button');if(u)$('cap').textContent=u.getAttribute('aria-label')});
+$('doc').addEventListener('focusin',e=>{const u=e.target.closest('.units button');if(u)$('cap').textContent=u.getAttribute('aria-label')});
+const LV={strong:3,some:2,none:1}, dem=d=>LV[d]?`<span class="dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=(d==='strong'?3:d==='some'?2:0)?'on':''}"></i>`).join('')}</span>${d==='strong'?'Strong':d==='some'?'Some':'None'}`:'Not checked';
+const li=(ok,t)=>`<li class="${ok===true?'ok':ok===false?'no':''}">${ico(ok===true?'approved':ok===false?'warn':'draft')}<span>${t}</span></li>`;
+
+function research(){
+  const g=R.gap, miss=g.filter(x=>!x.have), strong=miss.filter(x=>x.demand==='strong'), c=R.competitors, me=R.site.name, T=R.notes.topics||[], ai=R.notes.ai||[], geo=R.geo;
+  const toc=[{to:'r1',t:'The short answer',icon:'approved'},{to:'r2',t:'Competitors',s:pl(c.length,'site')+' read',icon:'live'},{to:'r3',t:'What people search',s:pl(g.length,'search').replace('searchs','searches'),icon:'note'},{to:'r4',t:'The gap',s:pl(miss.length,'search').replace('searchs','searches')+' you miss',icon:'skipped'},{to:'r5',t:'Why these articles',s:pl(T.filter(t=>t.slug).length,'article'),icon:'draft'},{to:'r6',t:'AI answers (GEO)',icon:'home'},{to:'r7',t:'Where the numbers come from',icon:'warn'}];
+  if(!g.length) return {toc,html:`<section id="r1"><p class="lead">No research yet.</p><p>Ask Claude: “/undercut:spy competitor.com ${esc(R.site.domain)}”. It reads their pages, checks what people search, and fills this page.</p></section>`};
+  const names=c.map(x=>x.domain).join(' and ');
+  let o=`<section id="r1"><p class="lead">${esc(names)} ${c.length>1?'have':'has'} a page for ${g.length} searches in your field. ${esc(me)} has ${g.length-miss.length}. You miss ${miss.length}, and ${strong.length} of those have strong demand.</p>
+    <div class="key"><span><i></i>You have a page: ${g.length-miss.length}</span><span><i class="miss"></i>You miss: ${miss.length}</span></div>
+    <div class="units" role="group" aria-label="Every search, one square each">${[...g].sort((a,b)=>b.have-a.have).map(x=>`<button class="${x.have?'':'miss'}" aria-label="${esc(x.phrase)}: ${x.have?'you have '+path(x.your_page):'you miss it'}${x.demand==='strong'?', strong demand':''}"></button>`).join('')}</div><p class="cap" id="cap">Point at a square to see the search.</p></section>`;
+  o+=`<section id="r2"><h2>Competitors</h2><p class="sub">Read from their own sitemap, following their robots.txt.</p>${c.map(x=>`<h3>${A('https://'+x.domain,x.domain)}</h3><div class="tw"><table><tr><th>Pages listed</th><th>Read for you</th><th>Average length</th><th>They publish most in</th><th>Read on</th></tr><tr><td>${n0(x.pages)}</td><td>${n0(x.read)}</td><td>${n0(x.words)} words</td><td>${x.sections.map(s=>`${esc(s[0])} (${n0(s[1])})`).join(', ')||'–'}</td><td>${esc(x.date)}</td></tr></table></div>
+    <details><summary>The ${x.read} pages that were read</summary><div class="tw"><table><tr><th>Search it targets</th><th>Page</th><th class="n">Words</th></tr>${x.list.map(p=>`<tr><td>${esc(p.phrase)}</td><td>${A(p.url,p.title||path(p.url))}</td><td class="n">${n0(p.words)}</td></tr>`).join('')}</table></div></details>`).join('')}</section>`;
+  o+=`<section id="r3"><h2>What people search</h2><p class="sub">“Strong” means Google itself finishes the search for you before you typed it all. It is a real signal, not a number. ${R.exact?'Exact monthly searches come from your Keyword Planner export.':'For exact monthly numbers, add a free Google Keyword Planner export.'}</p><div class="tw"><table><tr><th>Search</th><th>Demand</th>${R.exact?'<th class="n">A month</th>':''}<th>People also type</th></tr>${g.map(x=>`<tr><td>${esc(x.phrase)}</td><td style="white-space:nowrap">${dem(x.demand)}</td>${R.exact?`<td class="n">${esc(x.google_monthly||'–')}</td>`:''}<td class="sub">${x.related.slice(0,3).map(esc).join(', ')||'–'}</td></tr>`).join('')}</table></div>${Object.keys(R.questions).length?`<h3>The questions behind them</h3>${Object.entries(R.questions).map(([k,v])=>`<details><summary>${esc(k)} <span class="sub">· ${pl(v.questions.length,'question')}</span></summary><div class="chips">${v.questions.concat(v.also).slice(0,24).map(q=>`<span>${esc(q)}</span>`).join('')}</div></details>`).join('')}`:''}</section>`;
+  const list=gapShow==='miss'?miss:g.filter(x=>x.have);
+  o+=`<section id="r4"><h2>The gap</h2><div class="seg" role="group" aria-label="Show"><button data-gap="miss" aria-pressed="${gapShow==='miss'}">You Miss ${miss.length}</button><button data-gap="have" aria-pressed="${gapShow!=='miss'}">You Have ${g.length-miss.length}</button></div><div class="tw"><table><tr><th>Search</th><th>Demand</th><th>Their page</th><th>Your page</th></tr>${list.map(x=>`<tr><td>${esc(x.phrase)}</td><td style="white-space:nowrap">${dem(x.demand)}</td><td>${A(x.their_page,path(x.their_page))}</td><td>${x.your_page?A(x.your_page,path(x.your_page)):'<span class="sub">None</span>'}</td></tr>`).join('')}</table></div></section>`;
+  o+=`<section id="r5"><h2>Why these articles</h2><p class="sub">Every topic had to pass the same checks. One that failed is shown too.</p>${T.map(t=>{const x=g.find(y=>y.phrase===t.phrase)||{};return `<div class="topic"><h3>${esc(t.phrase)}${t.slug?'':' <span class="sub">· not written yet</span>'}</h3><ul>${x.their_page?li(true,`A competitor has a page: ${A(x.their_page,path(x.their_page))}`):''}${li(!x.your_page,x.your_page?`You already have ${esc(path(x.your_page))}`:'You have no page for it')}${li(x.demand==='strong',`Google suggests it: ${esc(x.demand||'not checked')}`)}${t.winners&&t.winners.length?li(null,`Shows up today: ${t.winners.map(w=>A(w.url,w.site)+(w.kind?` (${esc(w.kind)})`:'')).join(', ')}. ${t.you?'You show up too.':`${esc(me)} does not.`}`):''}${t.gap_found?li(null,esc(t.gap_found)):''}${t.ours?li(true,`Only you have: ${esc(t.ours)}`):''}${t.skipped?li(false,esc(t.skipped)):''}</ul>${t.slug?`<div class="row"><button data-open="${esc(t.slug)}">Read the Article</button></div>`:''}</div>`}).join('')||'<p>Claude adds the reasons here when it picks the topics.</p>'}</section>`;
+  o+=`<section id="r6"><h2>AI answers (GEO)</h2><p class="sub">GEO means being in the answer when someone asks ChatGPT, Gemini, Claude or Perplexity. Google says its AI answers need no special tricks: the page must be indexed and allowed to show a snippet. So first: can they read you? Then: are you easy to quote?</p>`;
+  if(ai.length) o+=`<h3>Who gets named today</h3>${ai.map(a=>`<div class="topic"><h3>“${esc(a.question)}”</h3><ul>${li(a.you,a.you?`${esc(me)} is named`:`${esc(me)} is not named`)}${li(null,`${esc(a.engine)}, ${esc(a.date)}, used: ${a.sources.map(esc).join(', ')}`)}${a.said?li(null,`It answered: ${esc(a.said)}`):''}${a.chance?li(true,esc(a.chance)):''}</ul><div class="row asks">${[['Ask ChatGPT','https://chatgpt.com/?q='],['Ask Perplexity','https://www.perplexity.ai/search?q='],['Ask Google AI','https://www.google.com/search?udm=50&q=']].map(x=>A(x[1]+encodeURIComponent(a.question),x[0])).join('')}</div></div>`).join('')}`;
+  if(geo) o+=`<h3>Can they read ${esc(geo.domain)}?</h3><div class="tw"><table><tr><th>Crawler</th><th>What it feeds</th><th>Your robots.txt</th></tr>${geo.bots.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.for)}</td><td>${b.allowed?'Allowed':'Blocked'}</td></tr>`).join('')}</table></div>`;
+  const q=(p)=>[li(p.answer_first,p.answer_first?`Answers in the first paragraph (${p.first_words} words)`:p.first_words>60?`First paragraph is long (${p.first_words} words), put the answer first`:'First paragraph does not answer the title'),li(p.questions>0,p.questions?pl(p.questions,'question heading'):'No question headings'),li(p.tables+p.lists>0,`${pl(p.lists,'list')}, ${pl(p.tables,'table')}`),li(p.numbers>3,`${pl(p.numbers,'number')} an assistant could quote`),li(p.data.length>0,p.data.length?'Tells machines what it is: '+p.data.join(', '):'No structured data'),li(p.date,p.date?'Shows its date':'No date')].join('');
+  if(R.drafts.length) o+=`<h3>Are your new articles easy to quote?</h3>${R.drafts.map(p=>`<details><summary>${esc(p.title)}</summary><div><ul class="plain">${q(p)}</ul><div class="row"><button data-open="${esc(p.slug)}">Read the Article</button></div></div></details>`).join('')}`;
+  o+=`<p class="fine">No one outside these companies knows how answers are picked, so there is no GEO score here. Sources: ${A('https://developers.google.com/search/docs/appearance/ai-features','Google on AI features')}, ${A('https://platform.openai.com/docs/bots','OpenAI crawlers')}, ${A('https://docs.perplexity.ai/guides/bots','Perplexity crawlers')}, ${A('https://arxiv.org/abs/2311.09735','the GEO study')}.</p></section>`;
+  o+=`<section id="r7"><h2>Where the numbers come from</h2><ul class="plain">${li(true,'Their pages: their public sitemap, read politely, robots.txt followed')}${li(true,'Demand: Google’s public search suggestions')}${li(R.exact,R.exact?'Monthly searches: your Google Keyword Planner export':'Exact monthly searches: not used. Export them free from Google Keyword Planner and give Claude the file')}${li(R.gsc,R.gsc?'Your rankings: your Search Console export':'Your real rankings: not used. Export Performance from Google Search Console and give Claude the file')}${li(true,'Who shows up and AI answers: Claude’s own web search, with the date')}</ul><p class="sub">Nothing on this page is estimated. If a source was not used, it says so.</p></section>`;
+  return {toc,html:o};
+}
+
+const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5"/></svg>';
+const flow=a=>`<div class="flow">${a.map((x,i)=>`${i?arrow:''}<div class="${x[2]?'ok':''}"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('')}</div>`;
+const copy=(t,label)=>`<button data-copy="${esc(t)}" aria-label="Copy ${esc(label||t)}">Copy</button>`;
+const term=l=>{const cmds=l.filter(x=>x[0]==='>').map(x=>x.slice(1).trim());return `<div class="term">${l.map(x=>x[0]==='>'?`<span class="me">${esc(x.slice(1).trim())}</span>`:x[0]==='~'?`<span class="dim">${esc(x.slice(1))}</span>`:esc(x)).join('\n')}</div>${cmds.map(c=>`<p class="copyrow" style="max-width:40rem;margin:.4rem 0 .9rem"><code>${esc(c)}</code>${copy(c)}</p>`).join('')}`};
+const step=(t,who,body)=>`<li><b>${t}<span class="who">${who}</span></b>${body||''}</li>`;
+function dnsDraw(p,name,val){const f=p.fields;return `<ol class="crumb" aria-label="Where to click">${p.path.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="win"><div class="tb"><i></i><i></i><i></i><span>${esc(p.name)} – DNS for your domain</span></div><div class="bd"><div class="fld"><span>${esc(f.type||'Type')}</span><code>CNAME</code>${copy('CNAME','type')}</div><div class="fld"><span>${esc(f.name||'Name')}</span><code>${esc(name)}</code>${copy(name,'name')}</div><div class="fld"><span>${esc(f.value||'Value')}</span><code>${esc(val)}</code>${copy(val,'value')}</div>${f.ttl?`<div class="fld auto"><span>${esc(f.ttl)}</span><code>leave as it is</code><span></span></div>`:''}${p.id==='cloudflare'?'<div class="fld"><span>Proxy status</span><code>DNS only (grey cloud)</code><span></span></div>':''}<span class="sv">${esc(p.save||'Save')}</span></div></div>${(p.gotchas||[]).map(x=>`<p class="notebox">${esc(x)}</p>`).join('')}<p class="fine">A drawing, not a screenshot: your screen may look a little different. ${p.url?A(p.url,p.name+'’s own help page'):''}</p>`}
+function connect(){
+  const s=R.site, P=R.providers, me=R.github||'YOUR-GITHUB-NAME', dom=s.domain||'yoursite.com', blogd='blog.'+dom, cur=pick||('now'), mine=P.dns.find(p=>p.name===s.dns||p.aka&&p.aka.includes(s.dns));
+  const toc=[{to:'now',t:'Your setup',s:s.route==='repo'?'Connected':s.route==='cloudflare'?'Cloudflare':s.no_domain?'No domain':'GitHub Pages',icon:'home',on:cur==='now'},{to:'map',t:'Which one am I?',icon:'note',on:cur==='map'},{grp:'Every setup'},{to:'a',t:'GitHub and a host',s:'Vercel, Netlify, Cloudflare',icon:'live',on:cur==='a'},{to:'cf',t:'Domain at Cloudflare',icon:'live',on:cur==='cf'},{to:'other:'+((mine&&mine.id!=='cloudflare'&&mine.id)||'godaddy'),t:'Domain anywhere else',s:'GoDaddy, Namecheap and more',icon:'live',on:cur.startsWith('other')},{to:'none',t:'No domain',icon:'live',on:cur==='none'},{grp:'After'},{to:'google',t:'Get on Google',icon:'note',on:cur==='google'},{to:'fix',t:'If something goes wrong',icon:'warn',on:cur==='fix'}];
+  const gh=step('Sign in to GitHub','you, once',`<p>Type this in Terminal (Mac) or PowerShell (Windows). No GitHub command yet? Get it at ${A('https://cli.github.com','cli.github.com')}.</p>${term(P.gh_cli.lines)}<p>It shows a short code. Press Return, paste the code in the browser, press Authorize. Claude never sees your password.</p>`);
+  const pub=(t)=>step('Press Publish','you, one click',`<p>${t}</p>`);
+  let o='';
+  if(cur==='now'||cur==='a'){
+    const ok=s.route==='repo';
+    if(cur==='now'&&ok) o=`<p class="lead">You are connected. There is nothing to set up.</p>${flow([['Your articles','on this computer',1],['GitHub',R.repo,1],[s.host||'Your host','puts every push live',1],[plain(s.url),'live in about a minute',1]])}<p>${esc(s.proof||'')}</p><p class="sub">Claude checks this again right before anything is sent. If it stopped being true, nothing is sent.</p><ol class="steps2">${step('Read and approve','you','<p>In the Articles tab.</p>')}${pub('It lists every address and asks once more.')}${step('Done','automatic','<p>The address at the top turns green when the real page loads.</p>')}</ol>`;
+    else if(cur==='a') o=`<p class="lead">Your code is on GitHub, and a host shows it on your domain.</p>${flow([['Your articles','on this computer'],['GitHub','your repository'],['Vercel, Netlify or Cloudflare','puts every push live'],['yoursite.com/blog','live in about a minute']])}<p>Connected already? Then there is nothing to do. Claude proves it by comparing your GitHub code with your live site, file by file.</p><h2>Not connected yet, but you want yoursite.com/blog</h2><p class="sub">This changes how your site is put online, so Claude asks first. If you would rather not, use blog.yoursite.com instead: your site stays as it is.</p>${P.hosts.map(h=>`<h3>${esc(h.name)}</h3><ol class="steps2">${h.steps.map(x=>step(esc(x.t),x.who,x.lines?term(x.lines):x.d?`<p>${esc(x.d)}</p>`:'')).join('')}</ol><p class="fine">${A(h.url,h.name+'’s own help page')}</p>`).join('')}`;
+    else if(cur==='now') return connectAs(s.route==='cloudflare'?'cf':s.no_domain?'none':'other:'+((mine&&mine.id)||'godaddy'));
+  }
+  if(cur==='cf'||cur.startsWith('other')||cur==='none') o=body(cur);
+  function body(k){
+    if(k==='cf') return `<p class="lead">Your domain is at Cloudflare. The blog goes to ${esc(blogd)}, and your main site is not touched.</p>${flow([['Your articles','on this computer'],['Cloudflare','free account'],[blogd,'with padlock, in seconds']])}<ol class="steps2">${step('Sign in to Cloudflare','you, once',`<p>Type this in Terminal (Mac) or PowerShell (Windows). It needs ${A('https://nodejs.org','Node')}. If it asks “Ok to proceed?”, type y.</p>${term(P.wrangler_lines)}<p>Your browser opens. Press Allow. The list of permissions is long because it is Cloudflare’s standard sign-in. You can undo it any time with <code>npx wrangler logout</code>.</p>`)}${pub('Claude uploads the blog, adds the DNS record and the padlock for you.')}${step('Done','automatic','<p>Live in seconds. If only your own computer can’t open it yet, see “If something goes wrong”.</p>')}</ol>`;
+    if(k==='none') return `<p class="lead">No domain? The blog gets a free address on GitHub.</p>${flow([['Your articles','on this computer'],['GitHub Pages','free'],[`${me.toLowerCase()}.github.io/your-blog`,'live in about a minute']])}<ol class="steps2">${gh}${pub('Claude makes the repository and turns on the page.')}${step('Later: your own domain','you, any time','<p>Buy a domain anywhere, then run connect again with it. The articles move with you.</p>')}</ol><p class="notebox">GitHub Pages is free for a blog, but GitHub does not allow it for running an online shop.</p>`;
+    const id=k.split(':')[1], p=P.dns.find(x=>x.id===id)||P.dns[0];
+    return `<p class="lead">Your domain is somewhere else. The blog goes to ${esc(blogd)}, and your main site is not touched.</p>${flow([['Your articles','on this computer'],['GitHub Pages','free'],['One DNS record',p.name],[blogd,'often within the hour, up to a day']])}<p class="sub">Works the same if your site is on Wix, Shopify, Squarespace or anything else. Only the place where you add the record changes. Pick yours:</p><div class="pick" role="group" aria-label="Domain company">${P.dns.map(x=>`<button data-prov="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.name)}</button>`).join('')}</div><ol class="steps2">${gh}${pub('Claude makes the blog and turns on GitHub Pages.')}${step(`Add one record at ${esc(p.name)}`,'you, once',dnsDraw(p,'blog',me.toLowerCase()+'.github.io'))}${step('Done','automatic','<p>This page keeps checking. The padlock comes by itself. GitHub says it can take up to a day.</p>')}</ol>`}
+  function connectAs(k){pick=k;const r=connect();pick=null;r.toc.forEach(x=>x.on=x.to==='now');return r}
+  if(cur==='map'){const rows=[['Is your website’s code on GitHub, and does a push put it live?','Your blog: yoursite.com/blog','Vercel, Netlify, Cloudflare or GitHub Pages. You do nothing. Claude checks it for you.','a'],['Is your domain at Cloudflare?','Your blog: blog.yoursite.com','Sign in to Cloudflare once. The record and the padlock are added for you.','cf'],['Do you have a domain anywhere else?','Your blog: blog.yoursite.com','GoDaddy, Namecheap, Wix, Shopify, anything. Sign in to GitHub once, add one DNS record.','other:godaddy'],['No domain at all?','Your blog: your-name.github.io/my-blog','Sign in to GitHub once. Free. Add a domain later.','none']];
+    o=`<p class="lead">Start at the top. Stop at your first yes.</p><div class="ladder">${rows.map((r,i)=>`<div class="q">${esc(r[0])}</div><div class="y"><span>Yes</span>${arrow}</div><div class="a"><b>${esc(r[1])}</b><small>${esc(r[2])}</small><div class="asks"><button data-go="${r[3]}">Show the Steps</button></div></div>${i<3?`<div class="no"><span>No</span>${arrow}</div><div class="sp"></div>`:''}`).join('')}</div><p>You don’t have to know. Ask Claude: “Where is my domain, and which setup am I?” It looks up your domain and tells you.</p><p class="sub">In the last three, your website is not touched. The blog gets its own address next to it.</p>`}
+  if(cur==='google') o=`<p class="lead">Live is not the same as on Google. Two free steps.</p><ol class="steps2">${step('Tell Google about the blog','you, once',`<p>In ${A('https://search.google.com/search-console','Google Search Console')}:</p><ol class="crumb">${P.search_console.path.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="win"><div class="tb"><i></i><i></i><i></i><span>Search Console – Sitemaps</span></div><div class="bd"><div class="fld"><span>${esc(P.search_console.field)}</span><code>${esc(s.url)}/sitemap.xml</code>${copy(s.url+'/sitemap.xml','sitemap address')}</div><span class="sv">${esc(P.search_console.save)}</span></div></div><p class="fine">${A(P.search_console.url,'Google’s own help page')}</p>`)}${step('Link to the blog from your site','you or Claude','<p>Ask Claude: “Add a Blog link to my menu.” Google finds linked pages faster.</p>')}${step('Wait','automatic','<p>Google says it can take days or weeks. A sitemap is a hint, not a promise.</p>')}</ol>`;
+  if(cur==='fix') o=`<p class="lead">If something goes wrong</p>${P.problems.map(x=>`<details><summary>${esc(x.q)}</summary><div><p>${esc(x.a)}</p>${x.cmd?`<p class="copyrow" style="max-width:40rem"><code>${esc(x.cmd)}</code>${copy(x.cmd)}</p>`:''}${x.cmd2?`<p class="copyrow" style="max-width:40rem"><code>${esc(x.cmd2)}</code>${copy(x.cmd2)}</p>`:''}</div></details>`).join('')}`;
+  return {toc,html:o};
+}
+const copier=async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy)}catch(_){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand('copy')}b.textContent='Copied';say('Copied');setTimeout(()=>b.textContent='Copy',1500)};
+$('docin').addEventListener('click',copier);
+
+let was=false;
+async function refresh(){try{S=await api('/api/state');
+  if(was&&!S.job.running&&S.job.live.length){const p=S.posts.find(p=>S.job.live.includes(p.url));if(p)cur=p.slug} was=S.job.running; // show the first page that just went live
+  draw();if($('sheet').open)drawSheet()}catch(e){$('addr').querySelector('.where').textContent='Claude closed this page’s server'}}
+let first=true;
+refresh().then(function loop(){if(first&&S){first=false;if(!S.posts.length)go('research')}setTimeout(async()=>{await refresh();loop()},S&&S.job.running?700:1500)});
+</script>
+</body>
+</html>

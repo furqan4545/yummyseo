@@ -1,0 +1,5 @@
+{
+  "name": "undercut",
+  "owner": { "name": "Ali" },
+  "plugins": [{ "name": "undercut", "source": "./", "description": "Free SEO for Claude: competitor x-ray, content calendar, publishing and .gov links." }]
+}

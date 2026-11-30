@@ -1,0 +1,7 @@
+{
+  "name": "undercut",
+  "version": "0.2.0",
+  "description": "Free SEO for Claude: read every page a competitor has, find the searches they cover and you don't, plan and publish the articles, and earn real .gov links. No account, no subscription, no server.",
+  "license": "MIT",
+  "keywords": ["seo", "competitor-analysis", "content-calendar", "backlinks", "gov-backlinks", "broken-links"]
+}
