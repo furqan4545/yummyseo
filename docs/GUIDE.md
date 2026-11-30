@@ -1,11 +1,13 @@
 # YummySEO: the visual guide
 
-Every step, with pictures. The same pages are inside the tool: open **Connect** at `http://localhost:4320`.
+Every step, with pictures. Every page inside the tool explains itself the same way: what it is, the problem, how it gets fixed, your step.
 
 1. [Install](#1-install)
-2. [Research: what your competitors do and what people search](#2-research)
-3. [Articles: read and approve](#3-articles)
-4. [Which setup am I?](#4-which-setup-am-i)
+2. [Where you stand](#2-where-you-stand)
+   - [Overview](#overview) · [Searches](#searches) · [Google](#google) · [AI answers](#ai-answers)
+3. [What you do](#3-what-you-do)
+   - [Fixes](#fixes) · [Articles](#articles) · [Backlinks](#backlinks) · [Progress](#progress)
+4. [Go live: which setup am I?](#4-which-setup-am-i)
    - [A. GitHub and a host (Vercel, Netlify, Cloudflare)](#a-github-and-a-host)
    - [B. Domain at Cloudflare](#b-domain-at-cloudflare)
    - [C. Domain anywhere else (GoDaddy, Namecheap, Squarespace, Wix, Shopify...)](#c-domain-anywhere-else)
@@ -14,7 +16,7 @@ Every step, with pictures. The same pages are inside the tool: open **Connect** 
 6. [Get on Google](#6-get-on-google)
 7. [If something goes wrong](#7-if-something-goes-wrong)
 
-The pictures of domain companies are drawings with the real button names, checked on each company's own help page on 30 November 2026. Your screen may look a little different.
+The pictures of domain companies are drawings with the real button names, checked on each company's own help page on 30 November 2026. Your screen may look a little different. Account and project names in the pictures are placeholders.
 
 ---
 
@@ -32,47 +34,95 @@ Then open the folder of your website (or any empty folder) and type:
 /yummyseo:spy competitor.com yoursite.com
 ```
 
-When it is done, open **http://localhost:4320**. It has three tabs: **Research**, **Articles**, **Connect**. It runs on your computer only. No one else can open it.
+When it is done, open **http://localhost:4320**. It runs on your computer only. No one else can open it.
 
 ---
 
-## 2. Research
+## 2. Where you stand
 
-This is where you see what your competitors do, what people type into Google, and why each article was chosen.
+### Overview
 
-**The short answer.** One square is one search. Blue: you have a page. Empty: you miss it.
+One piece of the orange is one search. Filled: you have a page. Below it, the two ways people find you, with your number at each step.
 
-![The short answer](img/research-1-answer.png)
+![Overview](img/overview.png)
 
-**Competitors and searches.** How many pages they have, what they write about, and how strongly Google suggests each search.
+### Searches
 
-![Competitors](img/research-2-competitors.png)
+**A search is what someone types into Google.** The site with a page about it can get the visit.
 
-**The questions behind them.** Real questions people type.
+![Searches](img/searches-1.png)
 
-![Questions](img/research-3-searches.png)
+Press a search to see how people type it, your competitor's page and yours. **Write This Article** starts Claude on it.
 
-**The gap.** Every search they cover and you don't, with their page.
+![Every search, one by one](img/searches-2.png)
 
-![The gap](img/research-4-gap.png)
+### Google
 
-**Why these articles.** Each topic shows the checks it passed, who shows up today, and what only you can add. Topics that were skipped say why.
+**SEO is getting your page onto Google's list.**
 
-![Why these articles](img/research-5-why.png)
+![Google](img/google-1.png)
 
-**AI answers (GEO).** Who gets named when someone asks an AI, whether AI crawlers may read your site, and whether your articles are easy to quote. One click asks ChatGPT, Perplexity or Google AI the same question.
+Who is on the list for each search, and your article for it:
 
-![AI answers](img/research-6-ai-answers.png)
+![Who is on the list](img/google-2-who.png)
 
-**Where the numbers come from.** Nothing is estimated. If a source was not used, it says so. Want exact numbers? Give Claude two free exports: Google Keyword Planner and Search Console.
+**Can Google read your pages?** Eight parts of a page, numbered. Press **Fix** next to a problem.
 
-![Sources](img/research-7-sources.png)
+![Can Google read your pages](img/google-3-read.png)
+
+The lists come from Claude's web search, not from Google itself. Each one links to the real Google so you can look.
+
+### AI answers
+
+**GEO is getting AI to say your name.**
+
+![AI answers](img/ai-1.png)
+
+How AI picks, with real questions. Press **After your steps** to see what becomes possible.
+
+![How AI picks an app](img/ai-2-how.png)
+
+Everything AI needs, what you have now, and a button for each:
+
+![Everything AI needs](img/ai-3-needs.png)
+
+Nobody can promise what an AI says, and there is no GEO score. Open **Where the numbers come from** at the bottom to see every source.
 
 ---
 
-## 3. Articles
+## 3. What you do
 
-Type `/yummyseo:publish yoursite.com`. Claude writes the articles and shows them in your own site's design.
+Buttons that say Claude will do something work while Claude is listening. If it is not, the page shows one sentence to copy into Claude.
+
+### Fixes
+
+**A fix is a small change so Google and AI find you.** SEO fixes are for Google's list, GEO fixes are for AI's answer.
+
+![What is a fix](img/fixes-1-what.png)
+
+Open one: what it is, the problem, how it gets fixed, your step. Press **Approve** or **Skip**. You can undo.
+
+![One fix](img/fixes-2-one.png)
+
+GEO fixes work the same way.
+
+![A GEO fix](img/fixes-3-geo.png)
+
+When you have approved some, tell Claude **Do the approved fixes**. It does only those, shows you the change, and puts it online only after you say yes.
+
+![Approved](img/fixes-4-approved.png)
+
+### Articles
+
+**An article is one page that answers one search.** One small page in the picture is one article. Press it to read it.
+
+![What is an article](img/articles-0-what.png)
+
+Press **Write More** and choose how many. Every article gets something only you have, like a real test.
+
+![Write more](img/articles-4-more.png)
+
+Read it in your own site's design.
 
 ![Read an article](img/articles-1-read.png)
 
@@ -80,9 +130,31 @@ Press **Phone** to see it on a phone.
 
 ![Phone](img/articles-2-phone.png)
 
-Press **Ask for Change** to send a note to Claude, **Skip** to leave one out, **Approve** when it is good. Approval is for that exact text: if the article changes, you approve it again.
+Press **Ask for Change** to send a note to Claude, **Skip** to leave one out, **Approve** when it is good. Tick **Use this for every article** to make your note a rule. Approval is for that exact text: if the article changes, you approve it again.
 
 ![Ask for a change](img/articles-3-change.png)
+
+### Backlinks
+
+**A backlink is a link to you on someone else's page.** It counts the ones you have and shows the way to 50.
+
+![Backlinks](img/links-1.png)
+
+First the places you own, where nobody has to say yes. Other people come last.
+
+![The way to 50](img/links-2-way.png)
+
+You see every place before anything is added, and **Take Out** removes the lines again.
+
+![You see it first](img/links-3-you-see-it-first.png)
+
+Links from one website count less than links from many, and GitHub marks its links nofollow. Your number depends on what you own.
+
+### Progress
+
+**Progress is what Google counted.** Download one free file from Search Console and drop it on the page. It is read on your computer.
+
+![Progress](img/progress-1.png)
 
 ---
 
@@ -103,7 +175,7 @@ In B, C and D your website is not touched.
 
 ### A. GitHub and a host
 
-Claude compares your GitHub code with your live site, file by file. If they match and your host puts every push live, there is nothing to set up.
+Claude compares your GitHub code with your live site, file by file. If they match and your host puts every push live, there is nothing to set up: the **Go live** page shows the way your articles go.
 
 ![Connected](img/setup-1-connected.png)
 

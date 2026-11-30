@@ -1,0 +1,31 @@
+{
+ "profiles": [
+  {"id": "x", "name": "X", "url": "https://x.com/settings/profile", "how": "Website", "match": "(x|twitter)\\.com/"},
+  {"id": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com/in/me/", "how": "Contact info, Website", "match": "linkedin\\.com/"},
+  {"id": "instagram", "name": "Instagram", "url": "https://www.instagram.com/accounts/edit/", "how": "In the app: Edit profile, Links", "match": "instagram\\.com/"},
+  {"id": "youtube", "name": "YouTube channel", "url": "https://studio.youtube.com/", "how": "Customization, Links", "match": "youtube\\.com/"},
+  {"id": "ytdesc", "name": "YouTube videos, all at once", "url": "https://studio.youtube.com/", "how": "Content, tick videos, Edit, Description. Try one first", "match": "youtube\\.com/"},
+  {"id": "facebook", "name": "Facebook", "url": "https://www.facebook.com/me", "how": "About, Websites", "match": "facebook\\.com/"},
+  {"id": "threads", "name": "Threads", "url": "https://www.threads.com/", "how": "Edit profile, Links", "match": "threads\\.(net|com)/"},
+  {"id": "bluesky", "name": "Bluesky", "url": "https://bsky.app/", "how": "Edit profile", "match": "bsky\\.app/"},
+  {"id": "reddit", "name": "Reddit", "url": "https://www.reddit.com/settings/profile", "how": "Social links", "match": "reddit\\.com/"},
+  {"id": "pinterest", "name": "Pinterest", "url": "https://www.pinterest.com/settings/", "how": "Website", "match": "pinterest\\.com/"},
+  {"id": "producthunt", "name": "Product Hunt", "url": "https://www.producthunt.com/", "how": "Edit profile, Links", "match": "producthunt\\.com/"},
+  {"id": "devto", "name": "dev.to", "url": "https://dev.to/settings/profile", "how": "Website URL", "match": "dev\\.to/"},
+  {"id": "stackoverflow", "name": "Stack Overflow", "url": "https://stackoverflow.com/users/edit/current", "how": "Links", "match": "stackoverflow\\.com/"},
+  {"id": "gitlab", "name": "GitLab", "url": "https://gitlab.com/-/user_settings/profile", "how": "Website", "match": "gitlab\\.com/"},
+  {"id": "huggingface", "name": "Hugging Face", "url": "https://huggingface.co/settings/profile", "how": "Homepage", "match": "huggingface\\.co/"},
+  {"id": "gravatar", "name": "Gravatar", "url": "https://gravatar.com/profile", "how": "Links", "match": "gravatar\\.com/"},
+  {"id": "gbp", "name": "Google Business Profile", "url": "https://business.google.com/", "how": "Edit profile, Website", "match": "business\\.google\\.com/"}
+ ],
+ "share": [
+  {"id": "x", "name": "X", "url": "https://x.com/intent/post?text={t}&url={u}"},
+  {"id": "linkedin", "name": "LinkedIn", "url": "https://www.linkedin.com/sharing/share-offsite/?url={u}"},
+  {"id": "facebook", "name": "Facebook", "url": "https://www.facebook.com/sharer/sharer.php?u={u}"},
+  {"id": "threads", "name": "Threads", "url": "https://www.threads.com/intent/post?text={t}%20{u}"},
+  {"id": "bluesky", "name": "Bluesky", "url": "https://bsky.app/intent/compose?text={t}%20{u}"},
+  {"id": "reddit", "name": "Reddit", "url": "https://www.reddit.com/submit?url={u}&title={t}"},
+  {"id": "pinterest", "name": "Pinterest", "url": "https://www.pinterest.com/pin/create/button/?url={u}&description={t}"},
+  {"id": "tumblr", "name": "Tumblr", "url": "https://www.tumblr.com/widgets/share/tool?canonicalUrl={u}&title={t}"}
+ ]
+}

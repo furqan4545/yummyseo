@@ -4,15 +4,37 @@
 Review page: http://localhost:4320      Your site with the new blog in it: http://localhost:4321/blog"""
 import argparse, http.server, json, mimetypes, os, re, secrets, sys, threading, time, urllib.parse, webbrowser
 import datetime as dt
-import blog, connection, geo, golive, research
+import blog, connection, fixes, geo, golive, jobs, links, own, progress, research, topics
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOKEN = secrets.token_urlsafe(24)
 LOCK = threading.Lock()
 JOB = {"running": False, "steps": [], "error": "", "live": [], "left": []}
-PLAN = {"key": None, "at": 0, "v": None}
+PLAN = {"key": None, "at": 0, "v": None, "busy": False}
 RES = {"key": None, "v": None}
+OWN = {"running": "", "log": [], "total": 0}
 WORK, PORT = "yummyseo", 4320
+
+
+def rules():
+    """What the user wants in every article. One line each, so Claude reads it before writing."""
+    try:
+        return [x[2:].strip() for x in open(os.path.join(WORK, "rules.md"), encoding="utf-8").read().splitlines() if x.startswith("- ") and x[2:].strip()]
+    except OSError:
+        return []
+
+
+def save_rules(L):
+    p = os.path.join(WORK, "rules.md")
+    open(p + ".tmp", "w", encoding="utf-8").write("# Rules for every article\n\n" + "".join("- %s\n" % x for x in L))
+    os.replace(p + ".tmp", p)
+
+
+def make_plan(site, old=None):
+    try:
+        return golive.plan(WORK, site, old=old if old and old.get("steps") else None)
+    except golive.Stop as e:
+        return {"new": [], "how": "", "notes": [], "steps": [], "ready": False, "blocked": str(e)}
 
 
 def snapshot():
@@ -27,13 +49,23 @@ def snapshot():
                     "preview": "http://localhost:%d%s" % (PORT + 1, re.sub(r"^https?://[^/]+", "", blog.page_url(site, p["slug"]))),
                     "checked": s.get("checked", False), "warnings": blog.lint(WORK, site, p, posts)})
     key = json.dumps(st, sort_keys=True) + json.dumps([(p["slug"], p["hash"]) for p in posts])
-    if PLAN["key"] != key or time.time() - PLAN["at"] > 6:  # the steps look at GitHub and DNS, so not on every poll
-        try:
-            pl = golive.plan(WORK, site)
-        except golive.Stop as e:
-            pl = {"new": [], "how": "", "notes": [], "steps": [], "ready": False, "blocked": str(e)}
-        PLAN.update(key=key, at=time.time(), v=pl)
-    return {"site": {"name": site["name"], "domain": site["domain"], "url": site["url"], "base": base, "no_domain": site.get("no_domain", False)}, "posts": out, "bad": bad, "plan": PLAN["v"], "job": JOB, "preview": "http://localhost:%d" % (PORT + 1)}
+    if PLAN["v"] is None or PLAN["key"] is None:  # first time, or the user pressed Check Again: wait for the real answer
+        PLAN.update(v=make_plan(site), key=key, at=time.time())
+    else:
+        if PLAN["key"] != key:
+            PLAN.update(v=make_plan(site, PLAN["v"]), key=key, at=0)
+        if time.time() - PLAN["at"] > 6 and not PLAN["busy"]:  # looks at GitHub and DNS, so behind the page's back
+            PLAN["busy"] = True
+
+            def look(k=key):
+                try:
+                    v = make_plan(site)
+                    if PLAN["key"] == k:
+                        PLAN.update(v=v, at=time.time())
+                finally:
+                    PLAN["busy"] = False
+            threading.Thread(target=look, daemon=True).start()
+    return {"site": {"name": site["name"], "domain": site["domain"], "url": site["url"], "base": base, "no_domain": site.get("no_domain", False)}, "posts": out, "bad": bad, "plan": PLAN["v"], "job": JOB, "rules": rules(), "claude": {"listening": jobs.listening(WORK), "jobs": [j for j in jobs.load(WORK) if j["status"] in ("new", "taken")]}, "own": OWN, "preview": "http://localhost:%d" % (PORT + 1)}
 
 
 def preview_files():
@@ -74,6 +106,20 @@ def start_publish():
     threading.Thread(target=go, daemon=True).start()
 
 
+def own_run(what, ids):
+    """Adds or takes out the links the user ticked, one after the other, and shows each one as it happens."""
+    def go():
+        try:
+            getattr(own, what)(WORK, ids, say=lambda i, t: OWN["log"].append([i, t]))
+        except Exception as e:
+            OWN["log"].append(["", "Something unexpected: %s" % e])
+        OWN["running"] = ""
+        RES["key"] = None
+    if not OWN["running"]:
+        OWN.update(running=what, log=[], total=len(ids))
+        threading.Thread(target=go, daemon=True).start()
+
+
 def watch():
     """Keeps looking for pages that were sent but are not live yet, for example while a DNS record spreads."""
     while True:
@@ -86,11 +132,20 @@ def watch():
 
 
 def research_view():
-    key = json.dumps(research.stamp(WORK)) + json.dumps([p["hash"] for p in blog.load_posts(WORK)[0]])
+    key = json.dumps(research.stamp(WORK), default=str) + json.dumps([p["hash"] for p in blog.load_posts(WORK)[0]])
+    key += json.dumps([fixes.load_state(WORK), blog.load_state(WORK)], sort_keys=True)
     if RES["key"] != key:
         d = research.load(WORK)
         site, f = preview_files()
         d["drafts"] = [{"slug": p["slug"], "title": p["title"], **geo.quotable(f[blog.page_file(site, p["slug"])].decode(), p["title"])} for p in blog.load_posts(WORK)[0]]
+        d["fixes"] = fixes.build(WORK, d)
+        d["links"], d["progress"] = links.build(WORK), progress.load(WORK)
+        live = blog.load_state(WORK)
+        d["went_live"] = [{"title": p["title"], "url": blog.page_url(site, p["slug"]), "date": live[p["slug"]]["date"]} for p in blog.load_posts(WORK)[0] if live.get(p["slug"], {}).get("status") == "live" and live[p["slug"]].get("date")]
+        A = links._j(os.path.join(WORK, "audit.json"), {})
+        d["audit"] = {"pages": A["pages"], "date": A["date"], "checks": {n: len(x) for n, x in A["checks"]}, "missing": A["site"]["missing_page"], "title": A["detail"]["long_titles"].get("/", "")} if A else None
+        d["own"], d["topics"] = own.load(WORK), topics.view(WORK, blog.load_posts(WORK)[0])
+        d["places"] = json.load(open(os.path.join(HERE, "places.json"), encoding="utf-8"))
         d["providers"] = json.load(open(os.path.join(HERE, "providers.json"), encoding="utf-8"))
         d["site"] = {k: site.get(k) for k in ("domain", "name", "route", "url", "dns", "builder", "host", "branch", "folder", "no_domain", "link", "proof")}
         d["repo"] = connection.full_name(site.get("origin", "")) or ""
@@ -141,6 +196,16 @@ class Studio(Base):
         if not self.local() or self.headers.get("X-YummySEO") != TOKEN:
             return self.send(403, "no")
         n = int(self.headers.get("Content-Length") or 0)
+        if self.path == "/api/file":  # a Google export, read here and kept here
+            if n > 25_000_000:
+                return self.send(413, "That file is too big")
+            try:
+                with LOCK:
+                    kind, text = progress.take(WORK, self.rfile.read(n))
+            except (ValueError, SystemExit) as e:
+                return self.send(400, str(e), "text/plain; charset=utf-8")
+            RES["key"] = None
+            return self.send(200, json.dumps({"kind": kind, "text": text, "research": research_view()}, ensure_ascii=False), "application/json")
         if n > 20000:
             return self.send(413, "too long")
         b = json.loads(self.rfile.read(n) or b"{}")
@@ -162,9 +227,62 @@ class Studio(Base):
                     cur.pop("note", None)
                 if s == "note":
                     cur["note"] = str(b.get("note", ""))[:2000]
+                    rule = re.sub(r"\s+", " ", cur["note"]).strip()
+                    if b.get("always") and rule and rule not in rules():
+                        save_rules(rules() + [rule])
                 st[p["slug"]] = cur
                 blog.save_state(WORK, st)
             return self.send(200, json.dumps(snapshot(), ensure_ascii=False), "application/json")
+        if self.path == "/api/rule":
+            text, L = re.sub(r"\s+", " ", str(b.get("text", ""))).strip()[:500], rules()
+            with LOCK:
+                if b.get("remove") and text in L:
+                    L.remove(text)
+                elif text and not b.get("remove") and text not in L:
+                    L.append(text)
+                save_rules(L)
+            return self.send(200, json.dumps(snapshot(), ensure_ascii=False), "application/json")
+        if self.path == "/api/job":
+            with LOCK:
+                jobs.cancel(WORK, str(b.get("cancel"))) if b.get("cancel") else jobs.add(WORK, str(b.get("kind", "")), b.get("items") or ())
+            return self.send(200, json.dumps(snapshot(), ensure_ascii=False), "application/json")
+        if self.path == "/api/approveall":  # each one only with the exact text that was on the page
+            seen, n = b.get("hashes") or {}, 0
+            with LOCK:
+                st = blog.load_state(WORK)
+                for p in blog.load_posts(WORK)[0]:
+                    cur = st.get(p["slug"], {})
+                    if seen.get(p["slug"]) == p["hash"] and not JOB["running"] and blog.status_of(p, st) in ("draft", "changed"):
+                        st[p["slug"]] = {**{k: v for k, v in cur.items() if k != "note"}, "status": "approved", "hash": p["hash"]}
+                        n += 1
+                blog.save_state(WORK, st)
+            return self.send(200, json.dumps(snapshot(), ensure_ascii=False), "application/json")
+        if self.path == "/api/own":
+            what, ids = str(b.get("do", "")), [str(x) for x in b.get("ids") or []][:200]
+            if what == "find":
+                own.find(WORK)
+                RES["key"] = None
+            elif what in ("add", "remove") and ids:
+                own_run(what, ids)
+            elif what == "mark":
+                own.mark(WORK, str(b.get("id", "")), str(b.get("status", "")))
+            else:
+                return self.send(400, "not possible")
+            return self.send(200, json.dumps(research_view(), ensure_ascii=False), "application/json")
+        if self.path == "/api/link":
+            with LOCK:
+                ok = links.mark(WORK, str(b.get("url", "")), str(b.get("status", "")))
+            return self.send(200, json.dumps(research_view(), ensure_ascii=False), "application/json") if ok else self.send(400, "not possible")
+        if self.path == "/api/looklink":  # reads that one page again, only pages already on the list
+            u = str(b.get("url", ""))
+            if u not in {x["url"] for x in links.load(WORK)["pages"]}:
+                return self.send(400, "not possible")
+            won = links.again(WORK, u)
+            return self.send(200, json.dumps({"won": bool(won), "research": research_view()}, ensure_ascii=False), "application/json")
+        if self.path == "/api/fix":
+            with LOCK:
+                ok = fixes.mark(WORK, str(b.get("id", "")), str(b.get("status", "")))
+            return self.send(200, json.dumps(research_view(), ensure_ascii=False), "application/json") if ok else self.send(400, "not possible")
         if self.path == "/api/again":
             connection.forget()
             PLAN["key"] = None

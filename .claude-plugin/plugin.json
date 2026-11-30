@@ -1,7 +1,15 @@
 {
   "name": "yummyseo",
-  "version": "0.3.0",
+  "version": "0.6.0",
   "description": "YummySEO: see what your customers search that your competitor has a page for and you do not, write those pages with Claude, and publish them on your own website. Free.",
   "license": "MIT",
-  "keywords": ["seo", "geo", "keyword-research", "competitor-analysis", "content-calendar", "backlinks", "gov-backlinks", "broken-links"]
+  "keywords": [
+    "seo",
+    "geo",
+    "keyword-research",
+    "competitor-analysis",
+    "backlinks",
+    "gov-backlinks",
+    "broken-links"
+  ]
 }

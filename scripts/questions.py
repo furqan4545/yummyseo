@@ -21,11 +21,12 @@ def around(topic, country):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("topics", nargs="+"); ap.add_argument("--country", default="us"); ap.add_argument("-o", default="questions.json"); a = ap.parse_args()
-    T = []
+    ap = argparse.ArgumentParser(); ap.add_argument("topics", nargs="*"); ap.add_argument("--gap", help="gap.csv: take every search in it"); ap.add_argument("--max", type=int, default=40); ap.add_argument("--country", default="us"); ap.add_argument("-o", default="questions.json"); a = ap.parse_args()
+    import csv
+    T = [r["phrase"] for r in csv.DictReader(open(a.gap, encoding="utf-8"))] if a.gap else []
     for t in a.topics:
         T += [x.strip() for x in open(t, encoding="utf-8") if x.strip()] if os.path.isfile(t) else [t]
-    out = {t.lower(): around(t, a.country) for t in T[:12]}
+    out = {t.lower(): around(t, a.country) for t in dict.fromkeys(T[: a.max])}
     json.dump(out, open(a.o, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     for t, r in out.items():
         print("%s: %d questions, %d other searches" % (t, len(r["questions"]), len(r["also"])))

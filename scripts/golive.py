@@ -4,7 +4,7 @@
    golive.py --yes                  publish everything that is approved
    golive.py --remove SLUG --yes    take one article down
 Needs yummyseo/site.json (connect.py) and approvals in yummyseo/state.json (studio.py)."""
-import argparse, datetime as dt, json, os, re, shutil, subprocess, sys, time, urllib.parse
+import argparse, datetime as dt, json, os, re, secrets, shutil, subprocess, sys, time, urllib.parse, urllib.request
 import blog, connection
 
 # These files are never ours, whatever the folder is called.
@@ -50,7 +50,7 @@ def selection(work, remove=()):
     return keep, new, st
 
 
-def plan(work, site, remove=()):
+def plan(work, site, remove=(), old=None):  # old: the last plan, so a slow network never holds up the page
     keep, new, _ = selection(work, remove)
     out = {"new": [{"title": p["title"], "url": blog.page_url(site, p["slug"])} for p in new], "index": blog.index_url(site), "route": site["route"], "notes": []}
     if site["route"] == "repo":
@@ -63,9 +63,9 @@ def plan(work, site, remove=()):
     else:
         out["how"] = "Makes a public GitHub repository called “%s” with only the blog in it, and turns on GitHub Pages.%s" % (worker(site), "" if site.get("no_domain") else " Your main site is not touched.")
     sent = any(s.get("status") == "live" for s in blog.load_state(work).values())
-    out["steps"] = connection.steps(site, sent)
+    out["steps"] = old["steps"] if old else connection.steps(site, sent)
     out["ready"] = all(s["state"] != "todo" or (sent and s.get("values")) for s in out["steps"])
-    out["blind"] = sent and any(s.get("checked") for s in blog.load_state(work).values()) and not connection.here(site["url"])
+    out["blind"] = old.get("blind", False) if old else sent and any(s.get("checked") for s in blog.load_state(work).values()) and not connection.here(site["url"])
     if site.get("link", {}).get("verdict", "connected") != "connected":
         out["why"] = site["link"]["why"]
     return out
@@ -96,7 +96,7 @@ def to_repo(work, site, files, msg, say):
             for path in want:
                 if PROTECTED.search(path):
                     raise Stop("refusing to write " + path)
-                if path in old and not path.startswith(site["folder"] + "/img/") and not ours(git(site, "cat-file", "blob", old[path])):
+                if path in old and not path.startswith(site["folder"] + "/img/") and path != "%s/%s.txt" % (site["folder"], site.get("indexnow")) and not ours(git(site, "cat-file", "blob", old[path])):
                     raise Stop("%s already exists and was not made by this plugin, so it was left alone" % path)
             for path, sha in old.items():
                 if path not in want and (path.endswith(".html") or path.endswith("sitemap.xml")) and ours(git(site, "cat-file", "blob", sha)):
@@ -234,6 +234,12 @@ def publish(work, remove=(), say=lambda step, text, **k: print("  " + text, flus
         v = connection.verify(site)
         if v["verdict"] != "connected":
             raise Stop("Nothing was sent. " + v["why"])
+    if not site.get("indexnow"):  # a public word that proves the pages are yours, so Bing accepts the news
+        site["indexnow"] = secrets.token_hex(16)
+        p = os.path.join(work, "site.json")
+        d = {**json.load(open(p, encoding="utf-8")), "indexnow": site["indexnow"]}
+        json.dump(d, open(p + ".tmp", "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        os.replace(p + ".tmp", p)
     say("build", "Building %d %s" % (len(keep), "page" if len(keep) == 1 else "pages"))
     files = blog.build(work, site, keep)
     msg = ("Blog: publish " + ", ".join(p["slug"] for p in new)) if new else "Blog: take down " + ", ".join(remove)
@@ -257,8 +263,27 @@ def publish(work, remove=(), say=lambda step, text, **k: print("  " + text, flus
     return [blog.page_url(site, p["slug"]) for p in new if blog.page_url(site, p["slug"]) not in left], list(left)
 
 
+def indexnow(site, urls):
+    """Tells Bing and the other IndexNow search engines right away. ChatGPT search sometimes uses such providers."""
+    key = "%s/%s.txt" % (site["url"].rstrip("/"), site.get("indexnow"))
+    if not site["url"].startswith("https://") and "YUMMYSEO_INDEXNOW" not in os.environ:  # a local test is nobody's news
+        return False
+    if not urls or not site.get("indexnow") or connection.see(key)[1].strip() != site["indexnow"]:
+        return False
+    body = json.dumps({"host": urllib.parse.urlsplit(site["url"]).netloc, "key": site["indexnow"], "keyLocation": key, "urlList": urls}).encode()
+    q = urllib.request.Request(os.environ.get("YUMMYSEO_INDEXNOW", "https://api.indexnow.org/indexnow"), data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+    try:
+        with urllib.request.urlopen(q, timeout=20) as r:
+            return r.status in (200, 202)
+    except Exception:
+        return False
+
+
 def checked(work, site, posts):
     st = blog.load_state(work)
+    if indexnow(site, [blog.page_url(site, p["slug"]) for p in posts]):
+        for p in posts:
+            st[p["slug"]]["told"] = dt.date.today().isoformat()
     for p in posts:
         st[p["slug"]]["checked"] = True
     blog.save_state(work, st)

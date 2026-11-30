@@ -256,6 +256,8 @@ def build(work, site, items):
     out["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- %s -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % (
         MARK, "".join("  <url><loc>%s</loc><lastmod>%s</lastmod></url>\n" % (esc(u), d) for u, d in
                       ([(index_url(site), items[0][1])] if items else []) + [(page_url(site, p["slug"]), d) for p, d in items]))).encode()
+    if site.get("indexnow"):
+        out[site["indexnow"] + ".txt"] = site["indexnow"].encode()
     names = set(re.findall(r'src="%s/img/([^"]+)"' % re.escape(base_path(site)), "".join(v.decode() for k, v in out.items() if k.endswith(".html"))))
     for n in names:
         f = os.path.join(work, "posts", "img", os.path.basename(n))
