@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /p/
+Disallow: /api/
+Disallow: /settings
+
+Sitemap: https://yummyseo.com/sitemap.xml

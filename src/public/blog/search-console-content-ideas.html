@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get a month of blog ideas from Search Console in 2 minutes · YummySEO</title>
+<meta name="description" content="One regex shows the questions people ask Google when your site shows up. Group them by topic, then write one checked post a day.">
+<link rel="canonical" href="https://yummyseo.com/blog/search-console-content-ideas">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141113" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yummyseo.com/blog/search-console-content-ideas">
+<meta property="og:site_name" content="YummySEO">
+<meta property="og:title" content="Get a month of blog ideas from Search Console in 2 minutes">
+<meta property="og:description" content="One regex showed us 20 questions: seen 32 times, clicked 0 times. Every step from the video, then how to plan posts without spamming Google.">
+<meta property="og:image" content="https://yummyseo.com/blog/search-console-content-ideas.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A month of blog ideas from Google. YummySEO blog.">
+<meta property="article:published_time" content="2026-12-08">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Get a month of blog ideas from Search Console in 2 minutes", "description": "One regex shows the questions people ask Google when your site shows up. Group them by topic, then write one checked post a day.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://yummyseo.com/blog/search-console-content-ideas.png", "mainEntityOfPage": "https://yummyseo.com/blog/search-console-content-ideas", "author": {"@type": "Organization", "name": "YummySEO", "url": "https://yummyseo.com/"}, "publisher": {"@type": "Organization", "name": "YummySEO", "url": "https://yummyseo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummySEO", "item": "https://yummyseo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://yummyseo.com/blog"}, {"@type": "ListItem", "position": 3, "name": "A month of blog ideas from Search Console", "item": "https://yummyseo.com/blog/search-console-content-ideas"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does the regex find?", "acceptedAnswer": {"@type": "Answer", "text": "Searches that start with a question word, like how, what, why, can or does, plus any search with a question mark in it."}}, {"@type": "Question", "name": "My site isn’t in English. Does it work?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly. Swap your question words in between the ( and ), split by |. If your words have accents or use another alphabet, like Russian, Arabic or Hindi, take out \\b. Or ask ChatGPT or Claude for an RE2 regex without \\b."}}, {"@type": "Question", "name": "Why do I see so few questions?", "acceptedAnswer": {"@type": "Answer", "text": "Pick Last 16 months. New sites have little data. Google also leaves out some rare searches to protect privacy."}}, {"@type": "Question", "name": "Does Google limit how many posts I can publish a day?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google sets no number of posts per day. It cares whether each page helps people. Making many pages that add nothing can count as scaled content abuse. One checked post a day is our own pace. The Request indexing button in Search Console has a daily limit, so let your sitemap do the work."}}, {"@type": "Question", "name": "Can I write the posts with AI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if a person checks it. Google says AI can help you research and structure your own work, and it asks you to fact-check every AI post before it goes live. Lots of AI posts that add nothing can count as spam."}}, {"@type": "Question", "name": "Will this get me clicks?", "acceptedAnswer": {"@type": "Answer", "text": "Nobody can promise that. It shows you real questions to answer. Answer them well, one page per topic, and check Search Console again in a few weeks."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#step-1">Skip to step 1</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="/plugin" aria-label="YummySEO home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ys-logo" x1="0" y1="2" x2="0" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2669C"/><stop offset=".55" stop-color="#F09AA0"/><stop offset="1" stop-color="#F7C878"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#ys-logo)"/><circle cx="50" cy="50" r="43" fill="#FFF4EA"/><circle cx="50" cy="50" r="40" fill="url(#ys-logo)"/><path d="M50.00 44.00L50.00 10.00" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M53.24 44.95L71.63 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.46 47.51L86.39 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.94 50.85L89.59 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M54.53 53.93L80.23 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M51.69 55.76L61.27 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M48.31 55.76L38.73 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M45.47 53.93L19.77 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.06 50.85L10.41 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.54 47.51L13.61 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M46.76 44.95L28.37 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>YummySEO</span>
+    </a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="/steps">Step by step</a>
+      <a href="/blog">Blog</a>
+      <a href="/plugin#faq">Questions</a>
+      <a href="/plugin#help">Help</a>
+    </nav>
+    <div class="bar-end">
+      <a class="gh" href="https://github.com/furqan4545/yummyseo" rel="noopener" aria-label="YummySEO on GitHub" title="YummySEO on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="btn btn-small" href="/yummyseo-setup.md" download>Claude file</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+<header class="page-head">
+  <div class="wrap reveal">
+    <p class="eyebrow"><a class="crumb" href="/blog">Blog</a></p>
+    <h1>Get a month of blog ideas from Search Console in 2 minutes</h1>
+    <ul class="list lead-list">
+      <li>Search Console knows the exact questions people type into Google when your site shows up.</li>
+      <li>One line of code from ChatGPT or Claude shows the whole list. On yummyorange.com, our Mac app’s site, it found 20 questions: seen 32 times, clicked 0 times.</li>
+      <li>Here’s every step from the video, then how to turn the list into posts without spamming Google.</li>
+    </ul>
+    <p class="post-meta"><time datetime="2026-12-08">8 Dec 2026</time> · 6 min read · We ran every step on our own site, <a href="https://yummyorange.com/" rel="noopener">yummyorange.com</a>.</p>
+    <ul class="facts" aria-label="What you need">
+      <li>Google Search Console (free)</li>
+      <li>ChatGPT or Claude (free plan is fine)</li>
+      <li>2 minutes</li>
+    </ul>
+    <nav class="toc" aria-label="Steps">
+      <ol>
+        <li><a href="#step-1"><span>1</span>Performance</a></li>
+        <li><a href="#step-2"><span>2</span>Ask for the regex</a></li>
+        <li><a href="#step-3"><span>3</span>Add filter</a></li>
+        <li><a href="#step-4"><span>4</span>Paste and apply</a></li>
+        <li><a href="#step-5"><span>5</span>Read the questions</a></li>
+        <li><a href="#step-6"><span>6</span>Group them</a></li>
+        <li><a href="#step-7"><span>7</span>One a day</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<section class="steps-sec" aria-label="The steps">
+  <div class="wrap">
+    <ol class="steps">
+
+      <li class="step" id="step-1" data-title="Open Performance">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">1</span>Step 1</p>
+          <h2>Open Search Console, then Performance</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Open <a href="https://search.google.com/search-console" rel="noopener">Google Search Console</a>. It’s free.</li>
+            <li>No site there yet? Click <strong>Add property</strong>, type your site and follow the steps to prove it’s yours. Data starts a few days later.</li>
+            <li>Pick your site, then click <strong>Performance</strong> on the left.</li>
+          </ul>
+          <p class="note">Search Console only shows searches where your site already showed up. So every question you find later is a real search, and your site already shows up for it.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console</span></div>
+            <a class="zoom" href="/img/rg-performance-730.webp" aria-label="Open the picture full size"><img src="/img/rg-performance-730.webp" sizes="(min-width: 960px) 600px, 100vw" width="730" height="720" loading="lazy" decoding="async" alt="Google Search Console with the yummyorange.com property picked. The left menu shows Overview, Insights, Performance (highlighted), URL inspection and Indexing."></a>
+          </div>
+          <figcaption>Click <strong>Performance</strong>.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-2" data-title="Ask for the regex">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">2</span>Step 2</p>
+          <h2>Ask ChatGPT or Claude for the question regex</h2>
+          <p class="meta"><span class="who claude">ChatGPT or Claude</span><span>30 seconds</span></p>
+          <ul class="list dos">
+            <li>Open <a href="https://chatgpt.com/" rel="noopener">ChatGPT</a> or <a href="https://claude.ai/" rel="noopener">Claude</a>. The free plan is fine.</li>
+            <li>Send this:</li>
+          </ul>
+          <div class="cmd"><code>Create a regex that filters Search Console queries to only questions</code><button class="copy" type="button" data-copy="Create a regex that filters Search Console queries to only questions">Copy</button></div>
+          <ul class="list dos">
+            <li>It answers with one line of code. Copy it.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example: what Claude gave us</p>
+            <div class="cmd"><code>(?i)^(who|<wbr>whom|<wbr>whose|<wbr>what|<wbr>when|<wbr>where|<wbr>which|<wbr>why|<wbr>how|<wbr>is|<wbr>are|<wbr>was|<wbr>were|<wbr>am|<wbr>do|<wbr>does|<wbr>did|<wbr>can|<wbr>could|<wbr>should|<wbr>would|<wbr>will|<wbr>shall|<wbr>may|<wbr>might|<wbr>has|<wbr>have|<wbr>had)\b|<wbr>\?</code><button class="copy" type="button" data-copy="(?i)^(who|whom|whose|what|when|where|which|why|how|is|are|was|were|am|do|does|did|can|could|should|would|will|shall|may|might|has|have|had)\b|\?">Copy</button></div>
+            <ul class="list">
+              <li><code>(?i)</code> means capitals don’t matter.</li>
+              <li><code>^</code> means the search starts with the word, like <q>how</q> or <q>can</q>.</li>
+              <li><code>\b</code> means a whole word, so <q>how</q> matches but <q>however</q> doesn’t.</li>
+              <li><code>|\?</code> also keeps any search with a question mark in it.</li>
+            </ul>
+          </div>
+          <details class="more">
+            <summary>If Search Console says the regex is wrong</summary>
+            <ul class="list">
+              <li>Search Console uses <a href="https://github.com/google/re2/wiki/Syntax" rel="noopener">RE2</a>. Patterns with lookahead like <code>(?=…)</code> don’t work there.</li>
+              <li>Paste the error back into the chat and ask for an RE2 version. Or just copy the line above: it works.</li>
+            </ul>
+          </details>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Claude</span></div>
+            <a class="zoom" href="/img/rg-claude-1520.webp" aria-label="Open the picture full size"><img src="/img/rg-claude-1520.webp" srcset="/img/rg-claude-900.webp 900w, /img/rg-claude-1520.webp 1520w" sizes="(min-width: 960px) 600px, 100vw" width="1520" height="514" loading="lazy" decoding="async" alt="A Claude chat. The message says: Create a regex that filters Search Console queries to only questions. Claude answers: Here’s a regex for Google Search Console (it uses RE2 syntax), then the regex in a code box."></a>
+          </div>
+          <figcaption>One message, one line of code.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-3" data-title="Add a Query filter">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">3</span>Step 3</p>
+          <h2>Back in Search Console, add a Query filter</h2>
+          <p class="meta"><span class="who you">You</span><span>15 seconds</span></p>
+          <ul class="list dos">
+            <li>Above the chart, click <strong>+ Add filter</strong>.</li>
+            <li>Pick <strong>Query</strong>. A query is the words someone typed into Google.</li>
+          </ul>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Performance</span></div>
+            <a class="zoom" href="/img/rg-query-1122.webp" aria-label="Open the picture full size"><img src="/img/rg-query-1122.webp" srcset="/img/rg-query-900.webp 900w, /img/rg-query-1122.webp 1122w" sizes="(min-width: 960px) 600px, 100vw" width="1122" height="674" loading="lazy" decoding="async" alt="The Query filter box that opens after + Add filter, then Query. Filter tab, a Queries containing dropdown, an empty Keyword box, Cancel and Apply."></a>
+          </div>
+          <figcaption>+ Add filter › <strong>Query</strong> opens this box.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-4" data-title="Paste and apply">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">4</span>Step 4</p>
+          <h2>Pick Custom (regex), paste, apply</h2>
+          <p class="meta"><span class="who you">You</span><span>15 seconds</span></p>
+          <ul class="list dos">
+            <li>Change the first box to <strong>Custom (regex)</strong>. Keep <strong>Matches regex</strong>.</li>
+            <li>Paste the line from step 2 and click <strong>Apply</strong>.</li>
+          </ul>
+          <details class="more">
+            <summary>Where the boxes are</summary>
+            <ul class="list">
+              <li>The first box says <strong>Queries containing</strong> at the start. Click it to see <strong>Custom (regex)</strong>.</li>
+              <li>Apply turns blue once the regex is in.</li>
+            </ul>
+          </details>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Query filter</span></div>
+            <a class="zoom" href="/img/rg-pasted-1200.webp" aria-label="Open the picture full size"><img src="/img/rg-pasted-1200.webp" srcset="/img/rg-pasted-900.webp 900w, /img/rg-pasted-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="760" loading="lazy" decoding="async" alt="The Query filter dialog. Filter tab, Custom (regex), Matches regex, and the pasted regex starting (?i)^(who|whom|whose|what|when|where|which|why|how|is|are. Cancel and a blue Apply button."></a>
+          </div>
+          <figcaption><strong>Custom (regex)</strong>, paste, <strong>Apply</strong>.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-5" data-title="Read the questions">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">5</span>Step 5</p>
+          <h2>Read the questions people really ask</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Scroll down to the table. Every row is a question someone typed into Google, and your site showed up for it.</li>
+            <li>Skim the list and drop rows that aren’t real questions, like <q>not for windows?</q>.</li>
+            <li>Click the 4 cards above the chart to see clicks, impressions, CTR and position. An impression means your link showed up.</li>
+            <li>This is the list to write from. Not what you <em>think</em> people ask. What they <em>actually</em> ask.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <div class="ba" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <div><small>Questions</small><strong>20</strong></div>
+              <div><small>Seen</small><strong>32 times</strong></div>
+              <div class="after"><small>Clicked</small><strong>0 times</strong></div>
+            </div>
+            <p class="ex-more">yummyorange.com, our Mac app’s site, last 3 months, checked 8 Dec 2026. Average position 12.1, so mostly the second page of Google.</p>
+          </div>
+          <p class="note">Few questions? Change the date range to <strong>Last 16 months</strong>. The table shows at most 1,000 rows, and Google leaves out some rare searches to protect privacy.</p>
+        </div>
+        <figure class="shot shot-tall reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Top queries</span></div>
+            <a class="zoom" href="/img/rg-questions-632.webp" aria-label="Open the picture full size"><img src="/img/rg-questions-632.webp" sizes="(min-width: 960px) 600px, 100vw" width="632" height="1121" loading="lazy" decoding="async" alt="The Top queries table with the question filter on, first 10 rows: how to cut videos on mac, how to cut a video on mac, how to cut video on mac, how to trim a video in mac, how to convert video to audio on macbook, how to trim video mac, how to trim a video on macbook, how to trim videos on mac, not for windows?, how to convert pdf to word for free on mac."></a>
+          </div>
+          <figcaption>The first 10 of our 20 rows. The rest are in step 6.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-6" data-title="Group them">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">6</span>Step 6</p>
+          <h2>Group the questions by topic</h2>
+          <p class="meta"><span class="who you">You</span><span>5 minutes</span></p>
+          <ul class="list dos">
+            <li>Put questions that want the same thing in one group. <q>How to cut a video on mac</q> and <q>how to trim videos on mac</q> want the same answer.</li>
+            <li><strong>One group = one page.</strong> Never one page per wording.</li>
+            <li>A group your site already answers: add the missing answers to that page. A group with no page: that’s a new post.</li>
+            <li>Lots of questions? Ask ChatGPT or Claude to group them:</li>
+          </ul>
+          <div class="cmd"><code>Here are the questions people ask Google when my site shows up. Group them by the one job the person wants done. For each group give a short name, the questions in it, and whether one of my pages already answers it. Make one group per job, never one per wording. My pages: [paste your page list]. Questions: [paste the list]</code><button class="copy" type="button" data-copy="Here are the questions people ask Google when my site shows up. Group them by the one job the person wants done. For each group give a short name, the questions in it, and whether one of my pages already answers it. Make one group per job, never one per wording. My pages: [paste your page list]. Questions: [paste the list]">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example: 19 questions, 4 topics</p>
+            <p>12 of our 19 real questions were the same question, asked 12 ways. One row, <q>not for windows?</q>, only matched because of its question mark, so we dropped it.</p>
+          </div>
+            <div class="ex">
+              <p class="ex-h">Cut or trim a video on a Mac · 12 questions</p>
+              <p>how to cut videos on mac; how to cut a video on mac; how to cut video on mac; how to trim a video in mac; how to trim video mac; how to trim a video on macbook; how to trim videos on mac; how to trim video in macbook; how to cut a video in mac; how to cut an mp4 video on mac; how to trim video on mac; how to trim a video on mac.</p>
+              <p class="ex-more">Already answered by <a href="https://yummyorange.com/trim-video-on-mac" rel="noopener">trim-video-on-mac</a>.</p>
+            </div>
+            <div class="ex">
+              <p class="ex-h">Turn a video into MP3 or audio · 5 questions</p>
+              <p>how to convert video to audio on macbook; how to transfer video to mp3 on mac; how to convert video to mp3 on mac; how to convert video to audio mac; how to convert mp4 to mp3 on mac.</p>
+              <p class="ex-more">Already answered by <a href="https://yummyorange.com/video-to-mp3-on-mac" rel="noopener">video-to-mp3-on-mac</a>.</p>
+            </div>
+            <div class="ex">
+              <p class="ex-h">PDF to Word · 1 question</p>
+              <p>how to convert pdf to word for free on mac.</p>
+              <p class="ex-more">Already answered by <a href="https://yummyorange.com/pdf-to-word-on-mac" rel="noopener">pdf-to-word-on-mac</a>.</p>
+            </div>
+            <div class="ex">
+              <p class="ex-h">Change a file’s format · 1 question</p>
+              <p>how to change file format on mac.</p>
+              <p class="ex-more">Already answered by <a href="https://yummyorange.com/convert-files-on-mac" rel="noopener">convert-files-on-mac</a>.</p>
+            </div>
+          <p class="note">So for us, 19 real questions meant 4 topics, and we already had a page for each. Our job is to make those 4 pages answer the questions better, not to write 19 posts. On a bigger site, or with 16 months of data, you may find groups with no page. Those are your new posts.</p>
+        </div>
+
+      </li>
+
+      <li class="step" id="step-7" data-title="One post a day">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">7</span>Step 7</p>
+          <h2>Write one post a day, not 30 at once</h2>
+          <p class="meta"><span class="who you">You</span><span>every day</span></p>
+          <ul class="list dos">
+            <li>Write one group a day. Start with the groups that get impressions but have no page yet.</li>
+            <li>AI can help you research and draft. Then add what only you have: your own test, your screenshots, your real numbers.</li>
+            <li>Read and fact-check every post before it goes live, title and description too.</li>
+            <li>Don’t publish 30 AI posts in one day, and don’t make a page for every wording.</li>
+            <li>New post live? Make sure it’s in your sitemap. Don’t keep clicking <strong>Request indexing</strong>.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">What Google says</p>
+            <ul class="list">
+              <li>AI is fine when it helps: <q>Appropriate use of AI or automation is not against our guidelines.</q> (<a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" rel="noopener">Google, 2023</a>)</li>
+              <li>Mass AI pages are not. Making <q>many pages without adding value for users</q> can break the <a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener">scaled content abuse</a> policy. (<a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="noopener">Google’s AI content guidance</a>)</li>
+              <li>That includes a page for every wording of a search, when it’s done mainly to game rankings. (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google’s AI features guide</a>)</li>
+              <li>More pages don’t make a better site: <q>a high quantity of pages doesn’t make a website higher quality</q>. (<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google’s AI features guide</a>)</li>
+              <li>Google asks you to <q>manually factcheck and review all AI-generated content</q> before it goes live. (<a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="noopener">Google’s AI content guidance</a>)</li>
+            </ul>
+          </div>
+          <p class="note"><strong>Is there a daily limit?</strong> Google sets no number of posts per day. One a day is our own pace, not a Google rule. It’s slow enough to check every post, and steady enough to turn a list of questions into real pages. The <a href="https://support.google.com/webmasters/answer/9012289" rel="noopener">Request indexing</a> button does have a daily limit, and Google doesn’t say the number. For many pages, Google says to submit a sitemap.</p>
+        </div>
+
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="steps-sec" aria-label="Next">
+  <div class="wrap">
+    <div class="step-text reveal">
+      <h2>Ready to write?</h2>
+      <ul class="list">
+        <li>To write each page with Claude, read <a href="/blog/search-console-questions">Find what people ask Google, then write it with Claude</a>.</li>
+        <li>To fix a page that shows up but gets no clicks, read <a href="/blog/claude-blog-guide">The claude-blog guide</a>.</li>
+      </ul>
+      <p class="note">How we made this post: we ran every step on yummyorange.com on 8 Dec 2026, Claude helped us write it, and we checked every step and number.</p>
+    </div>
+  </div>
+</section>
+</article>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <div class="section-head reveal">
+      <h2 id="faq-h">Questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>What does the regex find?</summary><p>Searches that start with a question word, like how, what, why, can or does, plus any search with a question mark in it.</p></details>
+      <details><summary>My site isn’t in English. Does it work?</summary><p>Mostly. Swap your question words in between the <code>(</code> and <code>)</code>, split by <code>|</code>. If your words have accents or use another alphabet, like Russian, Arabic or Hindi, take out <code>\b</code>. Or ask ChatGPT or Claude for an RE2 regex without <code>\b</code>.</p></details>
+      <details><summary>Why do I see so few questions?</summary><p>Pick Last 16 months. New sites have little data. Google also leaves out some rare searches to protect privacy.</p></details>
+      <details><summary>Does Google limit how many posts I can publish a day?</summary><p>No. Google sets no number of posts per day. It cares whether each page helps people. Making many pages that add nothing can count as scaled content abuse. One checked post a day is our own pace. The Request indexing button in Search Console has a daily limit, so let your sitemap do the work.</p></details>
+      <details><summary>Can I write the posts with AI?</summary><p>Yes, if a person checks it. Google says AI can help you research and structure your own work, and it asks you to fact-check every AI post before it goes live. Lots of AI posts that add nothing can count as spam.</p></details>
+      <details><summary>Will this get me clicks?</summary><p>Nobody can promise that. It shows you real questions to answer. Answer them well, one page per topic, and check Search Console again in a few weeks.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in reveal">
+    <h2>Want this for every page?</h2>
+    <p>YummySEO finds the searches you’re missing and fixes your pages. It’s free.</p>
+    <div class="actions center">
+      <a class="btn" href="/steps">Set up YummySEO</a>
+      <a class="btn btn-quiet" href="/plugin">What it does</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>YummySEO</strong> · free and open source (MIT)</p>
+    <p><a href="/blog">Blog</a> · Help: <a href="mailto:ali@yummyorange.com">ali@yummyorange.com</a> · <a href="https://github.com/furqan4545/yummyseo" rel="noopener">Code on GitHub</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture, full size"><form method="dialog"><button class="btn btn-small lb-close" type="submit">Close</button></form><img alt=""></dialog>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="/site/app.js" defer></script>
+</body>
+</html>

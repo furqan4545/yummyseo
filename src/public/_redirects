@@ -1,0 +1,4 @@
+# The plugin's landing page was the home page before the app took it.
+/guide /plugin 301
+/index.html /plugin 301
+/setup.md /yummyseo-setup.md 301

@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Claude SEO guide: 8 steps to rank on Google · YummySEO</title>
+<meta name="description" content="Use Claude and Google’s free Keyword Planner to build a keyword map. We pulled 104,044 searches and mapped 12,903 to 40 pages. Here’s every prompt.">
+<link rel="canonical" href="https://yummyseo.com/blog/claude-seo-guide">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141113" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yummyseo.com/blog/claude-seo-guide">
+<meta property="og:site_name" content="YummySEO">
+<meta property="og:title" content="The Claude SEO guide: 8 steps to rank on Google">
+<meta property="og:description" content="We pulled 104,044 Google searches with Claude and mapped 12,903 to 40 pages. Here’s every step and prompt.">
+<meta property="og:image" content="https://yummyseo.com/blog/claude-seo-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Claude SEO guide: 8 steps. YummySEO blog.">
+<meta property="article:published_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The Claude SEO guide: 8 steps to rank on Google","description":"Use Claude and Google’s free Keyword Planner to build a keyword map. We pulled 104,044 searches and mapped 12,903 to 40 pages. Here’s every prompt.","datePublished":"2026-12-06","dateModified":"2026-12-07","image":"https://yummyseo.com/blog/claude-seo-guide.png","mainEntityOfPage":"https://yummyseo.com/blog/claude-seo-guide","author":{"@type":"Organization","name":"YummySEO","url":"https://yummyseo.com/"},"publisher":{"@type":"Organization","name":"YummySEO","url":"https://yummyseo.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"YummySEO","item":"https://yummyseo.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://yummyseo.com/blog"},{"@type":"ListItem","position":3,"name":"The Claude SEO guide","item":"https://yummyseo.com/blog/claude-seo-guide"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Keyword Planner free?","acceptedAnswer":{"@type":"Answer","text":"Yes, but Google asks for a payment method first. With no campaign, you pay for no ads. You may see a short card hold, or Google may ask you to pay a little up front. You get that back if you ask for a refund or close the account."}},{"@type":"Question","name":"Do I need Webflow?","acceptedAnswer":{"@type":"Answer","text":"No. Ken used Webflow CMS collections. We used plain files and Claude Code. Any site with one template per page type works."}},{"@type":"Question","name":"Does Claude need my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. You sign in yourself. Claude in Chrome works in your open Chrome and stops at sign-in pages."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"Our run took under 40 minutes, from the first download to the rebuilt site. We set up the templates and schema before that."}},{"@type":"Question","name":"Does schema get me into AI answers?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. Google says its AI answers need no special markup. Schema helps Google understand your page. Good pages that answer real searches do the rest."}},{"@type":"Question","name":"Will this get me to #1 on Google?","acceptedAnswer":{"@type":"Answer","text":"Nobody can promise that. Google says showing up is never guaranteed. This makes each page answer what people really search."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#step-1">Skip to step 1</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="/plugin" aria-label="YummySEO home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ys-logo" x1="0" y1="2" x2="0" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2669C"/><stop offset=".55" stop-color="#F09AA0"/><stop offset="1" stop-color="#F7C878"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#ys-logo)"/><circle cx="50" cy="50" r="43" fill="#FFF4EA"/><circle cx="50" cy="50" r="40" fill="url(#ys-logo)"/><path d="M50.00 44.00L50.00 10.00" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M53.24 44.95L71.63 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.46 47.51L86.39 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.94 50.85L89.59 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M54.53 53.93L80.23 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M51.69 55.76L61.27 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M48.31 55.76L38.73 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M45.47 53.93L19.77 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.06 50.85L10.41 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.54 47.51L13.61 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M46.76 44.95L28.37 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>YummySEO</span>
+    </a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="/steps">Step by step</a>
+      <a href="/blog">Blog</a>
+      <a href="/plugin#faq">Questions</a>
+      <a href="/plugin#help">Help</a>
+    </nav>
+    <div class="bar-end">
+      <a class="gh" href="https://github.com/furqan4545/yummyseo" rel="noopener" aria-label="YummySEO on GitHub" title="YummySEO on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="btn btn-small" href="/yummyseo-setup.md" download>Claude file</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+<header class="page-head">
+  <div class="wrap reveal">
+    <p class="eyebrow"><a class="crumb" href="/blog">Blog</a></p>
+    <h1>The Claude SEO guide: 8 steps to rank on Google</h1>
+    <ul class="list lead-list">
+      <li>In December 2026, Claude pulled 104,044 Google searches for yummyorange.com, our Mac app’s site.</li>
+      <li>It sorted them into a keyword map: 12,903 searches, 40 pages.</li>
+      <li>Here’s every step, with the prompt to copy.</li>
+    </ul>
+    <p class="post-meta"><time datetime="2026-12-06">6 Dec 2026</time> · 10 min read · The playbook is <a href="https://www.instagram.com/kenvanvorhis/" rel="noopener">Ken van Vorhis’s</a>. We ran every step on our own site, <a href="https://yummyorange.com/" rel="noopener">yummyorange.com</a>.</p>
+    <ul class="facts" aria-label="What you need">
+      <li>A Google Ads account (free, but it asks for a card)</li>
+      <li>Claude in Chrome</li>
+      <li>Claude Code</li>
+      <li>Google Search Console</li>
+    </ul>
+    <nav class="toc" aria-label="Steps">
+      <ol>
+        <li><a href="#step-1"><span>1</span>Keyword Planner</a></li>
+        <li><a href="#step-2"><span>2</span>100,000 searches</a></li>
+        <li><a href="#step-3"><span>3</span>Keyword map</a></li>
+        <li><a href="#step-4"><span>4</span>Plan pages</a></li>
+        <li><a href="#step-5"><span>5</span>One template</a></li>
+        <li><a href="#step-6"><span>6</span>Fields</a></li>
+        <li><a href="#step-7"><span>7</span>Schema</a></li>
+        <li><a href="#step-8"><span>8</span>Rewrite</a></li>
+        <li><a href="#step-9"><span>✓</span>Check results</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<section class="steps-sec" aria-label="The steps">
+  <div class="wrap">
+    <ol class="steps">
+
+      <li class="step" id="step-1" data-title="Open Keyword Planner">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">1</span>Step 1</p>
+          <h2>Open Google’s free Keyword Planner</h2>
+          <p class="meta"><span class="who you">You sign in</span><span class="who claude">Claude clicks</span></p>
+          <ul class="list dos">
+            <li>Keyword Planner shows what people type into Google, and how often.</li>
+            <li>It lives inside Google Ads. Make an account, but skip the campaign. If Google keeps pushing a campaign, look for the small link to set up the account without one.</li>
+            <li>Add <a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome" rel="noopener">Claude in Chrome</a> to Google Chrome. Then open <a href="https://code.claude.com/docs/en/overview" rel="noopener">Claude Code</a> in an empty folder with <code>claude --chrome</code>. Claude clicks in your browser and saves the files it downloads. Both need a paid Claude plan.</li>
+            <li>You do every sign-in and the payment page yourself. Don’t let Claude type a password or a card number.</li>
+          </ul>
+          <p>Then tell Claude:</p>
+          <div class="cmd"><code>Open ads.google.com in my browser. Help me make a Google Ads account without a campaign. Stop at every sign-in, billing or terms page so I can do it myself. Don’t create a campaign or spend anything. Then open Tools › Planning › Keyword Planner › Discover new keywords. Set the language and location to where my customers are (for us: English, United States).</code><button class="copy" type="button" data-copy="Open ads.google.com in my browser. Help me make a Google Ads account without a campaign. Stop at every sign-in, billing or terms page so I can do it myself. Don’t create a campaign or spend anything. Then open Tools › Planning › Keyword Planner › Discover new keywords. Set the language and location to where my customers are (for us: English, United States).">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>Our account has 0 campaigns. We spent nothing on ads. Keyword Planner opened set to our own country, so Claude switched it to English and the United States.</p>
+          </div>
+          <p class="note">Google asks for a payment method before Keyword Planner opens. With no campaign, you pay for no ads. Your card may show a hold that usually goes away within a week. Google may also ask you to pay a little up front. You get it back if you ask for a refund or close the account.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Google Ads · Tools › Planning</span></div>
+            <a class="zoom" href="/img/keymap-planner-1600.webp" aria-label="Open the Keyword Planner picture full size"><img src="/img/keymap-planner-1600.webp" srcset="/img/keymap-planner-900.webp 900w, /img/keymap-planner-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="935" loading="lazy" decoding="async" alt="Google Ads, Tools, Planning menu with Keyword Planner selected. The Keyword Planner start page shows the Discover new keywords card, circled: Get keyword ideas that can help you reach people interested in your product or service."></a>
+          </div>
+          <figcaption>Tools › Planning › Keyword Planner. Start with <strong>Discover new keywords</strong>.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-2" data-title="Pull 100,000 searches">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">2</span>Step 2</p>
+          <h2>Let Claude pull 100,000 searches</h2>
+          <p class="meta"><span class="who claude">Claude types and downloads</span><span>About 10 minutes</span></p>
+          <ul class="list dos">
+            <li>Give Keyword Planner up to 10 seed words at a time. Download each list. Then join the lists.</li>
+            <li>A <strong>seed</strong> is a word you start from, like <q>merge pdf</q>.</li>
+            <li>Start with the main search of each page you already have. Then add broad words for each topic.</li>
+          </ul>
+          <div class="cmd"><code>My site is yoursite.com. Read its pages first. In Keyword Planner, use Discover new keywords with 10 seeds at a time. Start with the main search of each page, then broad words for each topic. After each round, click Download keyword ideas › .csv, then move the file from Downloads into this folder as batch1.csv, batch2.csv and so on. Join all the files (each one is UTF-16, split by tabs, with 2 title lines above the header row), remove repeats by the Keyword column, ignoring capitals, and tell me the count. Keep going until it passes 100,000.</code><button class="copy" type="button" data-copy="My site is yoursite.com. Read its pages first. In Keyword Planner, use Discover new keywords with 10 seeds at a time. Start with the main search of each page, then broad words for each topic. After each round, click Download keyword ideas › .csv, then move the file from Downloads into this folder as batch1.csv, batch2.csv and so on. Join all the files (each one is UTF-16, split by tabs, with 2 title lines above the header row), remove repeats by the Keyword column, ignoring capitals, and tell me the count. Keep going until it passes 100,000.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>14 rounds of 10 seeds gave 122,532 rows. Without repeats, that’s 104,044 different searches.</p>
+            <div class="ba">
+              <div><small>Seeds we typed</small><strong>140</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>Searches we got</small><strong>104,044</strong></div>
+            </div>
+            <p class="ex-more">Our first seeds: <q>heic to jpg mac, mov to mp4 mac, edit pdf mac, compress pdf mac</q>. Later ones were broad: <q>pdf editor, compress pdf, merge pdf</q>.</p>
+          </div>
+          <details class="more">
+            <summary>What tripped us up</summary>
+            <ul class="list">
+              <li>Clear the old seeds first. If you don’t, Claude types new seeds into an old one.</li>
+              <li>Narrow seeds give little. Our round of very long searches gave 121 ideas. Broad seeds gave over 12,000.</li>
+              <li>The file is not a normal CSV. It’s UTF-16, split by tabs, with 2 title lines on top. The prompt above tells Claude that.</li>
+              <li>An account that runs no ads sees ranges like <q>100 – 1K</q>, not exact counts.</li>
+            </ul>
+          </details>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Keyword Planner · keyword ideas</span></div>
+            <a class="zoom" href="/img/keymap-ideas-1375.webp" aria-label="Open the keyword ideas picture full size"><img src="/img/keymap-ideas-1375.webp" srcset="/img/keymap-ideas-900.webp 900w, /img/keymap-ideas-1375.webp 1375w" sizes="(min-width: 960px) 600px, 100vw" width="1375" height="918" loading="lazy" decoding="async" alt="Keyword Planner results. Circled: Showing 4,171 of 4,172 keyword ideas, and the Avg. monthly searches column for the 7 keywords given: heic to jpg mac 100 – 1K, mov to mp4 mac 100 – 1K, merge pdf mac 1K – 10K, compress pdf mac 1K – 10K, remove background 1M – 10M, youtube downloader mac 10K – 100K, video to gif mac 10 – 100. Competition is Low for all seven."></a>
+          </div>
+          <figcaption>7 seeds gave 4,171 ideas. Searches a month show as ranges.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-3" data-title="Make a keyword map">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">3</span>Step 3</p>
+          <h2>Turn them into a keyword map</h2>
+          <p class="meta"><span class="who claude">Claude Code writes it</span><span>A few minutes</span></p>
+          <ul class="list dos">
+            <li>A <strong>keyword map</strong> says which page answers which search. Each search goes to one page.</li>
+            <li>Keep only searches with 100 or more a month. That’s what <q>real volume</q> means.</li>
+            <li>Give each search to one page, using rules. The closest match goes first, so <q>merge pdf</q> beats plain <q>pdf</q>.</li>
+            <li>Keep the searches no page answers. Those are your gaps.</li>
+          </ul>
+          <p>In the same Claude Code folder, type:</p>
+          <div class="cmd"><code>Write build_map.py. Get my pages from yoursite.com/sitemap.xml. Read every batch*.csv here (UTF-16, tab-separated, skip the first 2 lines). Keep each search once, with its highest Avg. monthly searches. Drop anything under 100 a month. Give each search to exactly one page on my site, using rules from the closest match to the broadest. Write keyword-map.csv, pages.csv (one row per page) and gaps.csv (searches no page answers).</code><button class="copy" type="button" data-copy="Write build_map.py. Get my pages from yoursite.com/sitemap.xml. Read every batch*.csv here (UTF-16, tab-separated, skip the first 2 lines). Keep each search once, with its highest Avg. monthly searches. Drop anything under 100 a month. Give each search to exactly one page on my site, using rules from the closest match to the broadest. Write keyword-map.csv, pages.csv (one row per page) and gaps.csv (searches no page answers).">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <ul class="list">
+              <li>Searches pulled: <strong>104,044</strong></li>
+              <li>With 100 or more a month: <strong>20,245</strong></li>
+              <li>Given one of 40 pages: <strong>12,903</strong></li>
+              <li>No page yet: <strong>7,342</strong></li>
+            </ul>
+            <p class="ex-more">One row: <q>background remover</q>, 1M – 10M a month, goes to our new <a href="https://yummyorange.com/remove-background-from-image-on-mac">remove background page</a>.</p>
+          </div>
+          <p class="note">The map is full of typos and other brands, like <q>youtube t0 mp3</q>. Keep them in the map. Never put them in your pages. Ranges aren’t visits. Use them to sort your pages by size, not to count visits.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Google Sheets · keyword map</span></div>
+            <a class="zoom" href="/img/keymap-map-1600.webp" aria-label="Open the keyword map picture full size"><img src="/img/keymap-map-1600.webp" srcset="/img/keymap-map-900.webp 900w, /img/keymap-map-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="427" loading="lazy" decoding="async" alt="The keyword map in Google Sheets, with columns Search, Avg. monthly searches, Competition, Says Mac, Page, Group and Status. Six spellings of youtube to mp3, 1M – 10M each, point to yummyorange.com/download-videos-from-links-on-mac. Circled row: background remover, 1M – 10M, Low, no, yummyorange.com/remove-background-from-image-on-mac, Images, new page. Below it, file compressor (100K – 1M) points to compress-files-on-mac, and six compress pdf searches (100K – 1M each) point to compress-pdf-to-1mb-on-mac."></a>
+          </div>
+          <figcaption>Our map, sorted by searches. Six ways to type <q>youtube to mp3</q> all go to one page. Tap to see it full size.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-4" data-title="Plan the pages">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">4</span>Step 4</p>
+          <h2>Plan one page for each big need</h2>
+          <p class="meta"><span class="who claude">Claude suggests</span><span class="who you">You pick</span></p>
+          <ul class="list dos">
+            <li>Give each real need one page. Add pages only for gaps your product fills.</li>
+            <li>Check each page’s top searches. Does the page really answer them?</li>
+            <li>Sort the gaps by topic. Skip typos and other brands.</li>
+          </ul>
+          <div class="cmd"><code>Read pages.csv and gaps.csv. For each page, show its 5 biggest searches. Then sort the gaps by topic, skip typos and other brands, and list the 5 biggest topics my product already does but no page covers. Suggest a page for each: its address, its group and its main search.</code><button class="copy" type="button" data-copy="Read pages.csv and gaps.csv. For each page, show its 5 biggest searches. Then sort the gaps by topic, skip typos and other brands, and list the 5 biggest topics my product already does but no page covers. Suggest a page for each: its address, its group and its main search.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>We had 42 guides in 6 groups. The map gave searches to 38 of them. Two big gaps were things our app already does, so we added 2 pages.</p>
+            <div class="ba">
+              <div><small>New page</small><strong>Merge PDF</strong><small>593 different searches</small></div>
+              <span aria-hidden="true"></span>
+              <div><small>New page</small><strong>Remove background</strong><small>468 different searches</small></div>
+            </div>
+            <p class="ex-more">Gaps left: screen recording (260 different searches), video to text (156) and split PDF (103).</p>
+          </div>
+          <p class="note">Make one page for each real need, not one for each way to type it. Google says a separate page for every way people search, made just to rank, breaks its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">scaled content abuse</a> policy.</p>
+        </div>
+        <figure class="shot shot-tall reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>yummyorange.com/guides</span></div>
+            <a class="zoom" href="/img/keymap-guides-1600.webp" aria-label="Open the guides picture full size"><img src="/img/keymap-guides-1600.webp" srcset="/img/keymap-guides-900.webp 900w, /img/keymap-guides-1600.webp 1600w" sizes="(min-width: 960px) 440px, 100vw" width="1600" height="1996" loading="lazy" decoding="async" alt="The YummyOrange Guides page, grouped by topic. Circled: the PDF heading, with 8 guides (Edit PDF text, Merge PDF, PDF to Word, PDF to 1 MB, PDF to JPG, JPG to PDF, Lock a PDF, Text from scans), and the Converting heading, with Convert any file, HEIC to JPG and Remove metadata."></a>
+          </div>
+          <figcaption>Guides grouped by topic. <a href="https://yummyorange.com/merge-pdf-on-mac">Merge PDF</a> is new.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-5" data-title="Build from one template">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">5</span>Step 5</p>
+          <h2>Build every page from one template</h2>
+          <p class="meta"><span class="who claude">Claude Code builds</span><span>About 3 seconds a build</span></p>
+          <ul class="list dos">
+            <li>One template builds every page. Change the template once, and every page changes.</li>
+            <li>Make each page a folder: one text file, plus its pictures.</li>
+            <li>One list holds every page with its group and title. It also writes your guides page and sitemap.</li>
+            <li>A new page is a new folder, one new entry in the list and one build.</li>
+          </ul>
+          <p>Ken used Webflow CMS collections for this: one collection per page type, each tied to a template. Any site builder with templates works. We used plain files and Claude Code.</p>
+          <div class="cmd"><code>Make every guide a folder blog/&lt;slug&gt;/ with one markdown file and its images. Write tools/build-blog.py to turn each folder into public/&lt;slug&gt;.html with one page template. Keep one list of guides (slug, group, title, description, heading) that writes the /guides page grouped by topic, sitemap.xml, robots.txt and llms.txt.</code><button class="copy" type="button" data-copy="Make every guide a folder blog/&lt;slug&gt;/ with one markdown file and its images. Write tools/build-blog.py to turn each folder into public/&lt;slug&gt;.html with one page template. Keep one list of guides (slug, group, title, description, heading) that writes the /guides page grouped by topic, sitemap.xml, robots.txt and llms.txt.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <div class="ba">
+              <div><small>Folders</small><strong>44</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>Pages, from 1 template</small><strong>44</strong></div>
+            </div>
+            <p class="ex-more">Adding the 2 new pages took 2 new entries in the list. Since then we added 11 more the same way. The site now has 55 guides.</p>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="term" role="img" aria-label="Terminal: the two build commands. The first writes 44 guides, the guides page, sitemap.xml, robots.txt and llms.txt. The second builds each page, for example merge-pdf-on-mac with 1881 words and 2 images, and remove-background-from-image-on-mac with 2301 words and 2 images.">
+            <div class="term-bar"><i></i><i></i><i></i><span>Claude Code · yummyorange</span></div>
+            <div class="term-body">
+              <p class="prompt typed">python3 tools/make-guides.py</p>
+              <p class="dim">wrote 44 guides, guides.html, sitemap.xml, robots.txt, llms.txt</p>
+              <p class="prompt typed">python3 tools/build-blog.py</p>
+              <p class="dim">jpg-to-pdf-on-mac: 1590 words, 2 images</p>
+              <p class="dim">m4a-to-mp3-on-mac: 1519 words, 3 images</p>
+              <p class="dim">make-photo-collage-on-mac: 1657 words, 2 images</p>
+              <p>merge-pdf-on-mac: 1881 words, 2 images</p>
+              <p class="dim">…</p>
+              <p>remove-background-from-image-on-mac: 2301 words, 2 images</p>
+              <p class="dim">webp-to-jpg-on-mac: 1323 words, 3 images</p>
+            </div>
+          </div>
+          <figcaption>Our build log, shortened. The 2 new pages are in white.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-6" data-title="Give every page fields">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">6</span>Step 6</p>
+          <h2>Give every page the same fields</h2>
+          <p class="meta"><span class="who claude">Claude Code sets them up</span></p>
+          <p><strong>Fields</strong> are boxes every page fills in. The template puts each one in the right place.</p>
+          <ul class="list dos">
+            <li><strong>Title:</strong> the browser tab, the big heading and the link preview. Use up to 60 characters, with the main search near the start.</li>
+            <li><strong>Description:</strong> often the gray text under your link on Google. Google can also pick other text from your page. Use 120 to 155 characters, and put the answer first.</li>
+            <li><strong>FAQ:</strong> questions written the way people search, each with a short answer.</li>
+          </ul>
+          <div class="cmd"><code>Give every guide these fields: title (up to 60 characters, with the main search near the start), description (120 to 155 characters, answer first), tags, and a ## FAQ section with ### questions written the way people search. Make the template put the title in the browser tab, the main heading and the link preview, and show the FAQ on the page.</code><button class="copy" type="button" data-copy="Give every guide these fields: title (up to 60 characters, with the main search near the start), description (120 to 155 characters, answer first), tags, and a ## FAQ section with ### questions written the way people search. Make the template put the title in the browser tab, the main heading and the link preview, and show the FAQ on the page.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>Our new <a href="https://yummyorange.com/merge-pdf-on-mac">Merge PDF page</a>:</p>
+            <ul class="list">
+              <li><strong>Title:</strong> How to Merge PDF Files on a Mac (Free, No Upload)</li>
+              <li><strong>Description:</strong> Merge PDF files on a Mac for free with Preview or Finder, with nothing uploaded. Plus fixes for pages in the wrong place and online mergers’ limits.</li>
+              <li><strong>FAQ:</strong> 6 questions, like <q>How do I merge two PDFs on a Mac?</q></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Merge PDF guide · top</span></div>
+            <a class="zoom" href="/img/keymap-fields-top-1600.webp" aria-label="Open the top of the Merge PDF guide full size"><img src="/img/keymap-fields-top-1600.webp" srcset="/img/keymap-fields-top-900.webp 900w, /img/keymap-fields-top-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="784" loading="lazy" decoding="async" alt="Top of the new Merge PDF guide. Label MERGE PDF, then the circled title: How to Merge PDF Files on a Mac (Free, No Upload). Under it: Merge PDF files on a Mac for free with Preview or Finder, with nothing uploaded. Plus fixes for pages in the wrong place and online mergers&#x27; limits. By YummyOrange Team · 2026-12-06 · 8 min read · 1797 words."></a>
+          </div>
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Merge PDF guide · FAQ</span></div>
+            <a class="zoom" href="/img/keymap-fields-faq-1600.webp" aria-label="Open the Merge PDF FAQ full size"><img src="/img/keymap-fields-faq-1600.webp" srcset="/img/keymap-fields-faq-900.webp 900w, /img/keymap-fields-faq-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="1108" loading="lazy" decoding="async" alt="The FAQ block of the same guide. Circled: the first question, How do I merge two PDFs on a Mac? Below it, two more questions with their answers: Can I combine PDF files on a Mac for free? and Does merging change my original PDFs?"></a>
+          </div>
+          <figcaption>Top: the title and description fields. Bottom: the FAQ field.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-7" data-title="Add schema">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">7</span>Step 7</p>
+          <h2>Add schema, and welcome AI bots</h2>
+          <p class="meta"><span class="who claude">Claude Code adds it</span></p>
+          <ul class="list dos">
+            <li><strong>Schema</strong> is hidden labels that tell search engines what a page is: an article, who made it, and where it sits on your site.</li>
+            <li>We put <code>BlogPosting</code>, <code>Organization</code> and <code>BreadcrumbList</code> on every guide, plus <code>FAQPage</code>.</li>
+            <li><strong>robots.txt</strong> is a short file that says which bots may read your site. If it allows everyone, AI bots can already get in. Naming them makes it clear. Just check you don’t block them.</li>
+            <li><strong>llms.txt</strong> is a short summary of your site for AI tools. You can skip it.</li>
+          </ul>
+          <div class="cmd"><code>Add JSON-LD to every guide: BlogPosting with my company as author and publisher, a BreadcrumbList (Home › Guides › this page), and FAQPage from the FAQ section. Write a robots.txt that allows everyone and names the AI bots: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot and Perplexity-User. Add an llms.txt that sums up my product and lists every page.</code><button class="copy" type="button" data-copy="Add JSON-LD to every guide: BlogPosting with my company as author and publisher, a BreadcrumbList (Home › Guides › this page), and FAQPage from the FAQ section. Write a robots.txt that allows everyone and names the AI bots: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot and Perplexity-User. Add an llms.txt that sums up my product and lists every page.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>All of this is live on our site: see our <a href="https://yummyorange.com/robots.txt" rel="noopener">robots.txt</a> and <a href="https://yummyorange.com/llms.txt" rel="noopener">llms.txt</a>. Check your schema with Google’s <a href="https://search.google.com/test/rich-results" rel="noopener">Rich Results Test</a>.</p>
+          </div>
+          <p class="note">Be honest with yourself here. <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Google says</a> its AI answers need no special schema, and Google Search ignores llms.txt. Google’s AI answers read your site with the normal Googlebot, so never block it. Schema still helps Google understand your pages. <a href="https://developers.google.com/search/updates#removing-faq-rich-result" rel="noopener">FAQ results stopped showing</a> on Google on 7 May 2026.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="term" role="img" aria-label="Our robots.txt: every bot may read everything. Then 14 named AI bots and tokens are welcome: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, Google-Extended, Applebot-Extended, Bingbot, DuckAssistBot, Meta-ExternalAgent and MistralAI-User. Last, the sitemap address.">
+            <div class="term-bar"><i></i><i></i><i></i><span>yummyorange.com/robots.txt</span></div>
+            <div class="term-body">
+              <p>User-agent: *</p>
+              <p>Allow: /</p>
+              <p class="dim"># Named so it’s clear they are welcome (AI search and assistants).</p>
+              <p>User-agent: GPTBot</p>
+              <p>User-agent: OAI-SearchBot</p>
+              <p>User-agent: ChatGPT-User</p>
+              <p>User-agent: ClaudeBot</p>
+              <p>User-agent: Claude-SearchBot</p>
+              <p class="dim">… 9 more</p>
+              <p>Allow: /</p>
+              <p>Sitemap: https://yummyorange.com/sitemap.xml</p>
+            </div>
+          </div>
+          <figcaption>Our robots.txt, shortened. The real one names 14 AI bots and tokens.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-8" data-title="Rewrite from the map">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">8</span>Step 8</p>
+          <h2>Let Claude rewrite your pages from the map</h2>
+          <p class="meta"><span class="who claude">Claude writes</span><span class="who you">You check</span><span>20 minutes</span></p>
+          <ul class="list dos">
+            <li>Claude rewrites each page’s title, description, first lines and headings with the searches the map gave that page.</li>
+            <li>Ask for 1 or 2 new FAQ questions too.</li>
+            <li>Every word must stay true. Skip typos, brands and searches the page doesn’t answer.</li>
+            <li>Split the work between 5 Claude helpers that run at once. That’s how ours took 20 minutes.</li>
+            <li>Read every change before it goes live.</li>
+          </ul>
+          <div class="cmd"><code>Split the guides between 5 subagents that work at the same time. For each guide, read the page and its top searches from keyword-map.csv. Work the searches into the title (up to 60 characters, biggest matching search near the start), the description (120 to 155 characters, answer first), the first lines and the headings. Add 1 or 2 FAQ questions written the way people search, with answers under 45 words. Every word must stay true. Skip typos, other brands and searches the page doesn’t answer. No keyword stuffing. Show me every change before you save.</code><button class="copy" type="button" data-copy="Split the guides between 5 subagents that work at the same time. For each guide, read the page and its top searches from keyword-map.csv. Work the searches into the title (up to 60 characters, biggest matching search near the start), the description (120 to 155 characters, answer first), the first lines and the headings. Add 1 or 2 FAQ questions written the way people search, with answers under 45 words. Every word must stay true. Skip typos, other brands and searches the page doesn’t answer. No keyword stuffing. Show me every change before you save.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>5 Claude writers ran side by side, 7 or 8 guides each. In 20 minutes they made 114 edits on 38 guides and added 67 FAQ questions. In the same 20 minutes, 2 more Claude writers wrote the 2 new guides, each from a researcher’s notes.</p>
+            <div class="ba">
+              <div><small>Before</small><strong>How to Convert a Video to a GIF on a Mac: 6 Free Ways</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>After</small><strong>GIF Maker for Mac: Convert Video to GIF in 6 Free Ways</strong></div>
+            </div>
+            <p class="ex-more">Why: <q>gif maker</q> and <q>video to gif</q> each get 100K – 1M searches a month.</p>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Before · yummyorange.com/video-to-gif-on-mac</span></div>
+            <a class="zoom" href="/img/keymap-before-1600.webp" aria-label="Open the before picture full size"><img src="/img/keymap-before-1600.webp" srcset="/img/keymap-before-900.webp 900w, /img/keymap-before-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="784" loading="lazy" decoding="async" alt="Before: the video to GIF guide. Circled title: How to Convert a Video to a GIF on a Mac: 6 Free Ways. Description: Turn a video into a GIF on a Mac for free with Shortcuts, Gifski, Keynote, Terminal or a drag-and-drop app, then shrink it to fit GitHub, X or GIPHY."></a>
+          </div>
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>After, local copy · yummyorange.com/video-to-gif-on-mac</span></div>
+            <a class="zoom" href="/img/keymap-after-1600.webp" aria-label="Open the after picture full size"><img src="/img/keymap-after-1600.webp" srcset="/img/keymap-after-900.webp 900w, /img/keymap-after-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="846" loading="lazy" decoding="async" alt="After the rewrite from the keyword map. Circled title: GIF Maker for Mac: Convert Video to GIF in 6 Free Ways. Description: Turn MP4 or MOV video into a GIF on a Mac for free with Shortcuts, Gifski, Keynote, ffmpeg or a drag-and-drop GIF maker, then shrink it for X or GitHub."></a>
+          </div>
+          <figcaption>Top: live today. Bottom: the rewrite, on our local copy. We kept the live titles for now.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-9" data-title="Check results">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">✓</span>Then</p>
+          <h2>Check Google’s AI answers in Search Console</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Search Console shows how often Google put your site in its AI answers, and how many people clicked.</li>
+            <li>Open <a href="https://search.google.com/search-console" rel="noopener">Google Search Console</a>. Click <strong>Performance</strong>, then <strong>Generative AI features</strong>. It covers AI Overviews and AI Mode.</li>
+            <li>Pick <strong>28 days</strong>. Check again a few weeks after your changes go live.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <div class="ba">
+              <div><small>Shown in Google’s AI answers</small><strong>268 times</strong></div>
+              <span aria-hidden="true"></span>
+              <div><small>Clicked</small><strong>22 times</strong></div>
+            </div>
+            <p class="ex-more">yummyorange.com, last 28 days, checked 6 Dec 2026.</p>
+          </div>
+          <p class="note">This is our starting line, not the finish. These numbers came before the rewrite. Our guides, schema and robots.txt were already live. Almost all of the 268 were our home page.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Generative AI features</span></div>
+            <a class="zoom" href="/img/keymap-ai268-1600.webp" aria-label="Open the Search Console picture full size"><img src="/img/keymap-ai268-1600.webp" srcset="/img/keymap-ai268-900.webp 900w, /img/keymap-ai268-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="433" loading="lazy" decoding="async" alt="Google Search Console, Performance, Generative AI features (Beta), last 28 days. Total clicks 22, Total impressions 268 (circled), Average CTR 8.2%."></a>
+          </div>
+          <figcaption>Last 28 days, checked 6 Dec 2026.</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+
+    <div class="extra rule reveal">
+      <h2>Four rules</h2>
+      <ul class="list">
+        <li>Make one page for each real need, not one for each way to type it.</li>
+        <li>Use each search once, where it reads well. Don’t stuff it in.</li>
+        <li>Only write what’s true about your product.</li>
+        <li>Read every change before it goes live.</li>
+      </ul>
+      <p>People see your page but don’t click? Read <a href="/blog/get-clicks-from-google">The sneaky way to get clicks from Google</a>.</p>
+    </div>
+  </div>
+</section>
+</article>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <div class="section-head reveal">
+      <h2 id="faq-h">Questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>Is Keyword Planner free?</summary><p>Yes, but Google asks for a payment method first. With no campaign, you pay for no ads. You may see a short card hold, or Google may ask you to pay a little up front. You get that back if you ask for a refund or close the account.</p></details>
+      <details><summary>Do I need Webflow?</summary><p>No. Ken used Webflow CMS collections. We used plain files and Claude Code. Any site with one template per page type works.</p></details>
+      <details><summary>Does Claude need my passwords?</summary><p>No. You sign in yourself. Claude in Chrome works in your open Chrome and stops at sign-in pages.</p></details>
+      <details><summary>How long does it take?</summary><p>Our run took under 40 minutes, from the first download to the rebuilt site. We set up the templates and schema before that.</p></details>
+      <details><summary>Does schema get me into AI answers?</summary><p>Not by itself. Google says its AI answers need no special markup. Schema helps Google understand your page. Good pages that answer real searches do the rest.</p></details>
+      <details><summary>Will this get me to #1 on Google?</summary><p>Nobody can promise that. Google says showing up is never guaranteed. This makes each page answer what people really search.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in reveal">
+    <h2>Want this for every page?</h2>
+    <p>YummySEO finds the searches you’re missing and fixes your pages. It’s free.</p>
+    <div class="actions center">
+      <a class="btn" href="/steps">Set up YummySEO</a>
+      <a class="btn btn-quiet" href="/plugin">What it does</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>YummySEO</strong> · free and open source (MIT)</p>
+    <p><a href="/blog">Blog</a> · Help: <a href="mailto:ali@yummyorange.com">ali@yummyorange.com</a> · <a href="https://github.com/furqan4545/yummyseo" rel="noopener">Code on GitHub</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture, full size"><form method="dialog"><button class="btn btn-small lb-close" type="submit">Close</button></form><img alt=""></dialog>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="/site/app.js" defer></script>
+</body>
+</html>

@@ -1,101 +1,128 @@
 # YummySEO
 
-**See what your customers search that your competitor has a page for and you don't. Write those pages with Claude. Put them on your own website. Free.**
+**A free SEO site audit with AI analysis. Type your website, see every problem on every page, then let your own AI fix it.**
 
-You built a site and nobody finds it. Normally you guess what to write, pay an agency, or pay a monthly tool. YummySEO does the work inside Claude Code:
+[yummyseo.com](https://yummyseo.com) · [Blog](https://yummyseo.com/blog) · [Claude Code plugin](./plugin) · [Step-by-step guide](https://yummyseo.com/blog/free-seo-audit-guide)
 
-1. **Research.** Give it a competitor. It shows the searches they cover and you don't, as charts, with proof.
-2. **Fix.** Every SEO and AI-search problem it finds comes with a solution. You approve, Claude does it.
-3. **Write.** Claude writes the missing pages in your site's design, with your own facts and tests.
-4. **Publish.** You approve, press one button, and they go live on your domain, or on a free address if you don't have one.
-5. **Get linked.** It counts the links you have, adds more from places you own with one press, and writes the messages for the rest. You see every link first.
-6. **Get named by AI.** It shows how AI picks, which pages it reads, and what you are missing.
-7. **See what happened.** Drop in a free Search Console export and see clicks, places, and the day each article went live.
+![Type your site, watch it check every page, get the results](src/public/img/fsa-crawl.gif)
 
-Your files stay on your computer. No subscription, no server.
+## How it works
 
-![Overview](docs/img/overview.png)
+1. **Start the audit.** Go to [yummyseo.com](https://yummyseo.com), type your website and press **Start free audit**. No account and no email. A free audit checks up to 100 pages.
+2. **Watch it check every page.** It finds your pages, crawls them one by one live, and builds the report. You can close the tab; the audit keeps running.
+3. **Read your results.** Pages checked, pages with issues and average response time, then every problem, worst first. Each issue says why it matters, how to fix it and which pages have it.
+4. **Open the AI report.** Every audit gets a free AI check of 5 pages. The AI reads each page like a strict editor, quotes the exact words that need work, and writes the fix: a new title, a new description.
+5. **Copy it into your AI.** One click on **Copy for your AI agent** copies the whole report as one prompt. Paste it into Claude Code, Cursor, Claude or ChatGPT, and your AI makes the changes in your site.
+6. **Run it again.** When your fixes are live, press **Run again** to see what's left.
 
-**[The visual guide: every step with pictures](docs/GUIDE.md)** for Vercel, Netlify, Cloudflare, GoDaddy, Namecheap, Squarespace, Wix, Shopify, any other domain, or no domain.
+| The problem and the fix | Claude Code fixing the site from the report |
+|---|---|
+| ![The AI report: the problem in red, the fix in green](src/public/img/fsa-fix-900.webp) | ![A real Claude Code session: the old title out, the new title in](src/public/img/fsa-claude.gif) |
 
-## Install
+Real run on [yummyorange.com](https://yummyorange.com): 66 pages checked in 1 minute 15 seconds, 4 with issues. The AI flagged the /about title, "Brand name repeated twice in the title tag", and wrote the fix, "About YummyOrange and how our Mac guides are made" (49 of 60 characters). Claude Code read the copied report and changed 9 files.
 
-In Claude Code (terminal or the desktop app's Code tab):
+## What it checks
+
+33 checks on every page, in three levels:
+
+- **Serious:** crawler blocked, server errors (5xx), broken internal links, missing title tag.
+- **Warnings:** pages returning errors (4xx); duplicate titles, descriptions or content; missing meta description; missing H1 or more than one; redirect chains and loops; conflicting canonical signals; thin content; images with no alt text; orphan pages and pages with no outgoing links; content that may need JavaScript; rate limited (429).
+- **Notices:** title or meta description too long or too short, heading levels that skip, slow server response, pages set to noindex, pages canonicalized to another URL, pages buried deep in the site.
+
+A crawler that can't read a page can't use it, whether it's Google or an AI search tool. So the blocked-crawler, JavaScript-only and thin-content checks matter for AI answers too.
+
+## The AI analysis
+
+- **What it judges on each page:** the title, the description, the headings, the wording, the call to action and the links. Each finding is marked Serious or To improve and quotes the real words on the page.
+- **The AI report tab:** the verdict, the worst pages and a review of each page. **Download report** saves it as one HTML file with every chart, to keep or to send to a client.
+- **Paid runs keep going** on the server if you close the tab, and you pay only for results that get saved.
+
+### Free and paid
+
+| | What you get |
+|---|---|
+| **Free, no account** | Audits of up to 100 pages, plus a free AI check of 5 pages on every audit |
+| **Free Google sign-in** | 300 crawled pages a month, and your audits are kept |
+| **AI page packs** | $1 for 300 AI pages, $3 for 1,000, $6 for 2,300. One payment, no subscription |
+
+Each page the AI reads costs 1 AI page, so the AI on every page of a 66-page site costs about 22¢.
+
+**Don't want to pay?** Press **Copy prompt for your own AI** and paste it into Claude or ChatGPT. Your own AI plan does the same analysis. The audit and the report are free and stay free. The in-app AI costs money because every page it reads costs us real money, and YummySEO is one person, not a big company.
+
+## Take the results anywhere
+
+- **Copy prompt:** for the whole audit, one issue, one page or the AI report.
+- **Download report:** one self-contained HTML file.
+- **Export:** CSV, Excel, Google Sheets or JSON.
+- **MCP:** Claude can run and read audits by itself, with tools like `run_site_audit`, `get_audit_issues` and `get_audit_ai_review`.
+
+YummySEO never asks for your WordPress, Webflow or Shopify login. It finds and explains the problems. Your own AI makes the changes.
+
+## SEO guides from our blog
+
+Tips you can follow today, each tested on a real site with screenshots and prompts to copy:
+
+| Guide | The tip |
+|---|---|
+| [How to run a free SEO audit and let Claude fix it](https://yummyseo.com/blog/free-seo-audit-guide) | Audit every page free, read the problem and the fix, paste the report into Claude |
+| [The Claude SEO guide: 8 steps to rank on Google](https://yummyseo.com/blog/claude-seo-guide) | Pull your real Google searches with Claude and map each one to the page that should rank for it |
+| [The claude-blog guide: fix a page nobody clicks](https://yummyseo.com/blog/claude-blog-guide) | A page Google showed 131 times got 0 clicks; claude-blog graded it 64 and rewrote it to 92 |
+| [Find what people ask Google, then write it with Claude](https://yummyseo.com/blog/search-console-questions) | One regex in Search Console shows the questions people ask; answer them on your site |
+| [Get a month of blog ideas from Search Console in 2 minutes](https://yummyseo.com/blog/search-console-content-ideas) | Group the questions by topic, then publish one checked post a day |
+| [Make your AI blog posts sound human with 2 Claude skills](https://yummyseo.com/blog/make-ai-writing-sound-human) | Two free skills take out the patterns that make AI writing obvious |
+| [The sneaky way to get clicks from Google](https://yummyseo.com/blog/get-clicks-from-google) | 161 people saw a page and nobody clicked; one missing word, fixed in 5 steps |
+| [Dangerous way of getting ranked high on Google](https://yummyseo.com/blog/get-on-google-faster) | 5 big sites that get your pages found fast, with one real example each |
+
+## The Claude Code plugin
+
+YummySEO is also a free, open-source Claude Code plugin, in [`plugin/`](./plugin). Install it to automate your SEO inside Claude Code:
 
 ```
 /plugin install yummyseo --marketplace furqan4545/yummyseo
 ```
 
-Needs Claude Code 2.1.275+ and Python 3.9+. No API key. Claude Code itself needs a paid Claude plan or a Console account.
-
-## The five commands
+It needs Claude Code 2.1.275+ and Python 3.9+, and no API key. Your files stay on your computer: no subscription, no server.
 
 | Command | What it does |
 |---|---|
-| `/yummyseo:spy competitor.com yoursite.com` | Reads their pages, checks what people type into Google, finds the searches you miss, checks who AI answers name. You see it all on a local page |
-| `/yummyseo:fix` | Does the fixes you approved, shows the change, proves each one |
-| `/yummyseo:publish yoursite.com` | Writes the articles, shows them in your own site's design, and puts the ones you approve live on your domain |
-| `/yummyseo:links yoursite.com "Your Name"` | Finds pages that could link to you, checks each one, writes the message. Later it checks which ones did |
-| `/yummyseo:gov "your industry" "your state"` | Finds dead links on government pages, writes the replacement page and the email, and walks you through SAM.gov |
+| `/yummyseo:spy competitor.com yoursite.com` | Finds the searches your competitor has a page for and you don't, and who AI answers name. You see it all on a local page |
+| `/yummyseo:fix` | Does the fixes you approved, shows each change and proves it |
+| `/yummyseo:publish yoursite.com` | Writes the missing articles in your site's own design and puts the ones you approve live on your domain |
+| `/yummyseo:links yoursite.com "Your Name"` | Finds pages that could link to you and writes the message. Later it checks which ones did |
+| `/yummyseo:gov "your industry" "your state"` | Finds dead links on government pages and writes the replacement page and the email |
 
-## One page for all of it
+Everything about the plugin, with pictures for every host: [`plugin/README.md`](./plugin/README.md) and [the visual guide](./plugin/docs/GUIDE.md).
 
-Open `http://localhost:4320`. Only your computer can open it.
+## Run YummySEO yourself
 
-Every page says what it is, shows it with your own numbers, and ends in three drawings: the problem, how it gets fixed, your step.
+The app is TanStack Start and React on Cloudflare Workers, with D1 and Drizzle.
 
-**Searches.** What people type, and who has a page for it.
+```sh
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run db:migrate:local
+cp .env.example .env.local   # then set AUTH_MODE=local_noauth
+pnpm dev                      # http://localhost:3001
+```
 
-![Searches](docs/img/searches-1.png)
+Data features need a DataForSEO API key in `.env.local` ([how to get one](./docs/DATAFORSEO_API_KEY.md)). More in [`docs/LOCAL_DEVELOPMENT.md`](./docs/LOCAL_DEVELOPMENT.md), [self-hosting on Cloudflare](./docs/SELF_HOSTING_CLOUDFLARE.md) and [with Docker](./docs/SELF_HOSTING_DOCKER.md).
 
-**Google.** Who is on the list for each search, and whether Google can read your pages.
+### What's where
 
-![Google](docs/img/google-1.png)
+| Folder | What's in it |
+|---|---|
+| `src/` | The app: routes, server, audit crawler, AI report |
+| `src/public/` | yummyseo.com's static pages, including the [blog](./src/public/blog) |
+| `plugin/` | The Claude Code plugin |
+| `docs/` | Setup and self-hosting guides |
+| `drizzle/` | Database migrations |
 
-**AI answers.** How AI picks, which pages it reads, and everything it needs to name you, with a button each.
+## Built on OpenSEO
 
-![AI answers](docs/img/ai-1.png)
+YummySEO is a fork of [OpenSEO](https://github.com/every-app/open-seo) (MIT licence, copyright Ben Senescu), forked at v0.1.34. How the fork is kept up to date is in [`docs/maintainers/yummyseo-fork.md`](./docs/maintainers/yummyseo-fork.md), and OpenSEO's original README is in [`docs/maintainers/UPSTREAM-README.md`](./docs/maintainers/UPSTREAM-README.md).
 
-**Fixes.** Each problem in plain words, with a before and after, and your yes.
+## Licence and help
 
-![One fix](docs/img/fixes-2-one.png)
+MIT. The app's licence is in [`LICENSE`](./LICENSE) and the plugin's in [`plugin/LICENSE`](./plugin/LICENSE).
 
-**Articles.** Press Write More and choose how many. Read each one, approve it, skip it, or ask for a change. Nothing goes live without your approval of that exact text.
-
-![Articles](docs/img/articles-1-read.png)
-
-**Backlinks.** What a link is, who links to you, and the buttons on the way to 50. First your own GitHub, websites and profiles, where nobody has to say yes. Other people come last. Your number depends on what you own.
-
-![Backlinks](docs/img/links-1.png)
-
-**Progress.** Your real clicks and places from Search Console, read on your computer.
-
-**Go live.** How it goes live for your setup, with pictures.
-
-![Which setup am I](docs/img/setup-0-which-one.png)
-
-| You have | Your blog | Your part |
-|---|---|---|
-| Code on GitHub with Vercel, Netlify, Cloudflare or GitHub Pages | `yoursite.com/blog` | Nothing |
-| A domain at Cloudflare | `blog.yoursite.com` | Sign in to Cloudflare once |
-| A domain anywhere else | `blog.yoursite.com` | Sign in to GitHub once, add one DNS record |
-| No domain | `your-name.github.io/my-blog` | Sign in to GitHub once |
-
-It proves that your GitHub code is what your domain shows before it sends anything. If not, the blog gets its own address and your main site is not touched.
-
-## What it does not do
-
-- Promise a ranking. Google decides, and it can take weeks.
-- Invent search volumes. Bring a free Google Keyword Planner export for exact numbers.
-- Give a GEO score. No one outside the AI companies knows how answers are picked.
-- Promise a .gov link. A person has to say yes.
-- Schedule posts. Everything you approved goes live together, when you press the button.
-- Swap, buy or fake backlinks. It only uses places you own, or asks people.
-- Promise that an AI will name you. It puts you on the pages AI reads.
-- Read sites that forbid it. It follows robots.txt, and Claude checks the terms first.
-
-GitHub Pages is free for a blog, but GitHub does not allow it for running an online shop.
-
-## Licence
-
-MIT.
+Questions or bugs: [open an issue](https://github.com/furqan4545/yummyseo/issues) or email [ali@yummyorange.com](mailto:ali@yummyorange.com).

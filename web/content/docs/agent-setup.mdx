@@ -1,0 +1,128 @@
+---
+title: "Agent setup"
+description: "Connect your AI agent to YummySEO and keep its SEO skills up to date."
+---
+
+YummySEO connects your agent to live SEO data through MCP. Skills give it reusable workflows for keyword research, audits, competitor research, and other SEO tasks.
+
+Your agent connects to YummySEO's MCP server at `https://yummyseo.com/mcp`. For a self-hosted instance, the address is your instance's address followed by `/mcp`. MCP connections don't include the skills: [Install skills](/docs/skills/setup) shows how to check what your agent has and how to add them.
+
+## Claude and ChatGPT
+
+Claude and ChatGPT on the web, desktop and mobile connect to YummySEO as a custom connector, which needs an address that is publicly reachable over HTTPS. YummySEO doesn't have a listing in their directories yet.
+
+- **Claude:** [add a custom connector](/docs/claude-code-plugin#custom-connector), then [upload the skills](/docs/skills/setup#claude). For Claude Code, see the [Claude guide](/docs/claude-code-plugin#connect-in-claude-code).
+- **ChatGPT:** follow the [custom connection steps](/docs/chatgpt#custom-connection). If you paste the setup prompt below into a regular ChatGPT chat, it sends you to those steps.
+
+## Set up your agent
+
+Copy this prompt into Claude Code, Claude Cowork, Codex, Grok Bot, Hermes, or another agent. It asks your agent to use its supported installation method and guide you through any steps you need to do yourself.
+
+<AgentPrompt kind="setup" />
+
+Approve the YummySEO sign-in in your browser when prompted. Once setup is complete, ask your agent to use **SEO Coach** to help you choose what to do next.
+
+You can also copy this prompt from [Agent setup in YummySEO](https://yummyseo.com/ai). For a self-hosted instance, use its Agent setup page so the prompt includes your own server address.
+
+Prefer to set it up yourself? Follow the instructions for your agent below. If the setup prompt already completed installation, skip to [Update your skills](#update-your-skills).
+
+### Claude Code
+
+Run in your terminal to connect MCP. For a self-hosted instance, use your own address:
+
+```bash
+claude mcp add --transport http --scope user yummyseo https://yummyseo.com/mcp
+```
+
+Install the public SEO skills with the [skills CLI](#claude-web-and-other-agents) below. Then start Claude Code, run `/mcp` to sign in if it asks, and try `/seo-coach`. See the [Claude guide](/docs/claude-code-plugin) for troubleshooting.
+
+### Claude Cowork
+
+Add YummySEO under **Customize → Connectors → Add custom connector**, then upload the public SEO skills under **Customize → Skills**. See the [custom connector steps](/docs/claude-code-plugin#custom-connector) and [skill upload steps](/docs/skills/setup#claude).
+
+### Codex in the ChatGPT desktop app
+
+Open **Codex**, start a new chat, and paste the setup prompt above. Approve the YummySEO sign-in when prompted, then start a new chat if Codex needs to load the tools. Ask: “Use YummySEO to check my connection and list my projects.” This check uses no YummySEO credits.
+
+For manual setup, follow the [Codex guide](/docs/codex-plugin#connect-by-hand-in-the-desktop-app). Check [OpenAI's current plan support](https://learn.chatgpt.com/docs/pricing) for Codex access. A local Codex install does not connect chatgpt.com.
+
+### Codex CLI
+
+Run in your terminal:
+
+```bash
+codex mcp add yummyseo --url https://yummyseo.com/mcp
+codex mcp login yummyseo
+```
+
+For a self-hosted instance, use your own address, and skip the login if the server runs without authentication. Install the public SEO skills with the [skills CLI](#claude-web-and-other-agents) below, then ask Codex to use SEO Coach. See the [Codex guide](/docs/codex-plugin) for troubleshooting.
+
+### Hermes
+
+Use the setup prompt above to connect MCP. To install SEO Coach through the Hermes skills hub, run in your terminal:
+
+```bash
+hermes skills install every-app/open-seo/plugins/openseo/skills/seo-coach
+```
+
+Repeat with the names of other [YummySEO skills](/docs/skills) you want. Hub installations retain their source so Hermes can check for updates later. See [Hermes skill management](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills).
+
+### Grok Bot
+
+Paste the setup prompt into your Bot. Open **Marketplace** in the sidebar to manage packaged skills and connectors. Find private skills under **Your plugins → Manage plugins and skills → Private skills**. Private skills are shared across your Bots.
+
+Follow the Bot's instructions for any steps you need to complete yourself. See [Grok Bot skills](https://docs.x.ai/grok-bot/skills-routines-and-automations).
+
+### Claude web and other agents
+
+Follow the [MCP connection guide](/docs/mcp), then install skills through your agent's supported skill manager. Claude manages custom skills under **Customize → Skills**.
+
+For agents using the skills CLI, choose public YummySEO skills interactively:
+
+```bash
+npx skills add https://github.com/every-app/open-seo/tree/main/plugins/openseo/skills
+```
+
+Choose the current agent and your preferred installation scope. See [manual skill setup](/docs/skills/setup) for other options.
+
+## Update your skills
+
+For ChatGPT, use the [custom connection update steps](/docs/chatgpt#update-yummyseo). A custom MCP connection has no bundled skill files to update.
+
+When YummySEO releases improved skills, update the copies installed in your agent. Updating the MCP connection alone does not update those files.
+
+Paste this prompt into the agent where you use YummySEO. It asks the agent to check how the skills were installed and preserve your connection settings and personal edits.
+
+<AgentPrompt kind="update" />
+
+To update manually, use the method that matches your installation below.
+
+### Update Hermes hub skills
+
+Check for updates, then update each installed YummySEO skill by name. For example:
+
+```bash
+hermes skills check
+hermes skills update seo-coach
+```
+
+Repeat for your other installed YummySEO skills. Hermes skips locally edited skills by default. Review those edits before replacing them; only add `--force` if you want to discard them. See [Hermes's update lifecycle](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills#update-lifecycle).
+
+### Update skills installed with the skills CLI
+
+List your installations, then update the YummySEO skills by name. For example:
+
+```bash
+npx skills list
+npx skills update seo-coach seo-audit
+```
+
+Use the names you actually installed and choose the same project or global scope. Pass `-g` for global skills or `-p` for project skills. Back up personal edits before updating. Run the setup command to select any newly added workflows separately. See the [skills CLI documentation](https://github.com/vercel-labs/skills#skills-update).
+
+### Update Grok Bot or manually copied skills
+
+Use the update prompt above. For Grok Bot, open **Marketplace → Your plugins → Manage plugins and skills** to find the installed skill or plugin. Its public documentation does not currently specify an upstream skill-update command, so use the management controls available in your version.
+
+For manually copied skills, compare your installed copies with the [public skill folders](https://github.com/every-app/open-seo/tree/main/plugins/openseo/skills). Preserve personal edits and replace the complete skill folder, including supporting files. Use your agent's skill manager for uploaded skills, such as Claude's **Customize → Skills**.
+
+After updating, reload the skills or start a new session if needed. Ask the agent to confirm it can find the updated YummySEO skills before starting your next SEO task.

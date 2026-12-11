@@ -1,5 +1,13 @@
 {
   "name": "yummyseo",
   "owner": { "name": "Ali" },
-  "plugins": [{ "name": "yummyseo", "source": "./", "description": "YummySEO: free SEO research, writing and one-click publishing for Claude Code." }]
+  "description": "YummySEO's Claude Code plugin marketplace.",
+  "plugins": [
+    {
+      "name": "yummyseo",
+      "source": "./plugin",
+      "description": "YummySEO: free SEO research, writing and one-click publishing for Claude Code.",
+      "category": "SEO"
+    }
+  ]
 }

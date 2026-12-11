@@ -1,0 +1,148 @@
+/* Setup guides: the hub's list and each guide's steps and screenshots. */
+
+/* The hub: one row per guide, the whole row a link. */
+.o-area-workspace .o-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-workspace .o-guide-list > li + li {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-workspace .o-guide-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px var(--o-pad);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 120ms ease-out;
+}
+.o-area-workspace .o-guide-row:hover {
+  background: var(--o-hover);
+}
+.o-area-workspace .o-guide-row:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+}
+.o-area-workspace .o-guide-row-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.o-area-workspace .o-guide-row-name {
+  color: var(--o-ink);
+  font-weight: 500;
+}
+.o-area-workspace .o-guide-row-desc {
+  color: var(--o-ink-2);
+  font-size: var(--o-t-sm);
+}
+.o-area-workspace .o-guide-row-go {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--o-ink-3);
+}
+
+/* A step's screenshot: framed like a window, full size a click away. */
+.o-area-workspace .o-guide-shot {
+  margin: 4px 0 0;
+}
+/* Shrink-wraps the picture, so the click target and focus ring match it. */
+.o-area-workspace .o-guide-shot a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 10px;
+}
+.o-area-workspace .o-guide-shot a:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+/* Natural size, shrunk to fit: a narrow dialog capture is never stretched. */
+.o-area-workspace .o-guide-shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 1px var(--o-line-2),
+    0 6px 20px light-dark(rgba(20, 30, 50, 0.1), rgba(0, 0, 0, 0.32));
+  cursor: zoom-in;
+}
+
+/* A value to paste elsewhere: its name over the copy well. */
+.o-area-workspace .o-guide-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.o-area-workspace .o-guide-copy + .o-guide-copy {
+  margin-top: 4px;
+}
+.o-area-workspace .o-guide-copy-label {
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  font-weight: 500;
+}
+.o-area-workspace .o-guide-steps .o-guide-copy .o-ws-cmd {
+  margin-top: 0;
+}
+
+/* A part that is already done: the note, then its steps folded away. */
+.o-area-workspace .o-guide-done {
+  margin: 20px 0 12px;
+}
+.o-area-workspace .o-guide-again {
+  padding-bottom: 16px;
+}
+.o-area-workspace .o-guide-again > summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-sm);
+  cursor: pointer;
+}
+.o-area-workspace .o-guide-again > summary:hover {
+  color: var(--o-ink);
+}
+.o-area-workspace .o-guide-again > summary:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.o-area-workspace .o-guide-again[open] > .o-guide-steps {
+  padding-top: 12px;
+}
+
+/* If something goes wrong: each problem over its fix. */
+.o-area-workspace .o-guide-faq {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 4px 0;
+}
+.o-area-workspace .o-guide-faq > div {
+  padding: 14px 0;
+}
+.o-area-workspace .o-guide-faq > div + div {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-workspace .o-guide-faq dt {
+  color: var(--o-ink);
+  font-weight: 500;
+}
+.o-area-workspace .o-guide-faq dd {
+  margin: 4px 0 0;
+  color: var(--o-ink-2);
+}
+
+/* Reading text keeps the same measure as section descriptions. */
+.o-area-workspace .o-guide-steps :is(p, ul),
+.o-area-workspace .o-guide-faq dd {
+  max-width: 640px;
+}

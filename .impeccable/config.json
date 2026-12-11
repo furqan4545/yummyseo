@@ -1,0 +1,77 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/client/styles/optic.css"
+        ],
+        "createdAt": "2026-12-10T11:39:12.271Z",
+        "reason": "Agent: line 891 is the project switcher's 1px neutral divider (--o-line-2) between the name and its settings button inside one box, not an accent stripe"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/public/blog/search-console-questions.html"
+        ],
+        "createdAt": "2026-12-10T18:23:07.631Z",
+        "reason": "Claude: the lightbox dialog's <img> gets its src from site/app.js when a picture is opened; empty by design"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/public/privacy.html"
+        ],
+        "createdAt": "2026-12-10T18:33:34.717Z",
+        "reason": "Claude: yummyseo.com's existing site palette (site/styles.css --bg #FBF8F5), kept so the moved pages match the live site"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/public/terms-and-conditions.html"
+        ],
+        "createdAt": "2026-12-10T18:33:34.730Z",
+        "reason": "Claude: yummyseo.com's existing site palette (site/styles.css --bg #FBF8F5), kept so the moved pages match the live site"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/public/blog.html"
+        ],
+        "createdAt": "2026-12-10T18:33:34.744Z",
+        "reason": "Claude: yummyseo.com's existing site palette (site/styles.css --bg #FBF8F5), kept so the moved pages match the live site"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/public/steps.html"
+        ],
+        "createdAt": "2026-12-10T18:33:36.865Z",
+        "reason": "Claude: the lightbox dialog's <img> gets its src from site/app.js when a picture is opened; empty by design"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "src/public/plugin.html"
+        ],
+        "createdAt": "2026-12-10T18:44:55.460Z",
+        "reason": "Claude: yummyseo.com's existing site palette (site/styles.css --bg #FBF8F5), the live landing page moved unchanged"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-10T19:17:38.878Z",
+        "reason": "Claude: the app's existing typeface from its Optic design system (src/client/styles/optic.css), not chosen or changed in this session"
+      }
+    ]
+  }
+}

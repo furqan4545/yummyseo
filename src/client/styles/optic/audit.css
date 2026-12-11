@@ -1,0 +1,2871 @@
+/* Optic styles for the Site Audit pages. Every rule is scoped under the page
+   root (.o-area-audit) or under portaled popovers (.o-area-audit-pop). */
+
+.o-area-audit {
+  display: contents;
+}
+
+/* ═══════════════ Atoms ═══════════════ */
+.o-area-audit .o-sev,
+.o-area-audit .o-status {
+  vertical-align: top;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--o-ink-2);
+  white-space: nowrap;
+}
+.o-area-audit .o-sev .o-dot {
+  --c: inherit;
+  background: var(--c);
+}
+.o-area-audit .o-status[data-tone="ok"] {
+  --c: var(--o-kd-1);
+}
+.o-area-audit .o-status[data-tone="warn"] {
+  --c: var(--o-warn);
+}
+.o-area-audit .o-status[data-tone="bad"] {
+  --c: var(--o-bad);
+  color: var(--o-bad);
+}
+.o-area-audit .o-status[data-tone="run"] {
+  --c: var(--o-accent);
+  color: var(--o-ink);
+}
+.o-area-audit .o-code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--o-r-xs);
+  font-size: var(--o-t-xs);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--o-ink-2);
+  background: var(--o-fill);
+}
+.o-area-audit .o-code[data-tone="ok"] {
+  min-width: 0;
+  padding: 0;
+  background: none;
+  font-weight: 500;
+}
+.o-area-audit .o-code:not([data-tone="ok"]) {
+  /* Pills bleed into the cell padding so every code's digits line up. */
+  margin-left: -6px;
+}
+.o-area-audit .o-code[data-tone="warn"] {
+  color: var(--o-warn);
+  background: var(--o-warn-tint);
+}
+.o-area-audit .o-code[data-tone="bad"] {
+  color: var(--o-bad);
+  background: var(--o-bad-tint);
+}
+.o-area-audit .o-score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-weight: 500;
+}
+.o-area-audit .o-score::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.o-area-audit [data-band="good"] {
+  --c: var(--o-kd-1);
+  --c-text: var(--o-kd-1-text);
+}
+.o-area-audit [data-band="fair"] {
+  --c: var(--o-kd-2);
+  --c-text: var(--o-kd-2-text);
+}
+.o-area-audit [data-band="poor"] {
+  --c: var(--o-kd-4);
+  --c-text: var(--o-kd-4-text);
+}
+.o-area-audit .o-progress {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--o-track);
+  overflow: hidden;
+}
+.o-area-audit .o-progress > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--o-acc-lo), var(--o-accent-line));
+  box-shadow: 0 0 12px var(--o-acc-shadow);
+  transition: width 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.o-area-audit .o-progress[data-indeterminate] > i {
+  width: 30%;
+  animation: o-audit-sweep 1.6s ease-in-out infinite;
+}
+@keyframes o-audit-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+/* ═══════════════ Launch bar ═══════════════ */
+.o-area-audit .o-q input {
+  flex: 1;
+  min-width: 0;
+  height: var(--o-h-lg);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--o-ink);
+  font: inherit;
+  font-size: var(--o-t-md);
+  font-weight: 500;
+}
+.o-area-audit .o-q input::placeholder {
+  color: var(--o-ink-3);
+  font-weight: 400;
+}
+.o-area-audit .o-search:has(input:focus-visible) {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+/* Focus stays in the field after a bad submit: the ring stays red. */
+.o-area-audit .o-search[data-invalid]:has(input:focus-visible) {
+  outline-color: var(--o-bad);
+}
+/* Under 16px, Safari zooms the page in when the field is tapped. */
+@media (pointer: coarse) {
+  .o-area-audit .o-q input {
+    font-size: 16px;
+  }
+}
+.o-area-audit .o-search-tools .o-btn-quiet .o-muted {
+  margin-left: -4px;
+}
+.o-area-audit .o-search-note .o-note-action {
+  margin-left: 4px;
+  margin-top: -5px;
+}
+
+/* ═══════════════ Popovers ═══════════════ */
+.o-area-audit-pop.o-options-pop {
+  width: 380px;
+}
+.o-area-audit-pop .o-pages-field {
+  padding: 0 8px 4px;
+}
+.o-area-audit-pop .o-pages-field .o-field input {
+  font-variant-numeric: tabular-nums;
+}
+.o-area-audit-pop .o-presets {
+  margin-top: 10px;
+}
+.o-area-audit-pop .o-pop-hint {
+  margin: 10px 0 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+}
+.o-area-audit-pop .o-pop-hint.o-bad {
+  color: var(--o-bad);
+}
+.o-area-audit-pop .o-pop-hint a,
+.o-area-audit-pop .o-toggle-row small a {
+  color: var(--o-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.o-area-audit-pop code {
+  padding: 1px 4px;
+  border-radius: var(--o-r-xs);
+  background: var(--o-fill);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+}
+.o-area-audit-pop .o-toggle-row + .o-toggle-row {
+  margin-top: 6px;
+}
+.o-area-audit-pop .o-exclude {
+  padding: 0 8px 4px;
+}
+.o-area-audit-pop .o-exclude .o-pop-label {
+  padding: 0 0 6px;
+}
+.o-area-audit-pop .o-textarea {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--o-r-ctl);
+  outline: 0;
+  resize: vertical;
+  background: var(--o-field);
+  box-shadow:
+    inset 0 0 0 1px var(--o-ctl-edge),
+    inset calc(var(--lx) * -1px) calc(var(--ly) * -1px) 2px var(--o-well-shade);
+  color: var(--o-ink);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+.o-area-audit-pop .o-textarea::placeholder {
+  color: var(--o-ink-3);
+}
+.o-area-audit-pop .o-textarea:focus-visible {
+  box-shadow:
+    inset 0 0 0 1px var(--o-focus),
+    0 0 0 3px var(--o-accent-tint);
+}
+.o-area-audit-pop .o-textarea[aria-invalid] {
+  box-shadow: inset 0 0 0 1px var(--o-bad);
+}
+
+/* ═══════════════ Audits list ═══════════════ */
+.o-area-audit .o-site {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  min-width: 0;
+}
+.o-area-audit .o-site b {
+  flex: none;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.o-area-audit .o-site span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-of,
+.o-area-audit .o-muted-cell {
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-audits-ghost {
+  --cols: minmax(200px, 1fr) 120px 112px 112px 148px 156px 56px;
+}
+
+/* ═══════════════ First visit ═══════════════ */
+.o-area-audit .o-first {
+  padding: var(--o-pad);
+}
+.o-area-audit .o-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-checks li {
+  align-content: start;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 12px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-fill);
+  box-shadow: inset 0 1px 0 var(--o-edge-hi);
+}
+.o-area-audit .o-checks svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-checks b {
+  font-weight: 500;
+}
+.o-area-audit .o-checks span {
+  grid-column: 2;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+}
+
+/* ═══════════════ Dialogs ═══════════════ */
+.o-area-audit-pop .o-dialog-cost {
+  color: var(--o-ink);
+  font-weight: 500;
+}
+
+.o-area-audit .o-link {
+  color: var(--o-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.o-area-audit .o-err-code {
+  display: block;
+  margin-top: 8px;
+  color: var(--o-ink-3);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: var(--o-t-xs);
+}
+
+/* ═══════════════ Running ═══════════════ */
+.o-area-audit .o-run {
+  padding: var(--o-pad);
+}
+.o-area-audit .o-run-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+.o-area-audit .o-run-head .o-grow {
+  flex: 1;
+}
+.o-area-audit .o-run-time {
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-run-detail {
+  margin: 12px 0 12px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-run-detail b {
+  color: var(--o-ink);
+  font-size: var(--o-t-xl);
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-right: 2px;
+}
+.o-area-audit .o-run-bad {
+  color: var(--o-bad);
+}
+.o-area-audit .o-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.o-area-audit .o-step-mark {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--o-line-2);
+}
+.o-area-audit .o-step-mark svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3;
+}
+.o-area-audit .o-steps [data-state="done"] {
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-steps [data-state="done"] .o-step-mark {
+  background: var(--o-fill);
+  color: var(--o-ink-2);
+  box-shadow: inset 0 0 0 1.5px var(--o-line-2);
+}
+.o-area-audit .o-steps [data-state="now"] {
+  color: var(--o-ink);
+  font-weight: 500;
+}
+.o-area-audit .o-steps [data-state="now"] .o-step-mark {
+  box-shadow: inset 0 0 0 1.5px var(--o-accent-line);
+}
+.o-area-audit .o-steps [data-state="now"] .o-step-mark::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--o-accent-line);
+  animation: o-pulse 1.4s ease-in-out infinite;
+}
+.o-area-audit .o-run-leave {
+  margin-top: 16px;
+  padding-top: 16px;
+  box-shadow: inset 0 1px 0 var(--o-line);
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-feed-wait {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-feed {
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-feed li {
+  display: grid;
+  grid-template-columns: 52px minmax(120px, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 0 var(--o-cell);
+  height: var(--o-row);
+  padding: 0 var(--o-cell);
+}
+.o-area-audit .o-feed li + li {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-feed li[data-new] {
+  animation: o-audit-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes o-audit-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.o-area-audit .o-feed .o-code {
+  justify-self: start;
+}
+.o-area-audit .o-feed-path,
+.o-area-audit .o-feed-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.o-area-audit .o-feed-path {
+  font-weight: 500;
+}
+.o-area-audit .o-feed-title {
+  color: var(--o-ink-2);
+}
+
+/* ═══════════════ Report: overview ═══════════════ */
+.o-area-audit .o-audit-ov {
+  padding: var(--o-pad);
+}
+.o-area-audit .o-audit-ov .o-metrics {
+  margin: 0;
+}
+.o-area-audit .o-band-word[data-band] {
+  color: var(--c-text);
+}
+.o-area-audit .o-band-word[data-band]::before {
+  background: var(--c);
+}
+.o-area-audit .o-mix {
+  margin-top: 20px;
+}
+.o-area-audit .o-mix-bar {
+  display: flex;
+  gap: 2px;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--o-track);
+}
+.o-area-audit .o-mix-bar i {
+  flex: 1 1 0;
+  min-width: 4px;
+  background: var(--c);
+}
+.o-area-audit .o-mix-bar .o-mix-none {
+  background: var(--o-kd-1);
+  opacity: 0.7;
+}
+.o-area-audit .o-mix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-mix-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.o-area-audit .o-mix-legend .o-dot {
+  background: var(--c);
+}
+.o-area-audit .o-mix-legend b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-mix-legend li[data-zero] .o-dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--o-line-2);
+}
+.o-area-audit .o-mix-legend li[data-zero] b {
+  color: var(--o-ink-3);
+  font-weight: 500;
+}
+.o-area-audit .o-ov-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  box-shadow: inset 0 1px 0 var(--o-line);
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+.o-area-audit .o-ov-url {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-sep {
+  color: var(--o-ink-4);
+  white-space: pre;
+}
+.o-area-audit .o-bad-text {
+  color: var(--o-bad);
+}
+.o-area-audit .o-warn-text {
+  color: var(--o-warn);
+}
+
+/* ═══════════════ Report: notices ═══════════════ */
+.o-area-audit .o-notices {
+  padding: 4px 0;
+}
+.o-area-audit .o-note-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px var(--o-pad);
+}
+.o-area-audit .o-note-row + .o-note-row {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-note-ic {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-warn-tint);
+  color: var(--o-warn);
+}
+.o-area-audit .o-note-row[data-tone="bad"] .o-note-ic {
+  background: var(--o-bad-tint);
+  color: var(--o-bad);
+}
+.o-area-audit .o-note-row[data-tone="info"] .o-note-ic {
+  background: var(--o-info-tint);
+  color: var(--o-info);
+}
+.o-area-audit .o-note-row[data-tone="ok"] .o-note-ic {
+  background: color-mix(in oklab, var(--o-kd-1) 14%, transparent);
+  color: var(--o-good);
+}
+.o-area-audit .o-note-ic svg {
+  width: 16px;
+  height: 16px;
+}
+.o-area-audit .o-note-body {
+  min-width: 0;
+  padding-top: 6px;
+}
+.o-area-audit .o-note-body h3 {
+  font-size: var(--o-t-sm);
+  line-height: 20px;
+  font-weight: 600;
+}
+.o-area-audit .o-note-text {
+  margin-top: 2px;
+  max-width: 1000px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-note-text p + p,
+.o-area-audit .o-note-text p + ol,
+.o-area-audit .o-note-text ol + div {
+  margin-top: 10px;
+}
+.o-area-audit .o-note-text a:not(.o-btn) {
+  color: var(--o-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.o-area-audit .o-note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.o-area-audit .o-note-meta {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit code {
+  padding: 1px 5px;
+  border-radius: var(--o-r-xs);
+  background: var(--o-fill);
+  color: var(--o-ink);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+}
+.o-area-audit .o-steps-list {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  list-style: decimal;
+}
+.o-area-audit .o-steps-list li + li {
+  margin-top: 4px;
+}
+.o-area-audit .o-crawler-form {
+  max-width: 520px;
+  margin-top: 14px;
+  color: var(--o-ink);
+}
+
+/* ═══════════════ Report: results panel ═══════════════ */
+.o-area-audit .o-report .o-res-head .o-seg {
+  margin-left: -4px;
+}
+
+.o-area-audit .o-tab-l {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.o-area-audit .o-tab-n {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  font-weight: 500;
+}
+.o-area-audit .o-tab-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px var(--o-pad);
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-tab-tools .o-grow {
+  flex: 1;
+}
+.o-area-audit .o-tools-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-search-field {
+  width: 260px;
+  height: var(--o-h-sm);
+  padding-right: 4px;
+  border-radius: var(--o-r-sm);
+}
+.o-area-audit .o-search-field input {
+  font-size: var(--o-t-sm);
+}
+@media (pointer: coarse) {
+  .o-area-audit .o-search-field input {
+    font-size: 16px;
+  }
+}
+.o-area-audit .o-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--o-r-xs);
+  background: none;
+  color: var(--o-ink-3);
+  cursor: pointer;
+}
+.o-area-audit .o-clear:hover {
+  background: var(--o-hover);
+  color: var(--o-ink);
+}
+.o-area-audit .o-clear svg {
+  width: 12px;
+  height: 12px;
+  stroke-width: 1.9;
+}
+.o-area-audit .o-report .o-error-strip {
+  margin: 0 var(--o-pad) 10px;
+}
+.o-area-audit [data-refreshing] .o-tbody {
+  opacity: 0.6;
+  transition: opacity 160ms;
+}
+.o-area-audit .o-cell-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--o-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.o-area-audit .o-cell-link span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.o-area-audit .o-cell-link svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--o-ink-3);
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.o-area-audit .o-row:hover .o-cell-link svg,
+.o-area-audit .o-cell-link:focus-visible svg {
+  opacity: 1;
+}
+.o-area-audit .o-cell-link:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.o-area-audit .o-missing {
+  color: var(--o-bad);
+}
+.o-area-audit .o-path {
+  font-weight: 500;
+}
+.o-area-audit .o-device {
+  vertical-align: top;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-device svg {
+  width: 14px;
+  height: 14px;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-score-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+}
+.o-area-audit .o-score-key::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.o-area-audit .o-pages-ghost {
+  --cols: minmax(180px, 1.1fr) 84px minmax(180px, 1.4fr) 96px;
+}
+.o-area-audit .o-tally {
+  vertical-align: top;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.o-area-audit .o-tally-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 26px;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  font-weight: 500;
+}
+.o-area-audit .o-tally-i .o-dot {
+  background: var(--c);
+}
+
+/* ═══════════════ Report: issues split ═══════════════ */
+.o-area-audit .o-split {
+  display: grid;
+  grid-template-columns: clamp(300px, 30%, 460px) minmax(0, 1fr);
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-split-list {
+  min-width: 0;
+  padding: 10px 0 16px;
+  box-shadow: inset -1px 0 0 var(--o-line);
+}
+/* The list's header: its count, and how it is grouped. It shares a centre
+   line with the detail's first line (20px padding + half a 20px line). */
+.o-area-audit .o-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 40px;
+  padding: 0 var(--o-pad);
+}
+.o-area-audit .o-list-count {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+}
+/* Quiet, so it reads as a view option: its text, not its padding, lines up
+   with the row counts below. */
+.o-area-audit .o-groupby {
+  flex: none;
+  gap: 4px;
+  margin-right: -8px;
+  padding: 0 6px 0 8px;
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-groupby-k {
+  color: var(--o-ink-3);
+  font-weight: 400;
+}
+.o-area-audit .o-groupby svg {
+  width: 14px;
+  height: 14px;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-groupby[data-popup-open] {
+  background: var(--o-hover);
+}
+.o-area-audit-pop.o-groupby-menu {
+  min-width: 160px;
+}
+.o-area-audit .o-ilist,
+.o-area-audit .o-ilist > ul,
+.o-area-audit .o-ilist li {
+  display: flex;
+  flex-direction: column;
+}
+.o-area-audit .o-isec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 36px;
+  margin-top: 8px;
+  padding: 0 var(--o-pad);
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  font-weight: 500;
+}
+.o-area-audit .o-isec .o-sev {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-isec-n {
+  color: var(--o-ink-3);
+  font-weight: 400;
+}
+.o-area-audit .o-irow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: var(--o-row);
+  padding: 0 var(--o-pad);
+  border: 0;
+  background: none;
+  color: var(--o-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .o-area-audit .o-irow:hover {
+    background: var(--o-hover);
+  }
+}
+.o-area-audit .o-irow:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+  border-radius: var(--o-r-xs);
+}
+.o-area-audit .o-irow[aria-current="true"] {
+  background: none;
+}
+.o-area-audit .o-irow[aria-current="true"] .o-row-lens {
+  opacity: 1;
+}
+.o-area-audit .o-irow > :not(.o-row-lens) {
+  position: relative;
+  z-index: 1;
+}
+.o-area-audit .o-irow-t {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.o-area-audit .o-irow-n {
+  flex: none;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-list-more {
+  padding: 8px var(--o-pad) 0;
+}
+.o-area-audit .o-split-detail {
+  min-width: 0;
+  align-self: start;
+  position: sticky;
+  top: 0;
+  max-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--o-line-2) transparent;
+}
+.o-area-audit .o-idetail {
+  padding: 20px var(--o-pad) 24px 28px;
+}
+.o-area-audit .o-idetail-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 16px;
+}
+.o-area-audit .o-idetail-meta {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-idetail-meta > span + span::before {
+  content: "·";
+  margin-right: 12px;
+  color: var(--o-ink-4);
+}
+.o-area-audit .o-idetail-head h3 {
+  grid-column: 1;
+  margin-top: 6px;
+  font-size: var(--o-t-lg);
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.o-area-audit .o-idetail-head .o-page-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.o-area-audit .o-idetail-head .o-open {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.o-area-audit .o-share {
+  grid-column: 1 / -1;
+  display: block;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--c), var(--c)) left / var(--w) 100% no-repeat,
+    var(--o-track);
+}
+.o-area-audit .o-explain {
+  margin-top: 16px;
+  max-width: 680px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-fix {
+  max-width: 680px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-fill);
+  box-shadow: inset 0 1px 0 var(--o-edge-hi);
+}
+.o-area-audit .o-fix b {
+  display: block;
+  font-weight: 600;
+}
+.o-area-audit .o-fix p {
+  margin-top: 4px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-affected {
+  margin-top: 24px;
+}
+.o-area-audit .o-affected .o-sub-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.o-area-audit .o-affected .o-count {
+  color: var(--o-ink-3);
+  font-weight: 500;
+}
+.o-area-audit .o-urls,
+.o-area-audit .o-pissues {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-urls li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 8px 0;
+}
+.o-area-audit .o-urls li + li,
+.o-area-audit .o-pissues li + li {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-url-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.o-area-audit .o-url-main a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  color: var(--o-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.o-area-audit .o-url-main a span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.o-area-audit .o-url-main a svg {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: var(--o-ink-3);
+  opacity: 0.55;
+  transition: opacity 120ms;
+}
+.o-area-audit .o-url-main a:focus-visible svg {
+  opacity: 1;
+}
+.o-area-audit .o-url-main a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.o-area-audit .o-url-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+/* A row's links show at rest, quieter until the row is pointed at; touch
+   screens, with no hover, show them in full. */
+.o-area-audit .o-url-act {
+  flex: none;
+  opacity: 0.55;
+  transition: opacity 100ms;
+}
+.o-area-audit .o-url-act:focus-visible {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .o-area-audit .o-urls li:hover a svg,
+  .o-area-audit .o-urls li:hover .o-url-act {
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .o-area-audit .o-url-main a svg,
+  .o-area-audit .o-url-act {
+    opacity: 1;
+  }
+}
+.o-area-audit .o-affected .o-list-more {
+  padding: 8px 0 0;
+}
+.o-area-audit .o-inline-error {
+  margin: 8px 0 0;
+}
+.o-area-audit .o-page-name {
+  margin-top: 12px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 14px 24px;
+  margin: 16px 0 0;
+}
+.o-area-audit .o-fact dt {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+}
+.o-area-audit .o-fact dd {
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.o-area-audit .o-facts-ghost {
+  margin-top: 16px;
+}
+.o-area-audit .o-pissues li {
+  padding: 12px 0;
+}
+.o-area-audit .o-pissue-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.o-area-audit .o-pissue-head .o-sev {
+  min-width: 0;
+  color: var(--o-ink);
+}
+/* Keeps the head on its 20px line, like Copy URLs at the column edge. */
+.o-area-audit .o-pissue-copy {
+  flex: none;
+  margin: -4px 0 -4px auto;
+}
+.o-area-audit .o-pissue-t {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+.o-area-audit .o-pissue-t:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.o-area-audit .o-pissues .o-url-detail {
+  margin-top: 4px;
+  padding-left: 14px;
+  white-space: normal;
+}
+.o-area-audit .o-howto {
+  margin-top: 6px;
+  padding-left: 14px;
+}
+.o-area-audit .o-howto summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  width: max-content;
+  color: var(--o-accent-text);
+  font-size: var(--o-t-xs);
+  font-weight: 500;
+  cursor: pointer;
+}
+.o-area-audit .o-howto summary::-webkit-details-marker {
+  display: none;
+}
+.o-area-audit .o-howto summary svg {
+  width: 12px;
+  height: 12px;
+  margin-left: -2px;
+  transition: transform 140ms;
+}
+.o-area-audit .o-howto[open] summary svg {
+  transform: rotate(90deg);
+}
+.o-area-audit .o-howto p {
+  margin-top: 6px;
+  max-width: 640px;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-split .o-msg.o-compact {
+  padding: 28px var(--o-pad);
+}
+
+/* ═══════════════ Filter sheets ═══════════════ */
+.o-area-audit-pop.o-sheet {
+  width: 400px;
+  max-width: calc(100vw - 24px);
+  padding: 0;
+}
+.o-area-audit-pop.o-sheet .o-pop-h {
+  padding: 16px 16px 4px;
+}
+.o-area-audit-pop .o-sheet-body {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+  padding: 0 16px 8px;
+}
+.o-area-audit-pop .o-fgroup {
+  padding: 12px 0;
+}
+.o-area-audit-pop .o-fgroup + .o-fgroup {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit-pop .o-fgroup-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 20px;
+}
+.o-area-audit-pop .o-fgroup-h b {
+  flex: 1;
+  font-weight: 500;
+}
+.o-area-audit-pop .o-fgroup-h button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--o-accent-text);
+  font: inherit;
+  font-size: var(--o-t-xs);
+  cursor: pointer;
+}
+.o-area-audit-pop .o-preset[aria-checked="true"] {
+  background: var(--o-accent-tint);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--o-accent-line) 40%, transparent);
+  color: var(--o-accent-text);
+}
+.o-area-audit-pop .o-range-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.o-area-audit-pop .o-to {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit-pop .o-lcp-field {
+  margin-top: 8px;
+}
+.o-area-audit-pop .o-lcp-field input {
+  text-align: right;
+}
+.o-area-audit-pop.o-sheet .o-filter-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  box-shadow: inset 0 1px 0 var(--o-line-2);
+}
+
+/* ═══════════════ Narrow ═══════════════ */
+@container (max-width: 860px) {
+  .o-area-audit .o-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .o-area-audit .o-split-list {
+    box-shadow: inset 0 -1px 0 var(--o-line);
+  }
+  .o-area-audit .o-split-detail {
+    position: static;
+    max-height: none;
+  }
+  .o-area-audit .o-idetail {
+    padding-left: var(--o-pad);
+  }
+}
+@media (max-width: 767px) {
+  /* Tabs that don't fit scroll sideways instead of widening the panel. */
+  .o-area-audit .o-res-head .o-seg {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .o-area-audit .o-search-field {
+    width: 100%;
+  }
+  .o-area-audit .o-feed li {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .o-area-audit .o-feed-title {
+    display: none;
+  }
+}
+/* On a phone the results panel is too narrow for all five tabs at full
+   padding (Speed was cut off at 375px); tighter tabs fit them from 360px. */
+@container (max-width: 400px) {
+  .o-area-audit .o-report .o-res-head .o-seg button {
+    padding: 0 7px;
+  }
+}
+/* A wrapping meta line: every fact carries its separator, and the facts sit
+   one separator to the left, so the separator that starts a line is clipped. */
+.o-area-audit .o-ov-foot {
+  display: block;
+  overflow: hidden;
+}
+.o-area-audit .o-ov-facts {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -17px;
+}
+.o-area-audit .o-ov-fact {
+  min-width: 0;
+}
+.o-area-audit .o-ov-fact::before {
+  content: "·";
+  display: inline-block;
+  width: 17px;
+  text-align: center;
+  color: var(--o-ink-4);
+}
+.o-area-audit .o-ov-foot code {
+  font-size: 11px;
+}
+
+/* ═══════════════ Lighthouse check ═══════════════ */
+.o-area-audit .o-lh-sum {
+  padding: var(--o-pad);
+}
+.o-area-audit .o-lh-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: center;
+}
+.o-area-audit .o-lh-head .o-idetail-meta {
+  grid-column: 1;
+}
+.o-area-audit .o-lh-head h2 {
+  grid-column: 1;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--o-t-lg);
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.o-area-audit .o-lh-head .o-open {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.o-area-audit .o-lh-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 40px;
+  margin-top: 20px;
+  padding-top: 20px;
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-rings {
+  display: flex;
+  gap: 28px;
+}
+.o-area-audit .o-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.o-area-audit .o-ring-dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+}
+.o-area-audit .o-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.o-area-audit .o-ring-track {
+  fill: none;
+  stroke: var(--o-track);
+}
+.o-area-audit .o-ring-arc {
+  fill: none;
+  stroke: var(--c);
+  stroke-linecap: round;
+}
+.o-area-audit .o-ring-n {
+  position: relative;
+  font-size: var(--o-t-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--c-text, var(--o-ink-3));
+}
+.o-area-audit .o-ring figcaption {
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+  white-space: nowrap;
+}
+.o-area-audit .o-ring-ghost {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+.o-area-audit .o-lh-metrics {
+  flex: 1;
+  min-width: 300px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+  padding-left: 40px;
+  box-shadow: inset 1px 0 0 var(--o-line);
+}
+.o-area-audit .o-lh-metrics dt {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+}
+.o-area-audit .o-lh-metrics dd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  font-size: var(--o-t-md);
+  font-weight: 600;
+}
+.o-area-audit .o-lh-metrics dd[data-band]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.o-area-audit .o-lh-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-lh-item + .o-lh-item {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-lh-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 120px 140px 16px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px var(--o-pad);
+  border: 0;
+  background: none;
+  color: var(--o-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 100ms;
+}
+.o-area-audit .o-lh-row:hover:not(:disabled) {
+  background: var(--o-hover);
+}
+.o-area-audit .o-lh-row:disabled {
+  cursor: default;
+}
+.o-area-audit .o-lh-row:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+  border-radius: var(--o-r-xs);
+}
+.o-area-audit .o-lh-row.o-lh-ghost {
+  grid-template-columns: 96px minmax(0, 1fr);
+  cursor: default;
+}
+.o-area-audit .o-lh-title {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.o-area-audit .o-lh-title b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.o-area-audit .o-lh-title small {
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+}
+.o-area-audit .o-lh-cat {
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-lh-row:not(:has(.o-lh-cat)) {
+  grid-template-columns: 96px minmax(0, 1fr) 140px 16px;
+}
+.o-area-audit .o-lh-impact {
+  color: var(--o-ink-2);
+  text-align: right;
+}
+.o-area-audit .o-lh-chev svg {
+  width: 16px;
+  height: 16px;
+  color: var(--o-ink-3);
+  transition: transform 160ms;
+}
+.o-area-audit .o-lh-item[data-open] .o-lh-chev svg {
+  transform: rotate(90deg);
+}
+.o-area-audit .o-lh-detail {
+  padding: 0 var(--o-pad) 16px calc(var(--o-pad) + 112px);
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-lh-detail > p {
+  max-width: 720px;
+}
+.o-area-audit .o-lh-detail .o-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.o-area-audit .o-lh-detail .o-link svg {
+  width: 12px;
+  height: 12px;
+}
+.o-area-audit .o-lh-score {
+  margin-top: 6px;
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-lh-detail h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-lh-detail .o-count {
+  color: var(--o-ink-3);
+  font-weight: 500;
+}
+.o-area-audit .o-lh-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 900px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-lh-items code {
+  display: block;
+  overflow-x: auto;
+  padding: 6px 10px;
+  border-radius: var(--o-r-sm);
+  white-space: pre;
+  scrollbar-width: thin;
+}
+@media (max-width: 1100px) {
+  .o-area-audit .o-lh-metrics {
+    flex-basis: 100%;
+    padding-left: 0;
+    box-shadow: none;
+  }
+}
+@media (max-width: 767px) {
+  .o-area-audit .o-rings {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .o-area-audit .o-lh-metrics {
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .o-area-audit .o-lh-row,
+  .o-area-audit .o-lh-row:not(:has(.o-lh-cat)) {
+    grid-template-columns: minmax(0, 1fr) 16px;
+    row-gap: 4px;
+  }
+  .o-area-audit .o-lh-row .o-sev {
+    grid-column: 1;
+  }
+  .o-area-audit .o-lh-title {
+    grid-column: 1;
+  }
+  .o-area-audit .o-lh-cat,
+  .o-area-audit .o-lh-impact {
+    display: none;
+  }
+  .o-area-audit .o-lh-chev {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .o-area-audit .o-lh-detail {
+    padding-left: var(--o-pad);
+  }
+}
+/* Hints under the textarea line up with its text, not its edge. */
+.o-area-audit-pop .o-exclude .o-pop-hint {
+  padding-left: 10px;
+}
+
+/* ═══════════════ Report: page map ═══════════════ */
+/* One square per page, worst first. Each state is also named, with its own
+   icon shape, in the legend, so colour is never the only signal. */
+.o-area-audit .o-pmap {
+  margin-top: 20px;
+}
+.o-area-audit .o-pmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 12px);
+  gap: 3px;
+}
+.o-area-audit .o-pmap-grid i {
+  height: 12px;
+  border-radius: 3px;
+  background: var(--c);
+  transition: opacity 160ms ease;
+}
+.o-area-audit .o-pmap [data-state="critical"] {
+  --c: var(--o-bad);
+}
+.o-area-audit .o-pmap [data-state="failed"] {
+  --c: var(--o-bad);
+}
+.o-area-audit .o-pmap [data-state="warning"] {
+  --c: var(--o-warn);
+}
+.o-area-audit .o-pmap [data-state="notice"] {
+  --c: var(--o-info);
+}
+.o-area-audit .o-pmap [data-state="good"] {
+  --c: var(--o-good);
+}
+/* The two states without a finding wear an outline, not a fill: a page that
+   didn't load in red, a page not checked yet in grey. */
+.o-area-audit .o-pmap-grid i[data-state="failed"],
+.o-area-audit .o-pmap-grid i[data-state="unchecked"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--c);
+}
+/* Darker than --o-ink-4 so the outline keeps 3:1 against the panel. */
+.o-area-audit .o-pmap [data-state="unchecked"] {
+  --c: light-dark(#7c848e, #707a85);
+}
+.o-area-audit .o-pmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-pmap-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.o-area-audit .o-pmap-legend b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-pmap-scale {
+  color: var(--o-ink-3);
+}
+/* Pointing at a legend entry dims every other state's squares. */
+@media (hover: hover) and (pointer: fine) {
+  .o-area-audit
+    .o-pmap:has(li[data-state="critical"]:hover)
+    i:not([data-state="critical"]),
+  .o-area-audit
+    .o-pmap:has(li[data-state="failed"]:hover)
+    i:not([data-state="failed"]),
+  .o-area-audit
+    .o-pmap:has(li[data-state="warning"]:hover)
+    i:not([data-state="warning"]),
+  .o-area-audit
+    .o-pmap:has(li[data-state="notice"]:hover)
+    i:not([data-state="notice"]),
+  .o-area-audit
+    .o-pmap:has(li[data-state="good"]:hover)
+    i:not([data-state="good"]),
+  .o-area-audit
+    .o-pmap:has(li[data-state="unchecked"]:hover)
+    i:not([data-state="unchecked"]) {
+    opacity: 0.18;
+  }
+}
+.o-area-audit .o-pstate {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--c);
+}
+
+/* ═══════════════ Report: continue a page-limited audit ═══════════════ */
+.o-area-audit .o-continue-top {
+  display: flex;
+  gap: 14px;
+  padding: var(--o-pad);
+}
+/* Neutral, so the only filled blue circles on the report are notices. */
+.o-area-audit .o-continue-ic {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-continue-body {
+  min-width: 0;
+}
+.o-area-audit .o-continue h2 {
+  margin: 1px 0 4px;
+  color: var(--o-ink);
+  font-size: var(--o-t-md);
+  font-weight: 600;
+}
+.o-area-audit .o-continue p {
+  margin: 0;
+  color: var(--o-ink-2);
+  line-height: 20px;
+}
+.o-area-audit .o-continue-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+.o-area-audit .o-continue-form .o-field {
+  width: 200px;
+}
+.o-area-audit .o-continue-form .o-field input {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.o-area-audit .o-field-pre {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  white-space: nowrap;
+}
+.o-area-audit .o-continue-hint {
+  flex-basis: 100%;
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-continue-hint:empty {
+  display: none;
+}
+.o-area-audit .o-continue-plan {
+  margin-top: 10px !important;
+}
+.o-area-audit .o-continue .o-bad-text {
+  margin-top: 8px;
+}
+/* A quiet button: pulled left so its icon lines up with the text above. */
+.o-area-audit .o-continue-toggle {
+  margin: 10px 0 0 -8px;
+}
+/* The pages not checked, under the panel's text: long lists scroll inside
+   the panel instead of pushing the report down. The height ends mid-row and
+   the bottom edge fades, so a cut list never looks complete; the padding
+   under the last row is what sits in the fade once scrolled to the end. */
+.o-area-audit .o-punchecked {
+  max-height: 340px;
+  padding-bottom: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border-top: 1px solid var(--o-line);
+  mask-image: linear-gradient(#000 calc(100% - 24px), transparent);
+}
+@media (max-width: 720px) {
+  .o-area-audit .o-punchecked {
+    max-height: none;
+    padding-bottom: 0;
+    mask-image: none;
+  }
+}
+
+/* ═══════════════ Report: one page, opened from the list ═══════════════ */
+.o-area-audit .o-pview-bar {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 calc(var(--o-pad) - 8px);
+  box-shadow: inset 0 -1px 0 var(--o-line);
+}
+.o-area-audit .o-pview .o-idetail {
+  max-width: 880px;
+  padding-left: var(--o-pad);
+}
+.o-area-audit .o-pissues-none {
+  margin: 8px 0 0;
+  padding-top: 12px;
+  box-shadow: inset 0 1px 0 var(--o-line);
+  color: var(--o-ink-3);
+}
+
+/* ═══════════════ Report: every page ═══════════════ */
+.o-area-audit .o-plist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-prow {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) minmax(0, 1fr) 14px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px var(--o-pad);
+  border: 0;
+  background: none;
+  box-shadow: inset 0 -1px 0 var(--o-line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .o-area-audit .o-prow:hover {
+    background: var(--o-hover);
+  }
+}
+.o-area-audit .o-prow:active {
+  background: var(--o-fill);
+}
+.o-area-audit .o-prow:focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: -2px;
+}
+.o-area-audit .o-prow-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.o-area-audit .o-prow-path,
+.o-area-audit .o-prow-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.o-area-audit .o-prow-path {
+  color: var(--o-ink);
+  font-weight: 500;
+}
+.o-area-audit .o-prow-title {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+.o-area-audit .o-prow-issues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.o-area-audit .o-prow-ok {
+  color: var(--o-good);
+}
+.o-area-audit .o-prow-bad {
+  color: var(--o-bad);
+}
+.o-area-audit .o-prow-path .o-code {
+  margin-left: 8px;
+}
+.o-area-audit .o-prow-muted {
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-prow-go {
+  width: 14px;
+  height: 14px;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-ichip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--c) 10%, transparent);
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+.o-area-audit .o-ichip .o-dot {
+  background: var(--c);
+}
+.o-area-audit .o-ichip b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-prow.o-prow-unchecked {
+  grid-template-columns: 16px minmax(0, 1fr) 14px;
+}
+.o-area-audit .o-prow-unchecked .o-prow-path {
+  color: var(--o-ink-2);
+  font-weight: 400;
+}
+.o-area-audit .o-preport-empty {
+  margin: 0;
+  padding: 14px var(--o-pad);
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-preport-more {
+  padding: 14px var(--o-pad);
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .o-area-audit .o-prow {
+    grid-template-columns: 16px minmax(0, 1fr) 14px;
+    row-gap: 6px;
+  }
+  .o-area-audit .o-prow-issues {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .o-area-audit .o-prow-go {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+  .o-area-audit .o-prow-unchecked .o-prow-go {
+    grid-row: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .o-area-audit .o-pmap-grid i {
+    transition: none;
+  }
+}
+
+/* ═══════════════ Results: AI report (visual) ═══════════════
+   The worst pages as Google shows them, their problems marked by fixed
+   rules: red for critical, yellow for the rest, green only for "fine". The
+   AI's verdict and fixes sit on the same pages, as short lines. */
+.o-area-audit .o-aitab {
+  box-shadow: inset 0 1px 0 var(--o-line);
+}
+.o-area-audit .o-aitab-top {
+  box-shadow: inset 0 -1px 0 var(--o-line);
+}
+.o-area-audit .o-aitab-top > .o-load-line {
+  padding: 16px var(--o-pad);
+}
+.o-area-audit [data-tone="red"] {
+  --t: var(--o-bad);
+  --t-tint: var(--o-bad-tint);
+}
+.o-area-audit [data-tone="yellow"] {
+  --t: var(--o-warn);
+  --t-tint: var(--o-warn-tint);
+}
+.o-area-audit .o-vr {
+  max-width: 920px;
+  padding: 24px var(--o-pad);
+}
+.o-area-audit .o-vr-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--t);
+}
+/* Serious takes a warning sign in the dot's place: a shape, not only a
+   colour. It overhangs the dot's 8px column by 2px a side. */
+.o-area-audit .o-vr-sign {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin: 0 -2px;
+  color: var(--t);
+}
+.o-area-audit :is(.o-vr-problems, .o-vr-findings) .o-vr-sign {
+  margin-top: 4px;
+}
+.o-area-audit .o-vr-verdict {
+  max-width: 34em;
+  margin: 0 0 12px;
+  font-size: var(--o-t-lg);
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.o-area-audit .o-vr .o-error-strip,
+.o-area-audit .o-vr .o-aireport-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 20px;
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--o-r-ctl);
+}
+.o-area-audit .o-aireport-note {
+  background: var(--o-info-tint);
+}
+.o-area-audit .o-aireport-note > svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--o-info);
+}
+.o-area-audit .o-vr :is(.o-aireport-note, .o-error-strip) > span {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+/* How many pages are red, yellow and fine: one row of tinted pills. */
+.o-area-audit .o-vr-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-vr-tally li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--t) 13%, transparent);
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+.o-area-audit .o-vr-tally li[data-tone="good"] {
+  background: color-mix(in oklab, var(--o-kd-1) 14%, transparent);
+}
+.o-area-audit .o-vr-tally b {
+  color: var(--o-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.o-area-audit .o-vr-tally svg {
+  width: 12px;
+  height: 12px;
+  color: var(--o-good);
+}
+.o-area-audit .o-vr-sec {
+  margin-top: 28px;
+}
+.o-area-audit .o-vr-sec > .o-sub-title {
+  margin-bottom: 10px;
+}
+/* A section's count sits over the cards it counts. */
+.o-area-audit .o-vr-sec > .o-vr-tally {
+  margin-bottom: 12px;
+}
+/* After the free AI check: how many pages it covered and the way to the
+   rest, a tinted row like the offer's done line, over the tally. */
+.o-area-audit .o-vr-free {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.o-area-audit .o-vr-free-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-hover);
+}
+.o-area-audit .o-vr-free-line > p {
+  flex: 1 1 240px;
+  min-width: 0;
+  margin: 0;
+  color: var(--o-ink-2);
+  line-height: 20px;
+}
+.o-area-audit .o-vr-free-line b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-vr-free-prices {
+  max-width: 360px;
+}
+/* A section title with its actions on the same line; they wrap under it on
+   a narrow screen. */
+.o-area-audit .o-vr-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.o-area-audit .o-vr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Fix these first: a checklist, each dot the tone of its issue. */
+.o-area-audit .o-vr-first {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-vr-first li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-fill);
+}
+.o-area-audit .o-vr-first li > span {
+  color: var(--o-ink);
+  font-weight: 500;
+  line-height: 20px;
+}
+.o-area-audit .o-vr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--o-accent-text);
+  font: inherit;
+  font-size: var(--o-t-xs);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.o-area-audit .o-vr-link svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .o-area-audit .o-vr-link:hover svg {
+    transform: translateX(2px);
+  }
+}
+.o-area-audit :is(.o-vr-link, .o-vr-path):focus-visible {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* One card a page: its path, the Google preview, its problems, the fix. */
+.o-area-audit .o-vr-pages {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-vr-page {
+  padding: 14px 16px 16px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--o-line-2);
+}
+.o-area-audit .o-vr-page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.o-area-audit .o-vr-path {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--o-ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: text-decoration-color 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .o-area-audit .o-vr-path:hover {
+    text-decoration-color: var(--o-ink-4);
+  }
+}
+.o-area-audit .o-vr-n {
+  margin-left: auto;
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  white-space: nowrap;
+}
+.o-area-audit .o-vr-serp {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-fill);
+}
+.o-area-audit .o-vr-serp p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.o-area-audit .o-vr-serp-url {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+.o-area-audit .o-vr-serp-title {
+  margin-top: 2px !important;
+  color: var(--o-accent-text);
+  font-size: 17px;
+  line-height: 24px;
+}
+.o-area-audit .o-vr-serp-desc {
+  margin-top: 2px !important;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-sm);
+  line-height: 20px;
+}
+/* The part Google cuts off: tinted and struck through. */
+.o-area-audit mark.o-vr-cut {
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--t) 20%, transparent);
+  /* Ink, so the struck text reads at 4.5:1 in both themes; the tone stays in
+     the tint and the strike. */
+  color: var(--o-ink);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklab, var(--t) 75%, transparent);
+  text-decoration-thickness: 1.5px;
+}
+/* Wrong as a whole (too short, used on other pages): a wavy underline. */
+.o-area-audit mark.o-vr-whole {
+  background: none;
+  color: inherit;
+  text-decoration: underline wavy var(--t);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.o-area-audit .o-vr-missing {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--t-tint);
+  color: var(--t);
+  font-size: var(--o-t-sm);
+  font-weight: 600;
+  line-height: 22px;
+}
+.o-area-audit .o-vr-problems {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-vr-problems li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  color: var(--o-ink-2);
+  line-height: 20px;
+}
+.o-area-audit .o-vr-problems .o-vr-dot {
+  margin-top: 6px;
+}
+.o-area-audit .o-vr-problems li > span {
+  overflow-wrap: anywhere;
+}
+.o-area-audit .o-vr-problems b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+
+/* The AI's fix for the page: bullets, then any rewrite to copy. */
+.o-area-audit .o-vr-fix {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--o-r-ctl);
+  background: color-mix(in oklab, var(--o-kd-1) 9%, transparent);
+}
+.o-area-audit .o-vr-fix > b {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-vr-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-vr-list li {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  color: var(--o-ink);
+  line-height: 20px;
+}
+.o-area-audit .o-vr-list svg {
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  color: var(--o-good);
+}
+.o-area-audit .o-vr-bullet {
+  width: 5px;
+  height: 5px;
+  margin: 8px 0 0 4px;
+  border-radius: 50%;
+  background: var(--o-ink-3);
+}
+.o-area-audit .o-vr-suggest {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 10px;
+  padding: 6px 6px 6px 10px;
+  border-radius: var(--o-r-ctl);
+  box-shadow: inset 0 0 0 1px var(--o-line-2);
+}
+.o-area-audit .o-vr-suggest-k {
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  white-space: nowrap;
+}
+.o-area-audit .o-vr-suggest-v {
+  color: var(--o-ink);
+  overflow-wrap: anywhere;
+}
+.o-area-audit .o-vr-suggest-n {
+  color: var(--o-good);
+  font-size: var(--o-t-xs);
+  font-variant-numeric: tabular-nums;
+}
+.o-area-audit .o-vr-suggest-n[data-fits="false"] {
+  color: var(--o-warn);
+}
+.o-area-audit .o-vr-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 14px 0 0;
+  color: var(--o-ink-2);
+}
+.o-area-audit .o-vr-clean {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--o-good);
+}
+.o-area-audit .o-vr-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 40px;
+  margin-top: 28px;
+}
+.o-area-audit .o-vr-pair .o-sub-title {
+  margin-bottom: 10px;
+}
+.o-area-audit .o-aireport-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 12px;
+  box-shadow: inset 0 1px 0 var(--o-line);
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+}
+.o-area-audit .o-aireport-foot p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .o-area-audit .o-vr-first li {
+    grid-template-columns: 8px minmax(0, 1fr);
+  }
+  .o-area-audit .o-vr-first .o-vr-link {
+    grid-column: 2;
+    min-height: 28px;
+  }
+  .o-area-audit .o-vr-suggest {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .o-area-audit .o-vr-suggest-k {
+    grid-column: 1 / -1;
+  }
+  .o-area-audit .o-aireport-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* ═══════════════ AI analysis: the offer and the model picker ═══════════════
+   Offered above the results once an audit finishes, and as the AI report
+   tab's empty state. Laid out like the continue panel: a neutral icon, the
+   question, then the choice. Nothing here runs until Run is pressed. */
+.o-area-audit .o-airun {
+  display: flex;
+  gap: 14px;
+  padding: var(--o-pad);
+  /* The offer and the price table sit side by side only when the card has
+     the room, wherever it is (beside the sidebar, in the AI report tab). */
+  container-type: inline-size;
+}
+/* The offer, and on hosted the AI page prices: one column, the prices under
+   the buttons, until two columns fit. */
+.o-area-audit .o-airun-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 20px 32px;
+  align-items: start;
+}
+/* Stacked, the table keeps a table's width instead of spreading its three
+   figures across the card. */
+.o-area-audit .o-airun-prices {
+  max-width: 420px;
+}
+@container (min-width: 720px) {
+  .o-area-audit .o-airun-main[data-prices] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  }
+}
+.o-area-audit .o-aitab .o-airun {
+  max-width: 880px;
+  padding-top: 24px;
+}
+.o-area-audit .o-airun-ic {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--o-ink-3);
+}
+.o-area-audit .o-airun-body {
+  min-width: 0;
+}
+.o-area-audit .o-airun :is(h2, h3) {
+  margin: 1px 0 4px;
+  color: var(--o-ink);
+  font-size: var(--o-t-md);
+  font-weight: 600;
+}
+.o-area-audit .o-airun-body > p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--o-ink-2);
+  line-height: 20px;
+  text-wrap: pretty;
+}
+.o-area-audit .o-airun-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 16px;
+}
+/* The cost rides in the button at body weight, so the verb leads. */
+.o-area-audit .o-airun-cost {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.o-area-audit .o-airun-error,
+.o-area-audit .o-airun-note {
+  margin-top: 10px;
+}
+.o-area-audit .o-airun-note {
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+}
+/* The report that exists: a tinted row under the heading, its way in at the
+   end. */
+.o-area-audit .o-airun-done {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  max-width: 68ch;
+  margin: 6px 0 12px;
+  padding: 6px 6px 6px 10px;
+  border-radius: var(--o-r-ctl);
+  background: var(--o-hover);
+}
+.o-area-audit .o-airun-done > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--o-good);
+}
+.o-area-audit .o-airun-done > span {
+  flex: 1 1 180px;
+  min-width: 0;
+  color: var(--o-ink-2);
+  line-height: 20px;
+}
+.o-area-audit .o-airun-done b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+
+/* Model choices: three tiles side by side, one column when narrow (a
+   phone, a dialog). The radio itself stays in the tab order, unseen; its tile shows
+   the choice and the keyboard focus. */
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodels {
+  container-type: inline-size;
+  margin-top: 14px;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodels fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodels legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  font-weight: 500;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodels-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodels-grid[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container (max-width: 560px) {
+  /* The two-tile grids too: their [data-cols] rule would otherwise win. */
+  :is(.o-area-audit, .o-area-audit-pop) .o-aimodels-grid,
+  :is(.o-area-audit, .o-area-audit-pop) .o-aimodels-grid[data-cols] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--o-r-ctl);
+  box-shadow: inset 0 0 0 1px var(--o-line-2);
+  color: var(--o-ink);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.o-area-audit, .o-area-audit-pop) .o-aimodel:hover {
+    background: var(--o-hover);
+  }
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel:active {
+  transform: scale(0.98);
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel:has(input:checked) {
+  background: var(--o-sel);
+  box-shadow:
+    inset 0 0 0 1px var(--o-accent-line),
+    inset 0 1px 0 var(--o-sel-rim-top);
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel:has(input:focus-visible) {
+  outline: 2px solid var(--o-focus);
+  outline-offset: 2px;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel:has(input:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel-mark {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--o-box-edge);
+  transition: box-shadow 120ms ease;
+}
+/* A radio, not a check: a ring with a light centre. */
+:is(.o-area-audit, .o-area-audit-pop)
+  .o-aimodel:has(input:checked)
+  .o-aimodel-mark {
+  background: #fff;
+  box-shadow: inset 0 0 0 5px var(--o-accent-line);
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel-text {
+  min-width: 0;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel-top b {
+  font-weight: 600;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel-cost {
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+:is(.o-area-audit, .o-area-audit-pop) .o-aimodel small {
+  display: block;
+  margin-top: 2px;
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 16px;
+}
+.o-area-audit-pop .o-aimodels {
+  margin: 4px 0 0;
+}
+
+/* The offer after Run: one line that follows the report to ready. */
+.o-area-audit .o-aioffer-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 14px var(--o-pad);
+}
+.o-area-audit .o-aioffer-line > p {
+  flex: 1 1 260px;
+  min-width: 0;
+  margin: 0;
+  color: var(--o-ink-2);
+  line-height: 20px;
+}
+.o-area-audit .o-aioffer-line b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+/* State changes cross-fade; opacity only, so reduced motion needs no other
+   path. */
+.o-area-audit :is(.o-airun, .o-aioffer-line) {
+  transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  @starting-style {
+    opacity: 0;
+  }
+}
+@media (max-width: 560px) {
+  .o-area-audit .o-airun {
+    gap: 10px;
+  }
+  .o-area-audit .o-airun-ic {
+    display: none;
+  }
+  /* One action a row, thumb-sized. */
+  .o-area-audit .o-airun-actions > .o-btn {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+  .o-area-audit .o-vr-free-line > .o-btn {
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+  /* The label alone fits a phone; the confirm still names the cost. */
+  .o-area-audit .o-vr-free-line .o-airun-cost {
+    display: none;
+  }
+  /* The report's export and copy buttons, thumb-sized too. */
+  .o-area-audit .o-vr-actions > .o-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+  .o-area-audit :is(.o-vr-page-head, .o-vr-suggest) .o-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ═══════════════ AI analysis: every page ═══════════════
+   A whole-site run's progress, and each checked page's findings: the words
+   the AI is about marked in their tone, the problem in ink, the fix after
+   an arrow. */
+.o-area-audit .o-aioffer-embedded {
+  min-width: 0;
+}
+.o-area-audit .o-aisite {
+  flex-wrap: wrap;
+}
+.o-area-audit .o-aisite-bar {
+  flex: 1 1 100%;
+  order: 3;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--o-fill);
+}
+.o-area-audit .o-aisite-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--o-accent);
+  transition: width 240ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.o-area-audit .o-aisite-btns {
+  display: flex;
+  gap: 8px;
+}
+.o-area-audit .o-vr-tally li:not([data-tone]) {
+  background: var(--o-fill);
+}
+.o-area-audit .o-vr-findings {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.o-area-audit .o-vr-findings > li {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+.o-area-audit .o-vr-findings .o-vr-dot {
+  margin-top: 6px;
+}
+.o-area-audit .o-vr-finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0;
+  line-height: 20px;
+}
+.o-area-audit .o-vr-finding b {
+  color: var(--o-ink);
+  font-weight: 600;
+}
+.o-area-audit .o-vr-area {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--t) 14%, transparent);
+  color: var(--o-ink-2);
+  font-size: var(--o-t-xs);
+  line-height: 18px;
+  white-space: nowrap;
+}
+/* The page's own words the finding is about. */
+.o-area-audit .o-vr-quote {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: var(--o-r-ctl);
+  background: color-mix(in oklab, var(--t) 12%, transparent);
+  color: var(--o-ink);
+  font-size: var(--o-t-sm);
+  line-height: 20px;
+  overflow-wrap: anywhere;
+  quotes: "“" "”";
+}
+.o-area-audit .o-vr-fixline {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 0;
+  color: var(--o-ink-2);
+  line-height: 20px;
+}
+.o-area-audit .o-vr-fixline > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  color: var(--o-good);
+}
+.o-area-audit .o-vr-fixline > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.o-area-audit mark.o-vr-hit {
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--t) 22%, transparent);
+  color: inherit;
+  text-decoration: underline wavy var(--t);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.o-area-audit .o-vr-fine {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  color: var(--o-ink-2);
+  line-height: 22px;
+}
+.o-area-audit .o-vr-fine > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  color: var(--o-good);
+}
+.o-area-audit .o-vr-fine .o-vr-link {
+  font-size: inherit;
+}
+.o-area-audit .o-vr-failed {
+  margin: 10px 0 0;
+  color: var(--o-ink-3);
+  font-size: var(--o-t-xs);
+}
+
+/* A results tab keeps at least a screen of height while its content loads,
+   so switching tabs doesn't collapse the page and pull it up and down. */
+.o-area-audit .o-results-panel {
+  min-height: 70vh;
+}

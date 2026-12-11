@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find what people ask Google, then write it with Claude · YummySEO</title>
+<meta name="description" content="One regex in Search Console shows the questions people ask where your site already shows up. We found 17 with 0 clicks, then gave them to claude-blog.">
+<link rel="canonical" href="https://yummyseo.com/blog/search-console-questions">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141113" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yummyseo.com/blog/search-console-questions">
+<meta property="og:site_name" content="YummySEO">
+<meta property="og:title" content="Find what people ask Google, then write it with Claude">
+<meta property="og:description" content="One regex in Search Console showed us 17 questions, 28 impressions and 0 clicks. Here’s every step, with the regex and the prompts.">
+<meta property="og:image" content="https://yummyseo.com/blog/search-console-questions.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Find what people ask Google. YummySEO blog.">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Find what people ask Google, then write it with Claude","description":"One regex in Search Console shows the questions people ask where your site already shows up. We found 17 with 0 clicks, then gave them to claude-blog.","datePublished":"2026-12-07","dateModified":"2026-12-07","image":"https://yummyseo.com/blog/search-console-questions.png","mainEntityOfPage":"https://yummyseo.com/blog/search-console-questions","author":{"@type":"Organization","name":"YummySEO","url":"https://yummyseo.com/"},"publisher":{"@type":"Organization","name":"YummySEO","url":"https://yummyseo.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"YummySEO","item":"https://yummyseo.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://yummyseo.com/blog"},{"@type":"ListItem","position":3,"name":"Find what people ask Google","item":"https://yummyseo.com/blog/search-console-questions"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the regex find?","acceptedAnswer":{"@type":"Answer","text":"Searches that start with a question word, like how, what, why, can or does. The ^ means the word must come first, and \\b means it must be a whole word."}},{"@type":"Question","name":"Do capital letters matter?","acceptedAnswer":{"@type":"Answer","text":"No. Search Console’s regex ignores capitals unless you start it with (?-i)."}},{"@type":"Question","name":"My site isn’t in English. Does it work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Swap in your language’s question words, split by |, inside the brackets."}},{"@type":"Question","name":"Why do I see so few questions?","acceptedAnswer":{"@type":"Answer","text":"Pick a longer date range, up to 16 months. Google also hides some rare searches to protect privacy, and the table shows at most 1,000 rows."}},{"@type":"Question","name":"Is claude-blog free?","acceptedAnswer":{"@type":"Answer","text":"Yes, it’s open source under the MIT license. It runs in Claude Code, and Claude Code needs a paid Claude plan."}},{"@type":"Question","name":"Will this get me clicks?","acceptedAnswer":{"@type":"Answer","text":"Nobody can promise that. It shows you real questions to answer. Our new pages aren’t live yet, so we have no results to share."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#step-1">Skip to step 1</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="/plugin" aria-label="YummySEO home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ys-logo" x1="0" y1="2" x2="0" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2669C"/><stop offset=".55" stop-color="#F09AA0"/><stop offset="1" stop-color="#F7C878"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#ys-logo)"/><circle cx="50" cy="50" r="43" fill="#FFF4EA"/><circle cx="50" cy="50" r="40" fill="url(#ys-logo)"/><path d="M50.00 44.00L50.00 10.00" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M53.24 44.95L71.63 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.46 47.51L86.39 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.94 50.85L89.59 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M54.53 53.93L80.23 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M51.69 55.76L61.27 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M48.31 55.76L38.73 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M45.47 53.93L19.77 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.06 50.85L10.41 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.54 47.51L13.61 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M46.76 44.95L28.37 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>YummySEO</span>
+    </a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="/steps">Step by step</a>
+      <a href="/blog">Blog</a>
+      <a href="/plugin#faq">Questions</a>
+      <a href="/plugin#help">Help</a>
+    </nav>
+    <div class="bar-end">
+      <a class="gh" href="https://github.com/furqan4545/yummyseo" rel="noopener" aria-label="YummySEO on GitHub" title="YummySEO on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="btn btn-small" href="/yummyseo-setup.md" download>Claude file</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+<header class="page-head">
+  <div class="wrap reveal">
+    <p class="eyebrow"><a class="crumb" href="/blog">Blog</a></p>
+    <h1>Find what people ask Google, then write it with Claude</h1>
+    <ul class="list lead-list">
+      <li>Search Console shows the questions people ask where your site already shows up. Most people never look.</li>
+      <li>One filter found 17 questions for yummyorange.com, our Mac app’s site: seen 28 times, clicked 0 times.</li>
+      <li>Here’s every step we took, with the regex and the prompts to copy.</li>
+    </ul>
+    <p class="post-meta"><time datetime="2026-12-07">7 Dec 2026</time> · 7 min read · We ran every step on our own site, <a href="https://yummyorange.com/" rel="noopener">yummyorange.com</a>.</p>
+    <ul class="facts" aria-label="What you need">
+      <li>Google Search Console (free)</li>
+      <li>Claude Code (paid Claude plan)</li>
+      <li>claude-blog (free, open source)</li>
+    </ul>
+    <nav class="toc" aria-label="Steps">
+      <ol>
+        <li><a href="#step-1"><span>1</span>Question filter</a></li>
+        <li><a href="#step-2"><span>2</span>Read the numbers</a></li>
+        <li><a href="#step-3"><span>3</span>Find the page</a></li>
+        <li><a href="#step-4"><span>4</span>Copy them</a></li>
+        <li><a href="#step-5"><span>5</span>Install claude-blog</a></li>
+        <li><a href="#step-6"><span>6</span>Write pages</a></li>
+        <li><a href="#step-7"><span>✓</span>Go live</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<section class="steps-sec" aria-label="The steps">
+  <div class="wrap">
+    <ol class="steps">
+
+      <li class="step" id="step-1" data-title="Add the question filter">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">1</span>Step 1</p>
+          <h2>Add the question filter in Search Console</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Open <a href="https://search.google.com/search-console" rel="noopener">Google Search Console</a> and pick your site.</li>
+            <li>On the left, click <strong>Performance</strong>.</li>
+            <li>Click <strong>+ Add filter</strong> › <strong>Query</strong>. Change the first box to <strong>Custom (regex)</strong> and keep <strong>Matches regex</strong>.</li>
+            <li>Paste this, then click <strong>Apply</strong>:</li>
+          </ul>
+          <div class="cmd"><code>^(who|what|when|where|why|how|which|can|could|should|would|will|do|does|did|is|are|was|were|has|have)\b</code><button class="copy" type="button" data-copy="^(who|what|when|where|why|how|which|can|could|should|would|will|do|does|did|is|are|was|were|has|have)\b">Copy</button></div>
+          <ul class="list">
+            <li><code>^</code> means the search starts with that word.</li>
+            <li><code>\b</code> means it’s a whole word, so <q>how</q> matches but <q>however</q> doesn’t.</li>
+            <li>Google itself suggests a filter like this to find question searches, in its <a href="https://developers.google.com/search/blog/2021/06/regex-negative-match" rel="noopener">regex tips</a>.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>yummyorange.com, Web search, 7 Nov to 4 Dec 2026. The filter kept 17 searches.</p>
+          </div>
+          <details class="more">
+            <summary>What tripped us up</summary>
+            <ul class="list">
+              <li>Without <code>^</code>, the word can be anywhere. <q>video to mp3 how</q> would match too.</li>
+              <li>Search Console uses <a href="https://github.com/google/re2/wiki/Syntax" rel="noopener">RE2</a>. Patterns with lookahead like <code>(?=…)</code> don’t work.</li>
+              <li>Capitals don’t matter. The match ignores them.</li>
+              <li>The default range is 3 months. A new site may need <strong>Last 16 months</strong> to see enough questions.</li>
+            </ul>
+          </details>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Performance</span></div>
+            <a class="zoom" href="/img/sq-filter-1600.webp" aria-label="Open the filter picture full size"><img src="/img/sq-filter-1600.webp" srcset="/img/sq-filter-900.webp 900w, /img/sq-filter-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="981" loading="lazy" decoding="async" alt="The Search Console Performance report for 7 Nov to 4 Dec 2026 with the Query filter dialog open. Filter tab: Custom (regex), Matches regex, and the expression ^(who|what|when|where|why|how|which|can|could|should|would…). Cancel and Apply buttons. Behind it, the Top queries table starts with how to cut videos on mac."></a>
+          </div>
+          <figcaption>+ Add filter › Query › <strong>Custom (regex)</strong>.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-2" data-title="Read the numbers">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">2</span>Step 2</p>
+          <h2>Read the questions and their numbers</h2>
+          <p class="meta"><span class="who you">You</span><span>2 minutes</span></p>
+          <ul class="list dos">
+            <li>Click the 4 cards above the chart to turn them all on: clicks, impressions, CTR and position.</li>
+            <li>An <strong>impression</strong> means your link showed up in a search.</li>
+            <li><strong>Position</strong> is where your link showed, on average. 1 is the top.</li>
+            <li>Look for questions with impressions but no clicks. People asked, Google showed you, nobody clicked.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <div class="ba" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+              <div><small>Questions</small><strong>17</strong></div>
+              <div><small>Seen</small><strong>28 times</strong></div>
+              <div class="after"><small>Clicked</small><strong>0 times</strong></div>
+            </div>
+            <p class="ex-more">Average position 10.9. Most were about cutting or trimming a video on a Mac. One asked how to convert a PDF to Word for free.</p>
+          </div>
+          <p class="note">The numbers are small, and that’s normal for questions. Each one is a real person asking something your site almost answers.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · question filter on</span></div>
+            <a class="zoom" href="/img/sq-totals-1600.webp" aria-label="Open the totals picture full size"><img src="/img/sq-totals-1600.webp" srcset="/img/sq-totals-900.webp 900w, /img/sq-totals-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="296" loading="lazy" decoding="async" alt="Totals with the question filter on: Total clicks 0, Total impressions 28, Average CTR 0%, Average position 10.9."></a>
+          </div>
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Queries</span></div>
+            <a class="zoom" href="/img/sq-queries-1600.webp" aria-label="Open the questions picture full size"><img src="/img/sq-queries-1600.webp" srcset="/img/sq-queries-900.webp 900w, /img/sq-queries-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="1106" loading="lazy" decoding="async" alt="The Top queries table with 17 question searches, including how to cut videos on mac, how to cut a video on mac, how to trim a video in mac, how to convert video to audio on macbook, how to convert pdf to word for free on mac, how to transfer video to mp3 on mac and how to convert mp4 to mp3 on mac."></a>
+          </div>
+          <figcaption>Top: 0 clicks from 28 impressions. Bottom: the 17 questions.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-3" data-title="Find the page they land on">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">3</span>Step 3</p>
+          <h2>See which page each question lands on</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Keep the filter on and click the <strong>Pages</strong> tab under the chart.</li>
+            <li>It shows which of your pages Google showed for these questions.</li>
+            <li>Click a page, then go back to <strong>Queries</strong>. Now you see only that page’s questions.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>All 17 landed on 3 pages we already had:</p>
+            <ul class="list">
+              <li><a href="https://yummyorange.com/trim-video-on-mac">trim-video-on-mac</a>: 11 questions, 21 impressions, position 9.7</li>
+              <li><a href="https://yummyorange.com/video-to-mp3-on-mac">video-to-mp3-on-mac</a>: 5 questions, 6 impressions, position 16.7</li>
+              <li><a href="https://yummyorange.com/convert-files-on-mac">convert-files-on-mac</a>: 1 question, 1 impression, position 3.0</li>
+            </ul>
+          </div>
+          <p class="note">This step decides what you write later. A question that already lands on your page needs a better answer on that page, or a page that links to it. A second page on the same thing can compete with the first.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Pages</span></div>
+            <a class="zoom" href="/img/sq-pages-1600.webp" aria-label="Open the pages picture full size"><img src="/img/sq-pages-1600.webp" srcset="/img/sq-pages-900.webp 900w, /img/sq-pages-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="465" loading="lazy" decoding="async" alt="The Pages tab with the question filter on lists three pages: https://yummyorange.com/trim-video-on-mac, https://yummyorange.com/video-to-mp3-on-mac and https://yummyorange.com/convert-files-on-mac."></a>
+          </div>
+          <figcaption>The 3 pages our 17 questions landed on.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-4" data-title="Copy the questions">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">4</span>Step 4</p>
+          <h2>Copy the questions</h2>
+          <p class="meta"><span class="who you">You</span><span>30 seconds</span></p>
+          <ul class="list dos">
+            <li>Few questions: select the rows in the table and copy them.</li>
+            <li>Many questions: click <strong>Export</strong> at the top right, then <strong>Download CSV</strong>. The file keeps your filter.</li>
+            <li>Keep the page next to each question. Claude needs it in step 6.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>17 questions fit in one copy. We pasted them straight into Claude.</p>
+          </div>
+          <p class="note">The table and the export stop at 1,000 rows. Google also leaves out some rare searches to protect privacy, so the rows may not add up to the totals.</p>
+        </div>
+      </li>
+
+      <li class="step" id="step-5" data-title="Install claude-blog">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">5</span>Step 5</p>
+          <h2>Install claude-blog in Claude Code</h2>
+          <p class="meta"><span class="who claude">Claude installs it</span><span>About 1 minute</span></p>
+          <ul class="list dos">
+            <li><a href="https://github.com/AgriciDaniel/claude-blog" rel="noopener">claude-blog</a> is a free, open-source blog writer for Claude Code, by AgriciDaniel.</li>
+            <li>It researches, writes, then scores each post out of 100. A post under 90 is blocked and fixed.</li>
+            <li>Open <a href="https://code.claude.com/docs/en/overview" rel="noopener">Claude Code</a> in your site’s folder and paste:</li>
+          </ul>
+          <div class="cmd"><code>Install this skill for this project: https://github.com/AgriciDaniel/claude-blog</code><button class="copy" type="button" data-copy="Install this skill for this project: https://github.com/AgriciDaniel/claude-blog">Copy</button></div>
+          <p>In the terminal, you can use the repo’s own two commands instead, then restart Claude Code:</p>
+          <div class="cmd"><code>/plugin marketplace add AgriciDaniel/claude-blog
+/plugin install claude-blog@agricidaniel-blog</code><button class="copy" type="button" data-copy="/plugin marketplace add AgriciDaniel/claude-blog
+/plugin install claude-blog@agricidaniel-blog">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>In the Claude Code app, Claude read the repo, installed the skills into our project and checked them. It took about a minute. A new Claude Code session in that folder loads them.</p>
+          </div>
+          <p class="note">claude-blog needs Python 3.11.5 or newer. Our Mac’s built-in Python was 3.9.6, so Claude used a newer Python it found on the Mac. Claude Code needs a paid Claude plan. claude-blog itself is free (MIT).</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>github.com/AgriciDaniel/claude-blog</span></div>
+            <a class="zoom" href="/img/sq-github-1600.webp" aria-label="Open the GitHub picture full size"><img src="/img/sq-github-1600.webp" srcset="/img/sq-github-900.webp 900w, /img/sq-github-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="1585" loading="lazy" decoding="async" alt="The claude-blog repository by AgriciDaniel on GitHub. About: Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. MIT license, 3.0k stars, 513 forks."></a>
+          </div>
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Claude Code · install done</span></div>
+            <a class="zoom" href="/img/sq-install-1530.webp" aria-label="Open the install picture full size"><img src="/img/sq-install-1530.webp" srcset="/img/sq-install-900.webp 900w, /img/sq-install-1530.webp 1530w" sizes="(min-width: 960px) 600px, 100vw" width="1530" height="814" loading="lazy" decoding="async" alt="Claude Code after the install. Things to know: the optional Python packages for PDF rendering and screenshots were not installed; a new Claude Code session opened in the project will load the skills. The plan, all ticked: Check project folder and existing installs, Download and read the claude-blog repo, Install skills into project .claude folder, Verify install and leave hand-over note."></a>
+          </div>
+          <figcaption>Top: the repo, 6 Dec 2026. Bottom: Claude’s install plan, all done.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-6" data-title="Ask Claude for pages">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">6</span>Step 6</p>
+          <h2>Give Claude the questions and ask for pages</h2>
+          <p class="meta"><span class="who claude">Claude writes</span><span class="who you">You check</span></p>
+          <ul class="list dos">
+            <li>Paste the questions under one line that names your site.</li>
+            <li>Tell Claude to group questions that ask the same thing. One page per need, not one per question.</li>
+            <li>Tell it to check your live pages first.</li>
+          </ul>
+          <div class="cmd"><code>Generate blog pages for these queries for my site yoursite.com. First read my live pages and tell me which queries they already answer. Group queries that ask the same thing into one page. Only write what my product really does. Show me the plan before you write. Queries:
+[paste your questions here]</code><button class="copy" type="button" data-copy="Generate blog pages for these queries for my site yoursite.com. First read my live pages and tell me which queries they already answer. Group queries that ask the same thing into one page. Only write what my product really does. Show me the plan before you write. Queries:
+[paste your questions here]">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>We typed only the first line and the 17 questions. Claude read yummyorange.com first and stopped: <q>All 17 queries already map onto three live guides on yummyorange.com, so writing brand-new pages would put them in competition with your own pages.</q></p>
+            <p>We had it write them anyway, to see the result. It grouped the 17 into 3 pages, and each passed claude-blog’s review:</p>
+            <ul class="list">
+              <li>Cut a video on a Mac (11 questions): <strong>94/100</strong></li>
+              <li>Convert video to audio on a Mac (5 questions): <strong>97/100</strong></li>
+              <li>Convert PDF to Word for free on a Mac (1 question): <strong>93/100</strong></li>
+            </ul>
+            <p class="ex-more">The reviews caught real mistakes before we saw them: steps under the wrong app’s heading, a claim that Word for Mac needs a subscription (you can also buy it once), and a wrong claim about VLC.</p>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Claude Code · claude-blog</span></div>
+            <a class="zoom" href="/img/sq-warn-1460.webp" aria-label="Open the Claude picture full size"><img src="/img/sq-warn-1460.webp" srcset="/img/sq-warn-900.webp 900w, /img/sq-warn-1460.webp 1460w" sizes="(min-width: 960px) 600px, 100vw" width="1460" height="1450" loading="lazy" decoding="async" alt="Claude Code. Our message: Generate blog pages for these queries for my site yummyorange.com, followed by the questions. Claude answers: Checking the site first: yummyorange.com already has three published guides that cover these queries. Then: All 17 queries already map onto three live guides on yummyorange.com, so writing brand-new pages would put them in competition with your own pages. I need your call on that before I write anything. Its plan: Look at yummyorange.com and the blog skill, Group the 17 queries into pages, Research current Mac steps and facts, Write the blog pages, Review, SEO-check and fix the pages."></a>
+          </div>
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Local copy, not live · cut-video-on-mac</span></div>
+            <a class="zoom" href="/img/sq-newpage-1440.webp" aria-label="Open the new page picture full size"><img src="/img/sq-newpage-1440.webp" srcset="/img/sq-newpage-900.webp 900w, /img/sq-newpage-1440.webp 1440w" sizes="(min-width: 960px) 600px, 100vw" width="1440" height="1100" loading="lazy" decoding="async" alt="One of the new pages claude-blog wrote, on our local copy of the site: CUT VIDEO. How to Cut a Video on a Mac: Start, End or Middle. Cut the start, end, middle or several parts out of a video on a Mac with QuickTime shortcuts, iMovie or a free app, and keep an MP4 as an MP4 after the cut. By YummyOrange Team, 9 min read, 1890 words, with a photo of a film splicer."></a>
+          </div>
+          <figcaption>Top: Claude checked our site and warned us first. Bottom: one of the 3 new pages, on our local copy.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-7" data-title="Go live and check">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">✓</span>Then</p>
+          <h2>Put the right pages live, then check again</h2>
+          <p class="meta"><span class="who you">You decide</span><span>Check in 4 weeks</span></p>
+          <ul class="list dos">
+            <li>Read every page before it goes live. Fix anything that isn’t true for your product.</li>
+            <li>No page of yours shows up for the question? Publish the new page and link to it from a related page.</li>
+            <li>A page of yours already shows up? Move the best new answers into that page instead.</li>
+            <li>In Search Console, paste the new address into <strong>URL inspection</strong> and click <strong>Request indexing</strong>.</li>
+            <li>A few weeks later, run the same filter again and compare the clicks.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>Our 3 new pages are not live yet. Each one overlaps a guide that already shows up for the same questions, so we’re deciding page by page. When something changes, we’ll add the numbers here.</p>
+          </div>
+          <p class="note">Google is fine with pages written with AI that help people. It counts many near-copies made to rank as <a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener">scaled content abuse</a>, however they were made. Questions give you real needs to answer, not a page count to hit.</p>
+        </div>
+      </li>
+
+    </ol>
+
+    <div class="extra rule reveal">
+      <h2>Four rules</h2>
+      <ul class="list">
+        <li>One page per need, not one per question.</li>
+        <li>If a page of yours already shows up, improve it first.</li>
+        <li>Only write what’s true about your product.</li>
+        <li>Read every page before it goes live.</li>
+      </ul>
+      <p>Want to find searches beyond questions? Read <a href="/blog/claude-seo-guide">The Claude SEO guide: 8 steps to rank on Google</a>.</p>
+    </div>
+  </div>
+</section>
+</article>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <div class="section-head reveal">
+      <h2 id="faq-h">Questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>What does the regex find?</summary><p>Searches that start with a question word, like how, what, why, can or does. The <code>^</code> means the word must come first, and <code>\b</code> means it must be a whole word.</p></details>
+      <details><summary>Do capital letters matter?</summary><p>No. Search Console’s regex ignores capitals unless you start it with <code>(?-i)</code>.</p></details>
+      <details><summary>My site isn’t in English. Does it work?</summary><p>Yes. Swap in your language’s question words, split by <code>|</code>, inside the brackets.</p></details>
+      <details><summary>Why do I see so few questions?</summary><p>Pick a longer date range, up to 16 months. Google also hides some rare searches to protect privacy, and the table shows at most 1,000 rows.</p></details>
+      <details><summary>Is claude-blog free?</summary><p>Yes, it’s open source under the MIT license. It runs in Claude Code, and Claude Code needs a paid Claude plan.</p></details>
+      <details><summary>Will this get me clicks?</summary><p>Nobody can promise that. It shows you real questions to answer. Our new pages aren’t live yet, so we have no results to share.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in reveal">
+    <h2>Want this for every page?</h2>
+    <p>YummySEO finds the searches you’re missing and fixes your pages. It’s free.</p>
+    <div class="actions center">
+      <a class="btn" href="/steps">Set up YummySEO</a>
+      <a class="btn btn-quiet" href="/plugin">What it does</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>YummySEO</strong> · free and open source (MIT)</p>
+    <p><a href="/blog">Blog</a> · Help: <a href="mailto:ali@yummyorange.com">ali@yummyorange.com</a> · <a href="https://github.com/furqan4545/yummyseo" rel="noopener">Code on GitHub</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture, full size"><form method="dialog"><button class="btn btn-small lb-close" type="submit">Close</button></form><img alt=""></dialog>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="/site/app.js" defer></script>
+</body>
+</html>

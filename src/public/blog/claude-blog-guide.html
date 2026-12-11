@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The claude-blog guide: fix a page nobody clicks · YummySEO</title>
+<meta name="description" content="Our page showed up on Google 131 times and got 0 clicks. claude-blog graded it 64 out of 100, then rewrote it to 92. Every step, with the prompt to copy.">
+<link rel="canonical" href="https://yummyseo.com/blog/claude-blog-guide">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141113" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yummyseo.com/blog/claude-blog-guide">
+<meta property="og:site_name" content="YummySEO">
+<meta property="og:title" content="The claude-blog guide: fix a page nobody clicks">
+<meta property="og:description" content="131 Google shows, 0 clicks. claude-blog graded our page 64 out of 100 and rewrote it to 92. Every step, with the prompt to copy.">
+<meta property="og:image" content="https://yummyseo.com/blog/claude-blog-guide.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The claude-blog guide: 64 to 92. YummySEO blog.">
+<meta property="article:published_time" content="2026-12-07">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"The claude-blog guide: fix a page nobody clicks","description":"Our page showed up on Google 131 times and got 0 clicks. claude-blog graded it 64 out of 100, then rewrote it to 92. Every step, with the prompt to copy.","datePublished":"2026-12-07","dateModified":"2026-12-07","image":"https://yummyseo.com/blog/claude-blog-guide.png","mainEntityOfPage":"https://yummyseo.com/blog/claude-blog-guide","author":{"@type":"Organization","name":"YummySEO","url":"https://yummyseo.com/"},"publisher":{"@type":"Organization","name":"YummySEO","url":"https://yummyseo.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"YummySEO","item":"https://yummyseo.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://yummyseo.com/blog"},{"@type":"ListItem","position":3,"name":"The claude-blog guide","item":"https://yummyseo.com/blog/claude-blog-guide"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is claude-blog free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's open source under the MIT license. You run it inside Claude Code, and Claude Code needs a paid Claude plan."}},{"@type":"Question","name":"Will a score of 92 get me clicks?","acceptedAnswer":{"@type":"Answer","text":"Not by itself. The score checks the page. Google decides what it shows. Check Search Console a few weeks later."}},{"@type":"Question","name":"Can it grade a page I already have?","acceptedAnswer":{"@type":"Answer","text":"Yes. /blog analyze takes a file or a web address and scores it out of 100."}},{"@type":"Question","name":"Does it work in the Claude desktop app?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the marketplace from + › Plugins, add the plugin, then type /reload-plugins."}},{"@type":"Question","name":"Why show other ways, not just my product?","acceptedAnswer":{"@type":"Answer","text":"People searched for how to do the job, not for our app. A page that shows every way answers the search. Our app is still one of the 4 ways."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#step-1">Skip to step 1</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="/plugin" aria-label="YummySEO home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ys-logo" x1="0" y1="2" x2="0" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2669C"/><stop offset=".55" stop-color="#F09AA0"/><stop offset="1" stop-color="#F7C878"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#ys-logo)"/><circle cx="50" cy="50" r="43" fill="#FFF4EA"/><circle cx="50" cy="50" r="40" fill="url(#ys-logo)"/><path d="M50.00 44.00L50.00 10.00" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M53.24 44.95L71.63 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.46 47.51L86.39 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.94 50.85L89.59 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M54.53 53.93L80.23 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M51.69 55.76L61.27 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M48.31 55.76L38.73 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M45.47 53.93L19.77 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.06 50.85L10.41 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.54 47.51L13.61 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M46.76 44.95L28.37 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>YummySEO</span>
+    </a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="/steps">Step by step</a>
+      <a href="/blog">Blog</a>
+      <a href="/plugin#faq">Questions</a>
+      <a href="/plugin#help">Help</a>
+    </nav>
+    <div class="bar-end">
+      <a class="gh" href="https://github.com/furqan4545/yummyseo" rel="noopener" aria-label="YummySEO on GitHub" title="YummySEO on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="btn btn-small" href="/yummyseo-setup.md" download>Claude file</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+<header class="page-head">
+  <div class="wrap reveal">
+    <p class="eyebrow"><a class="crumb" href="/blog">Blog</a></p>
+    <h1>The claude-blog guide: fix a page nobody clicks</h1>
+    <ul class="list lead-list">
+      <li>Our page showed up on Google 131 times in 28 days. Nobody clicked.</li>
+      <li>A free tool called claude-blog graded it 64 out of 100. Then it rewrote the page, and the new one scored 92.</li>
+      <li>Here’s every step, with the prompt to copy.</li>
+    </ul>
+    <p class="post-meta"><time datetime="2026-12-07">7 Dec 2026</time> · 5 min read · We ran every step on our own site, <a href="https://yummyorange.com/" rel="noopener">yummyorange.com</a>. <a href="https://github.com/AgriciDaniel/claude-blog" rel="noopener">claude-blog</a> is made by AgriciDaniel.</p>
+    <ul class="facts" aria-label="What you need">
+      <li>Google Search Console (free)</li>
+      <li>Claude Code (needs a paid Claude plan)</li>
+      <li>claude-blog (free)</li>
+    </ul>
+    <nav class="toc" aria-label="Steps">
+      <ol>
+        <li><a href="#step-1"><span>1</span>Find the page</a></li>
+        <li><a href="#step-2"><span>2</span>Read the searches</a></li>
+        <li><a href="#step-3"><span>3</span>Check your page</a></li>
+        <li><a href="#step-4"><span>4</span>Install claude-blog</a></li>
+        <li><a href="#step-5"><span>5</span>Grade it</a></li>
+        <li><a href="#step-6"><span>6</span>Rewrite it</a></li>
+        <li><a href="#step-7"><span>7</span>Check the answer</a></li>
+        <li><a href="#step-8"><span>✓</span>Check results</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<section class="steps-sec" aria-label="The steps">
+  <div class="wrap">
+    <ol class="steps">
+
+      <li class="step" id="step-1" data-title="Find the page">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">1</span>Step 1</p>
+          <h2>Find a page Google shows but nobody clicks</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Open <a href="https://search.google.com/search-console" rel="noopener">Google Search Console</a>. Click <strong>Performance</strong>, then pick <strong>28 days</strong>.</li>
+            <li>Open the <strong>Pages</strong> tab. Look for a page with lots of impressions and 0 clicks.</li>
+            <li>An <strong>impression</strong> is one time Google showed your page in its results.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>Our guide to converting video to MP3 on a Mac.</p>
+            <div class="ba">
+              <div><small>Shown on Google</small><strong>131 times</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>Clicked</small><strong>0 times</strong></div>
+            </div>
+            <p class="ex-more">Last 28 days, data to 4 Dec 2026.</p>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · Performance › Pages</span></div>
+            <a class="zoom" href="/img/cb-pages-1600.webp" aria-label="Open the top pages picture full size"><img src="/img/cb-pages-1600.webp" srcset="/img/cb-pages-900.webp 900w, /img/cb-pages-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="616" loading="lazy" decoding="async" alt="Search Console, Top pages, with Clicks and Impressions. The home page has 295 clicks and 541 impressions. Circled row: yummyorange.com/video-to-mp3-on-mac, 0 clicks, 131 impressions. Below it, convert-files-on-mac has 0 clicks and 125 impressions."></a>
+          </div>
+          <figcaption>Top pages, last 28 days. Our video to MP3 page: 131 shows, 0 clicks.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-2" data-title="Read the searches">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">2</span>Step 2</p>
+          <h2>See what people searched</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>Click the page’s row. Search Console now shows only that page.</li>
+            <li>Click the <strong>Queries</strong> tab. These are the words people typed before Google showed your page.</li>
+            <li>Copy the ones that ask a question. You’ll paste them in step 6.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>People searched <q>how to convert mp4 to mp3 on mac</q> and <q>how to convert video to mp3 on mac</q>.</p>
+          </div>
+          <p class="note">Small numbers are fine. Each of those searches showed up only once or twice. They still tell you what people wanted.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · one page › Queries</span></div>
+            <a class="zoom" href="/img/cb-queries-1600.webp" aria-label="Open the queries picture full size"><img src="/img/cb-queries-1600.webp" srcset="/img/cb-queries-900.webp 900w, /img/cb-queries-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="767" loading="lazy" decoding="async" alt="The Queries tab for the video to MP3 page. Top query: yummyorange.com, 29 impressions. Then convert video to mp3 on mac (2), how to convert video to audio on macbook (2) and others with 1 each. Circled: how to convert video to mp3 on mac and how to convert mp4 to mp3 on mac, 0 clicks and 1 impression each."></a>
+          </div>
+          <figcaption>What people typed before Google showed our page.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-3" data-title="Check your page">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">3</span>Step 3</p>
+          <h2>Ask: does my page answer that search?</h2>
+          <p class="meta"><span class="who you">You</span><span>2 minutes</span></p>
+          <ul class="list dos">
+            <li>Read your page like a stranger who just typed that search.</li>
+            <li>Does it answer fast? Does it show more than one way to do the job?</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <div class="ba">
+              <div><small>People asked</small><strong>How do I convert video to MP3 on a Mac?</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><small>Our page showed</small><strong>1 way: our own app</strong></div>
+            </div>
+          </div>
+        </div>
+        <figure class="shot shot-tall reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Old page · yummyorange.com/video-to-mp3-on-mac</span></div>
+            <a class="zoom" href="/img/cb-old-1380.webp" aria-label="Open the old page picture full size"><img src="/img/cb-old-1380.webp" srcset="/img/cb-old-900.webp 900w, /img/cb-old-1380.webp 1380w" sizes="(min-width: 960px) 440px, 100vw" width="1380" height="2300" loading="lazy" decoding="async" alt="The old page on a phone. Title: Convert a video to MP3 on a Mac. Text about dragging a video and pressing Shift in YummyOrange, and a Download YummyOrange button. Circled: the only steps, How to convert a video to MP3 on a Mac: 1, open YummyOrange from the menu bar; 2, start dragging the video and press Shift; 3, let go on MP3."></a>
+          </div>
+          <figcaption>The old page. Its only steps were for our app.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-4" data-title="Install claude-blog">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">4</span>Step 4</p>
+          <h2>Install claude-blog in Claude Code</h2>
+          <p class="meta"><span class="who you">You type 2 lines</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li><a href="https://github.com/AgriciDaniel/claude-blog" rel="noopener">claude-blog</a> is a free, open-source add-on for <a href="https://code.claude.com/docs/en/overview" rel="noopener">Claude Code</a>.</li>
+            <li>It finds sources, writes blog pages and grades them out of 100.</li>
+          </ul>
+          <p>In Claude Code, type:</p>
+          <div class="cmd"><code>/plugin marketplace add AgriciDaniel/claude-blog
+/plugin install claude-blog@agricidaniel-blog</code><button class="copy" type="button" data-copy="/plugin marketplace add AgriciDaniel/claude-blog
+/plugin install claude-blog@agricidaniel-blog">Copy</button></div>
+          <p class="note">In the Claude desktop app, <code>/plugin</code> doesn’t run. Click <strong>+</strong> › <strong>Plugins</strong> › <strong>Add marketplace</strong>, paste <code>AgriciDaniel/claude-blog</code>, add the plugin, then type <code>/reload-plugins</code>.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>github.com/AgriciDaniel/claude-blog</span></div>
+            <a class="zoom" href="/img/cb-github-1380.webp" aria-label="Open the GitHub picture full size"><img src="/img/cb-github-1380.webp" srcset="/img/cb-github-900.webp 900w, /img/cb-github-1380.webp 1380w" sizes="(min-width: 960px) 600px, 100vw" width="1380" height="1460" loading="lazy" decoding="async" alt="The claude-blog page on GitHub, by AgriciDaniel, public. About: free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates."></a>
+          </div>
+          <figcaption>claude-blog on GitHub. Free and open source (MIT).</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-5" data-title="Grade it">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">5</span>Step 5</p>
+          <h2>Grade your page first</h2>
+          <p class="meta"><span class="who claude">Claude grades</span></p>
+          <ul class="list dos">
+            <li>claude-blog scores a page out of 100 on 5 things: content, SEO, trust, tech, and how easy it is for AI tools to quote.</li>
+            <li>It won’t ship a post that scores under 90.</li>
+          </ul>
+          <div class="cmd"><code>/blog analyze https://yoursite.com/your-page</code><button class="copy" type="button" data-copy="/blog analyze https://yoursite.com/your-page">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>Our old page scored <strong>64 out of 100</strong>, and claude-blog blocked it. The grader found:</p>
+            <ul class="list">
+              <li>No author anywhere on the page.</li>
+              <li>No pictures of the steps.</li>
+              <li>No outside sources.</li>
+            </ul>
+            <p class="ex-more">It lost the most on trust: 6 out of 15.</p>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="term" role="img" aria-label="The grader's verdict on the old page: overall score 64 out of 100, below standard. Content 18 of 30, SEO 19 of 25, trust 6 of 15, technical 10 of 15, AI citation 11 of 15. Blocking: true.">
+            <div class="term-bar"><i></i><i></i><i></i><span>claude-blog grader · old page</span></div>
+            <div class="term-body">
+              <p>Overall Score: 64/100 (Below Standard)</p>
+              <ul class="cmds">
+                <li><b>Content</b><span>18 / 30</span></li>
+                <li><b>SEO</b><span>19 / 25</span></li>
+                <li><b>Trust (E-E-A-T)</b><strong style="color:#ff8f80">6 / 15</strong></li>
+                <li><b>Technical</b><span>10 / 15</span></li>
+                <li><b>AI citation</b><span>11 / 15</span></li>
+              </ul>
+              <p style="color:#ff8f80;margin-top:12px">BLOCKING: true</p>
+            </div>
+          </div>
+          <figcaption>The verdict on our old page, 6 Dec 2026. Trust scored lowest.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-6" data-title="Rewrite it">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">6</span>Step 6</p>
+          <h2>Let claude-blog rewrite it</h2>
+          <p class="meta"><span class="who claude">Claude writes</span><span class="who you">You check</span></p>
+          <ul class="list dos">
+            <li>Type <code>/blog write</code> with your topic, then paste the searches from step 2.</li>
+            <li>One helper finds sources. One writes. One grades.</li>
+            <li>Ask it to show every way to do the job, not only yours.</li>
+          </ul>
+          <div class="cmd"><code>/blog write "How to convert video to MP3 on a Mac". This replaces my page https://yoursite.com/your-page. People searched: "how to convert mp4 to mp3 on mac", "how to convert video to mp3 on mac". Answer those searches first. Show every free way, not only my product. Add a byline, a date, real sources and pictures of the steps. Keep every claim true.</code><button class="copy" type="button" data-copy="/blog write &quot;How to convert video to MP3 on a Mac&quot;. This replaces my page https://yoursite.com/your-page. People searched: &quot;how to convert mp4 to mp3 on mac&quot;, &quot;how to convert video to mp3 on mac&quot;. Answer those searches first. Show every free way, not only my product. Add a byline, a date, real sources and pictures of the steps. Keep every claim true.">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>The new page shows 4 free ways: our app, QuickTime plus Music, VLC and ffmpeg. It links Apple Support, the Library of Congress and Fraunhofer.</p>
+            <div class="ba">
+              <div><small>Before</small><strong>Convert a video to MP3 on a Mac</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>After</small><strong>How to Convert Video to MP3 on a Mac: 4 Free Ways</strong></div>
+            </div>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>New page · top</span></div>
+            <a class="zoom" href="/img/cb-new-1380.webp" aria-label="Open the new page picture full size"><img src="/img/cb-new-1380.webp" srcset="/img/cb-new-900.webp 900w, /img/cb-new-1380.webp 1380w" sizes="(min-width: 960px) 600px, 100vw" width="1380" height="1300" loading="lazy" decoding="async" alt="Top of the new page. Label MP3, then the title: How to Convert Video to MP3 on a Mac: 4 Free Ways. Under it: Convert video to MP3 on a Mac for free with a drag-and-drop app, QuickTime plus Music, VLC or ffmpeg. Byline: By YummyOrange Team, 2026-12-05, 7 min read."></a>
+          </div>
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>New page · sources</span></div>
+            <a class="zoom" href="/img/cb-sources-1380.webp" aria-label="Open the sources picture full size"><img src="/img/cb-sources-1380.webp" srcset="/img/cb-sources-900.webp 900w, /img/cb-sources-1380.webp 1380w" sizes="(min-width: 960px) 600px, 100vw" width="1380" height="620" loading="lazy" decoding="async" alt="A section of the new page: MP3 or M4A, do you need MP3 at all? Often not. AAC, the audio inside an M4A, generally sounds better than MP3 at the same bitrate, with links to the Library of Congress and Fraunhofer IIS."></a>
+          </div>
+          <figcaption>Top: the new title and byline. Bottom: real sources, linked in the text.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-7" data-title="Check the answer">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">7</span>Step 7</p>
+          <h2>Check the grade and the exact search</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>The new page must score 90 or more to pass.</li>
+            <li>Then find the exact search from step 2 on the new page.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <div class="ba">
+              <div><small>Old page</small><strong>64 · Blocked</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>New page</small><strong>92 · Pass</strong></div>
+            </div>
+            <p class="ex-more">The new FAQ asks <q>How do I convert MP4 to MP3 on a MacBook?</q>. That’s the search from step 2.</p>
+          </div>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>New page · FAQ</span></div>
+            <a class="zoom" href="/img/cb-faq-1380.webp" aria-label="Open the FAQ picture full size"><img src="/img/cb-faq-1380.webp" srcset="/img/cb-faq-900.webp 900w, /img/cb-faq-1380.webp 1380w" sizes="(min-width: 960px) 600px, 100vw" width="1380" height="850" loading="lazy" decoding="async" alt="The FAQ of the new page. Question: How do I convert MP4 to MP3 on a MacBook? Answer: every method above works with MP4. The quickest is to drag the MP4, press Shift and let go on MP3, on a MacBook with Apple silicon and macOS 13 or later. On an Intel MacBook, use QuickTime plus Music, VLC or ffmpeg."></a>
+          </div>
+          <figcaption>The new FAQ answers the exact search from Search Console.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-8" data-title="Check results">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">✓</span>Then</p>
+          <h2>Check Search Console again in a few weeks</h2>
+          <p class="meta"><span class="who you">You</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>A score isn’t a click. Google takes weeks to read a page again.</li>
+            <li>Open the same page in Search Console after about 4 weeks. Compare its clicks.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>We did this for all 42 of our guides.</p>
+            <div class="ba">
+              <div><small>Guides rewritten</small><strong>42</strong></div>
+              <svg class="ba-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div class="after"><small>Every score</small><strong>90 to 96</strong></div>
+            </div>
+            <p class="ex-more">The average is 92.3.</p>
+          </div>
+          <p class="note">This is our starting line, not the finish. The 131 shows and 0 clicks came before the rewrite. We don’t have new click numbers yet.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Search Console · one page, 28 days</span></div>
+            <a class="zoom" href="/img/cb-totals-1600.webp" aria-label="Open the totals picture full size"><img src="/img/cb-totals-1600.webp" srcset="/img/cb-totals-900.webp 900w, /img/cb-totals-1600.webp 1600w" sizes="(min-width: 960px) 600px, 100vw" width="1600" height="305" loading="lazy" decoding="async" alt="Search Console, 28 days, filtered to the video to MP3 page. Circled: total clicks 0, total impressions 131, average CTR 0%, average position 9.9."></a>
+          </div>
+          <figcaption>Our starting line: 0 clicks, 131 shows, position 9.9.</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+
+    <div class="extra rule reveal">
+      <h2>Four rules</h2>
+      <ul class="list">
+        <li>Answer the exact search first.</li>
+        <li>Show every way to do the job, not only yours.</li>
+        <li>Add a name, a date and real sources.</li>
+        <li>A score isn’t a click. Check Search Console.</li>
+      </ul>
+      <p>Want to find more searches for your pages? Read <a href="/blog/claude-seo-guide">The Claude SEO guide: 8 steps to rank on Google</a>.</p>
+    </div>
+  </div>
+</section>
+</article>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <div class="section-head reveal">
+      <h2 id="faq-h">Questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>Is claude-blog free?</summary><p>Yes. It’s open source under the MIT license. You run it inside Claude Code, and Claude Code needs a paid Claude plan.</p></details>
+      <details><summary>Will a score of 92 get me clicks?</summary><p>Not by itself. The score checks the page. Google decides what it shows. Check Search Console a few weeks later.</p></details>
+      <details><summary>Can it grade a page I already have?</summary><p>Yes. <code>/blog analyze</code> takes a file or a web address and scores it out of 100.</p></details>
+      <details><summary>Does it work in the Claude desktop app?</summary><p>Yes. Add the marketplace from <strong>+</strong> › <strong>Plugins</strong>, add the plugin, then type <code>/reload-plugins</code>.</p></details>
+      <details><summary>Why show other ways, not just my product?</summary><p>People searched for how to do the job, not for our app. A page that shows every way answers the search. Our app is still one of the 4 ways.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in reveal">
+    <h2>Want this for every page?</h2>
+    <p>YummySEO finds the searches you’re missing and fixes your pages. It’s free.</p>
+    <div class="actions center">
+      <a class="btn" href="/steps">Set up YummySEO</a>
+      <a class="btn btn-quiet" href="/plugin">What it does</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>YummySEO</strong> · free and open source (MIT)</p>
+    <p><a href="/blog">Blog</a> · Help: <a href="mailto:ali@yummyorange.com">ali@yummyorange.com</a> · <a href="https://github.com/furqan4545/yummyseo" rel="noopener">Code on GitHub</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture, full size"><form method="dialog"><button class="btn btn-small lb-close" type="submit">Close</button></form><img alt=""></dialog>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="/site/app.js" defer></script>
+</body>
+</html>

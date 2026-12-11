@@ -1,0 +1,15 @@
+# Vite content-hashes every file under /assets/ and the HTML is never cached,
+# so a deploy ships new URLs instead of changing these files. Favicons and the
+# manifest keep stable names, so they keep the default revalidating policy.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The plugin setup file reads as text in a browser and is never cached long:
+# agents fetch it for the latest steps.
+/yummyseo-setup.md
+  Content-Type: text/markdown; charset=utf-8
+  Content-Disposition: inline; filename="yummyseo-setup.md"
+  Cache-Control: public, max-age=0, must-revalidate
+
+/img/*
+  Cache-Control: public, max-age=31536000, immutable

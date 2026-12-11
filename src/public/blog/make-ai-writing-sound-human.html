@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make AI blog posts sound human with 2 Claude skills · YummySEO</title>
+<meta name="description" content="Two free Claude skills and one research paper take out the patterns that make AI writing obvious. Our real before and after, and what a detector still said.">
+<link rel="canonical" href="https://yummyseo.com/blog/make-ai-writing-sound-human">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141113" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://yummyseo.com/blog/make-ai-writing-sound-human">
+<meta property="og:site_name" content="YummySEO">
+<meta property="og:title" content="Make your AI blog posts sound human with 2 Claude skills">
+<meta property="og:description" content="We ran both skills on a post Claude wrote. Every marked pattern went away. ZeroGPT still said 100% AI. Every step, and what to add yourself.">
+<meta property="og:image" content="https://yummyseo.com/blog/make-ai-writing-sound-human.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Make AI posts sound human. YummySEO blog.">
+<meta property="article:published_time" content="2026-12-09">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/site/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Make your AI blog posts sound human with 2 Claude skills", "description": "Two free Claude skills and one research paper take out the patterns that make AI writing obvious. Our real before and after, and what a detector still said.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://yummyseo.com/blog/make-ai-writing-sound-human.png", "mainEntityOfPage": "https://yummyseo.com/blog/make-ai-writing-sound-human", "author": {"@type": "Organization", "name": "YummySEO", "url": "https://yummyseo.com/"}, "publisher": {"@type": "Organization", "name": "YummySEO", "url": "https://yummyseo.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YummySEO", "item": "https://yummyseo.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://yummyseo.com/blog"}, {"@type": "ListItem", "position": 3, "name": "Make AI blog posts sound human", "item": "https://yummyseo.com/blog/make-ai-writing-sound-human"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will this get my post past AI detectors?", "acceptedAnswer": {"@type": "Answer", "text": "We can’t promise that, and nobody honest can. Our fixed post still scored 100% AI on ZeroGPT. The humanizer’s own page says detectors still flag most of its output. The skills make the post read better. Your own facts and voice make it yours."}}, {"@type": "Question", "name": "Does Google penalize AI content?", "acceptedAnswer": {"@type": "Answer", "text": "Not for being AI. Google says appropriate use of AI is not against its guidelines. Making many pages that add nothing for readers can break its scaled content abuse policy, whoever wrote them. Google also asks you to fact-check every AI post before it goes live."}}, {"@type": "Question", "name": "Which skill runs first?", "acceptedAnswer": {"@type": "Answer", "text": "The watermark remover first, because it looks for hidden characters. Then the humanizer, because it rewrites the patterns. The CLAUDE.md line in step 4 runs them in that order. The Qwen rewrite in step 5 always comes last."}}, {"@type": "Question", "name": "Does Claude watermark its writing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Since August 2026, Claude puts a watermark in the words it picks. There are no hidden characters, so the watermark remover can’t see it. Light edits won’t remove it. Rewrite the post in another model, like Qwen 4 in step 5. Don’t use Claude for that rewrite."}}, {"@type": "Question", "name": "Do the skills cost money?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both are free and open source under the MIT license. You need Claude Code, or another agent that supports skills, like Codex. Ollama and Qwen 4 are free too."}}, {"@type": "Question", "name": "Is it OK to use them?", "acceptedAnswer": {"@type": "Answer", "text": "On your own writing, yes. Keep any AI disclosure your school, client or platform asks for. The watermark remover says the same thing in its own instructions."}}, {"@type": "Question", "name": "Can I make my own skill instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Step 3 has the prompt. Give Claude the paper and ask it to turn the patterns into a skill. Then check what it flags on a few of your own posts."}}]}]}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#step-1">Skip to step 1</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="/plugin" aria-label="YummySEO home">
+      <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ys-logo" x1="0" y1="2" x2="0" y2="98" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E2669C"/><stop offset=".55" stop-color="#F09AA0"/><stop offset="1" stop-color="#F7C878"/></linearGradient></defs><circle cx="50" cy="50" r="48" fill="url(#ys-logo)"/><circle cx="50" cy="50" r="43" fill="#FFF4EA"/><circle cx="50" cy="50" r="40" fill="url(#ys-logo)"/><path d="M50.00 44.00L50.00 10.00" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M53.24 44.95L71.63 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.46 47.51L86.39 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M55.94 50.85L89.59 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M54.53 53.93L80.23 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M51.69 55.76L61.27 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M48.31 55.76L38.73 88.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M45.47 53.93L19.77 76.19" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.06 50.85L10.41 55.69" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M44.54 47.51L13.61 33.38" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/><path d="M46.76 44.95L28.37 16.35" stroke="#FFF4EA" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>YummySEO</span>
+    </a>
+    <nav class="bar-nav" aria-label="Main">
+      <a href="/steps">Step by step</a>
+      <a href="/blog">Blog</a>
+      <a href="/plugin#faq">Questions</a>
+      <a href="/plugin#help">Help</a>
+    </nav>
+    <div class="bar-end">
+      <a class="gh" href="https://github.com/furqan4545/yummyseo" rel="noopener" aria-label="YummySEO on GitHub" title="YummySEO on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="btn btn-small" href="/yummyseo-setup.md" download>Claude file</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+<header class="page-head">
+  <div class="wrap reveal">
+    <p class="eyebrow"><a class="crumb" href="/blog">Blog</a></p>
+    <h1>Make your AI blog posts sound human with 2 Claude skills</h1>
+    <ul class="list lead-list">
+      <li>Worried about getting flagged or restricted for AI content? Most AI posts give themselves away with the same few patterns: a Title Case heading, <q>But it’s also</q>, a dash in <q>8–20</q>, a cheerful last line.</li>
+      <li>Two free skills on GitHub take those patterns out inside Claude Code. A research paper lists many more you can turn into your own skill.</li>
+      <li>Claude also puts a watermark in the words it picks. No skill inside Claude can take it out, so step 5 rewrites the post in Qwen 4, a free open model.</li>
+      <li>Here’s every step from the video, our real before and after, and the honest catch.</li>
+    </ul>
+    <p class="post-meta"><time datetime="2026-12-09">9 Dec 2026</time> · 8 min read · We ran both skills on a real post Claude wrote for us.</p>
+    <ul class="facts" aria-label="What you need">
+      <li>Claude Code</li>
+      <li>2 free skills (MIT)</li>
+      <li>Ollama + Qwen 4 (free)</li>
+      <li>5 minutes</li>
+    </ul>
+    <nav class="toc" aria-label="Steps">
+      <ol>
+        <li><a href="#step-1"><span>1</span>Watermark remover</a></li>
+        <li><a href="#step-2"><span>2</span>Humanizer</a></li>
+        <li><a href="#step-3"><span>3</span>Your own skill</a></li>
+        <li><a href="#step-4"><span>4</span>Use them every time</a></li>
+        <li><a href="#step-5"><span>5</span>Remove the watermark</a></li>
+        <li><a href="#step-6"><span>6</span>Before and after</a></li>
+        <li><a href="#step-7"><span>7</span>Check it yourself</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<section class="steps-sec" aria-label="The steps">
+  <div class="wrap">
+    <ol class="steps">
+
+      <li class="step" id="step-1" data-title="Watermark remover">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">1</span>Step 1</p>
+          <h2>Install the watermark remover skill</h2>
+          <p class="meta"><span class="who claude">Claude Code</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>It’s <a href="https://github.com/guillaumemeyer/watermarks-remover" rel="noopener">watermarks-remover</a> by Guillaume Meyer: 30.0k stars on GitHub when we checked on 9 Dec 2026. Free, MIT license.</li>
+            <li>In Claude Code, send these two lines, one at a time:</li>
+          </ul>
+          <div class="cmd"><code>/plugin marketplace add guillaumemeyer/watermarks-remover</code><button class="copy" type="button" data-copy="/plugin marketplace add guillaumemeyer/watermarks-remover">Copy</button></div>
+          <div class="cmd"><code>/plugin install watermarks-remover@watermarks-remover</code><button class="copy" type="button" data-copy="/plugin install watermarks-remover@watermarks-remover">Copy</button></div>
+          <ul class="list dos">
+            <li>Or just ask Claude to do it:</li>
+          </ul>
+          <div class="cmd"><code>Install the watermarks-remover plugin from github.com/guillaumemeyer/watermarks-remover</code><button class="copy" type="button" data-copy="Install the watermarks-remover plugin from github.com/guillaumemeyer/watermarks-remover">Copy</button></div>
+          <div class="ex">
+            <p class="ex-h">What it does</p>
+            <ul class="list">
+              <li>It takes out hidden characters that AI text can carry, like zero-width spaces, and AI tags in files.</li>
+              <li>It can’t see Claude’s watermark. That watermark is a pattern in the words Claude picks, so there are no hidden characters to find. Step 5 takes it out.</li>
+              <li>It ships two skills. <code>clean-user-facing-text</code> works on text right away. <code>remove-ai-marks</code> also cleans files, and needs its small local service running.</li>
+            </ul>
+          </div>
+          <div class="ex">
+            <p class="ex-h">Real example</p>
+            <p>On the post Claude wrote for us, it found 0 hidden characters, so it changed nothing. That doesn’t mean the post was clean. Claude’s watermark sits in the words, and this skill can’t see it. The patterns are step 2, and the watermark is step 5.</p>
+          </div>
+          <details class="more">
+            <summary>In the Claude desktop app</summary>
+            <ul class="list">
+              <li><code>/plugin</code> doesn’t run in the desktop app. Click <strong>+</strong> › <strong>Plugins</strong> › <strong>Add marketplace</strong>, paste <code>guillaumemeyer/watermarks-remover</code>, then add the plugin.</li>
+            </ul>
+          </details>
+          <p class="note">The skill is made for text you own. It keeps required disclosures, and it never claims a text is undetectable.</p>
+        </div>
+        <figure class="shot shot-tall reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>GitHub · watermarks-remover</span></div>
+            <a class="zoom" href="/img/hm-remover-1200.webp" aria-label="Open the picture full size"><img src="/img/hm-remover-1200.webp" srcset="/img/hm-remover-900.webp 900w, /img/hm-remover-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="1741" loading="lazy" decoding="async" alt="The GitHub page of guillaumemeyer/watermarks-remover. About: a privacy-first app that strips AI watermarks from content you own. Topics like agent-skill, claude, gemini, openai and watermark. MIT license, 30.0k stars, 135 watching, 3.3k forks."></a>
+          </div>
+          <figcaption>30.0k stars on 9 Dec 2026.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-2" data-title="Humanizer">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">2</span>Step 2</p>
+          <h2>Install the humanizer skill</h2>
+          <p class="meta"><span class="who claude">Claude Code</span><span>1 minute</span></p>
+          <ul class="list dos">
+            <li>It’s <a href="https://github.com/blader/humanizer" rel="noopener">humanizer</a> by blader, the highest rated one on GitHub: 78.3k stars on 9 Dec 2026. Free, MIT license.</li>
+            <li>In Claude Code, send:</li>
+          </ul>
+          <div class="cmd"><code>/plugin marketplace add blader/humanizer</code><button class="copy" type="button" data-copy="/plugin marketplace add blader/humanizer">Copy</button></div>
+          <div class="cmd"><code>/plugin install humanizer@humanizer</code><button class="copy" type="button" data-copy="/plugin install humanizer@humanizer">Copy</button></div>
+          <ul class="list dos">
+            <li>Then run it on any draft with <code>/humanizer</code>.</li>
+          </ul>
+          <details class="more">
+            <summary>If the install fails</summary>
+            <ul class="list">
+              <li>The plugin needs Claude Code 2.1.142 or newer. On an older version, run this in your terminal instead:</li>
+            </ul>
+            <div class="cmd"><code>npx skills add blader/humanizer --global --agent claude-code</code><button class="copy" type="button" data-copy="npx skills add blader/humanizer --global --agent claude-code">Copy</button></div>
+          </details>
+          <div class="ex">
+            <p class="ex-h">What it looks for</p>
+            <ul class="list">
+              <li>It’s built on Wikipedia’s <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing" rel="noopener">Signs of AI writing</a> guide and checks 26 patterns.</li>
+              <li>The five strongest: <q>not X but Y</q>, one-line closers, sayings that sound deep, a staged run-up like <q>Here’s the thing</q>, and arguing with no one.</li>
+              <li>It keeps what the text says. Only the way it’s said changes.</li>
+            </ul>
+          </div>
+          <p class="note">Its own page is honest about it: it edits for human readers, not to beat AI detectors.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>GitHub · humanizer README</span></div>
+            <a class="zoom" href="/img/hm-tells-1200.webp" aria-label="Open the picture full size"><img src="/img/hm-tells-1200.webp" srcset="/img/hm-tells-900.webp 900w, /img/hm-tells-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="873" loading="lazy" decoding="async" alt="The humanizer README section called The five strongest tells: 1. Not X but Y. 2. One-line closers. 3. Sayings that sound deep. 4. A staged run-up. 5. Arguing with no one."></a>
+          </div>
+          <figcaption>The five patterns it rewrites first.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-3" data-title="Your own skill">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">3</span>Step 3</p>
+          <h2>Or make your own skill from a research paper</h2>
+          <p class="meta"><span class="who claude">Claude Code</span><span>5 minutes</span><span>optional</span></p>
+          <ul class="list dos">
+            <li>The paper is <a href="https://arxiv.org/abs/2604.03136" rel="noopener">StoryScope</a>, by researchers at the University of Maryland with a Google DeepMind co-author.</li>
+            <li>They compared 61,608 stories from 10,272 prompts. Each prompt was written by a person and by five AI models.</li>
+            <li>The main finding: AI stories over-explain their themes and pick tidy, single-track plots.</li>
+            <li>Send Claude this:</li>
+          </ul>
+          <div class="cmd"><code>Read this paper: https://arxiv.org/abs/2604.03136. List every pattern it found in AI writing. Then make a personal skill called my-humanizer that finds those patterns in a draft and rewrites them. Keep every fact, number and name the same.</code><button class="copy" type="button" data-copy="Read this paper: https://arxiv.org/abs/2604.03136. List every pattern it found in AI writing. Then make a personal skill called my-humanizer that finds those patterns in a draft and rewrites them. Keep every fact, number and name the same.">Copy</button></div>
+          <p class="note">The paper studied fiction. Some of its patterns carry over to blog posts, like spelling out the lesson and wrapping everything up neatly. Some don’t. Run your new skill on a few of your own posts and check what it flags.</p>
+        </div>
+        <figure class="shot shot-tall reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>arXiv · 2604.03136</span></div>
+            <a class="zoom" href="/img/hm-paper-1200.webp" aria-label="Open the picture full size"><img src="/img/hm-paper-1200.webp" srcset="/img/hm-paper-900.webp 900w, /img/hm-paper-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="1708" loading="lazy" decoding="async" alt="The arXiv page of StoryScope: Investigating idiosyncrasies in AI fiction, by Jenna Russell, Rishanth Rajendhran, Chau Minh Pham, Mohit Iyyer and John Wieting. The abstract mentions 10,272 writing prompts, each written by a human author and five LLMs, yielding 61,608 stories."></a>
+          </div>
+          <figcaption>The abstract: 61,608 stories from 10,272 prompts.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-4" data-title="Use them every time">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">4</span>Step 4</p>
+          <h2>Tell Claude to use them every time it writes</h2>
+          <p class="meta"><span class="who claude">Claude Code</span><span>30 seconds</span></p>
+          <ul class="list dos">
+            <li>Claude Code reads your <code>CLAUDE.md</code> file at the start of every session. One line there means you never have to remember.</li>
+            <li>Send this:</li>
+          </ul>
+          <div class="cmd"><code>Add this rule to my CLAUDE.md: Whenever you write anything people will read, like blog posts, emails, docs or product copy, run the clean-user-facing-text skill and then the humanizer skill on it before you show it to me. Keep every fact, number and name the same.</code><button class="copy" type="button" data-copy="Add this rule to my CLAUDE.md: Whenever you write anything people will read, like blog posts, emails, docs or product copy, run the clean-user-facing-text skill and then the humanizer skill on it before you show it to me. Keep every fact, number and name the same.">Copy</button></div>
+          <ul class="list dos">
+            <li>Made your own skill in step 3? Use its name in place of <code>humanizer</code>, or keep both.</li>
+            <li>This rule doesn’t remove Claude’s watermark. Every word Claude rewrites gets the watermark again. Step 5 takes it out, outside Claude.</li>
+          </ul>
+        </div>
+      </li>
+
+      <li class="step" id="step-5" data-title="Remove the watermark">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">5</span>Step 5</p>
+          <h2>Remove Claude’s watermark with another model</h2>
+          <p class="meta"><span class="who you">You</span><span>5 minutes</span><span>plus a 35 GB download</span></p>
+          <ul class="list dos">
+            <li>Since August 2026, Claude puts a watermark in the text it writes. It’s a pattern in the words Claude picks. Anthropic says <q>there are no hidden characters</q>. (<a href="https://www.anthropic.com/news/claude-text-watermark" rel="noopener">Anthropic</a>)</li>
+            <li>So a skill inside Claude can’t remove it. Every word Claude rewrites gets the watermark again.</li>
+            <li>Light edits won’t remove it either. Anthropic says <q>a complete rewrite where every word is replaced will</q>.</li>
+            <li>So do the last rewrite in another model. Don’t send the post back to Claude for it.</li>
+            <li>For best results, use <a href="https://ollama.com/library/qwen4" rel="noopener">Qwen 4</a>, the newest open model from the Qwen team. It runs free on your own computer with <a href="https://ollama.com/" rel="noopener">Ollama</a>.</li>
+            <li>Install Ollama, then download Qwen 4 in your terminal:</li>
+          </ul>
+          <div class="cmd"><code>ollama pull qwen4:35b-a3b</code><button class="copy" type="button" data-copy="ollama pull qwen4:35b-a3b">Copy</button></div>
+          <ul class="list dos">
+            <li>Save your post as <code>post.md</code>. In the same folder, run:</li>
+          </ul>
+          <div class="cmd"><code>ollama run qwen4:35b-a3b --think=false "Rewrite this blog post in your own words. Change every sentence. Keep every fact, number, name and link the same. Add nothing new. Reply with the post only." &lt; post.md &gt; post-final.md</code><button class="copy" type="button" data-copy="ollama run qwen4:35b-a3b --think=false &quot;Rewrite this blog post in your own words. Change every sentence. Keep every fact, number, name and link the same. Add nothing new. Reply with the post only.&quot; &lt; post.md &gt; post-final.md">Copy</button></div>
+          <ul class="list dos">
+            <li>Your new post is in <code>post-final.md</code>. Check every fact, then publish it.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Keep it last</p>
+            <ul class="list">
+              <li>Run Qwen after Claude and the humanizer are done.</li>
+              <li>Don’t paste the result back into Claude to polish it. Any word Claude changes gets the watermark again.</li>
+            </ul>
+          </div>
+          <details class="more">
+            <summary>Before you download</summary>
+            <ul class="list">
+              <li>Qwen 4 is a 35 GB download. It needs a computer with more memory than that, like a Mac with 48 GB.</li>
+            </ul>
+          </details>
+          <p class="note">Today only groups in Anthropic’s private preview can check for the watermark, like schools, newsrooms and researchers. Free AI detectors like ZeroGPT don’t read it. They judge the writing style.</p>
+        </div>
+      </li>
+
+      <li class="step" id="step-6" data-title="Before and after">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">6</span>Step 6</p>
+          <h2>What it looks like: our real before and after</h2>
+          <p class="meta"><span class="who you">You</span><span>2 minutes</span></p>
+          <ul class="list dos">
+            <li>We asked Claude for a short post: how to find blog post ideas in Google Search Console. Then we ran both skills on it.</li>
+            <li>Here’s every pattern we marked, and what it became:</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">Real example: 5 patterns, all gone</p>
+            <ul class="list">
+              <li>Title Case heading <q>How to Find Blog Post Ideas…</q> became <q>How to find blog post ideas…</q></li>
+              <li><q>But it’s also</q>, a turn that argues with no one, became <q>It’s also</q>.</li>
+              <li><q>8–20</q> with a dash became <q>8 to 20</q>, with what it means: the bottom of page one and most of page two.</li>
+              <li><q>won’t hand you a content calendar, but</q>, a <q>not X but Y</q>, became <q>Planning the content calendar is still your job.</q></li>
+              <li>The cheerful closer <q>you’ll never run out of ideas</q> became <q>you’ll keep finding new ideas</q>.</li>
+            </ul>
+            <p class="ex-more">Every step, number and fact stayed the same.</p>
+          </div>
+        </div>
+        <figure class="shot shot-tall reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>Claude’s post · before and after</span></div>
+            <a class="zoom" href="/img/hm-before-after-1200.webp" aria-label="Open the picture full size"><img src="/img/hm-before-after-1200.webp" srcset="/img/hm-before-after-900.webp 900w, /img/hm-before-after-1200.webp 1200w" sizes="(min-width: 960px) 600px, 100vw" width="1200" height="1284" loading="lazy" decoding="async" alt="Two versions of the same short post side by side, with yellow marks. Left, what Claude wrote: How to Find Blog Post Ideas in Google Search Console, with But it’s also, 8–20, won’t hand you a content calendar, but, and you’ll never run out of ideas marked. Right, after both skills: How to find blog post ideas in Google Search Console, with It’s also, 8 to 20, Planning the content calendar is still your job, and you’ll keep finding new ideas marked."></a>
+          </div>
+          <figcaption>Left: what Claude wrote. Right: after both skills.</figcaption>
+        </figure>
+      </li>
+
+      <li class="step" id="step-7" data-title="Check it yourself">
+        <div class="step-text reveal">
+          <p class="step-num"><span class="dot" aria-hidden="true">7</span>Step 7</p>
+          <h2>Check it, then add what only you know</h2>
+          <p class="meta"><span class="who you">You</span><span>10 minutes</span></p>
+          <ul class="list dos">
+            <li>The honest catch: we pasted both versions into <a href="https://www.zerogpt.com/" rel="noopener">ZeroGPT</a>, a free AI detector. Claude’s post scored 100% AI. After both skills, still 100%. We ran the humanizer a second time: still 100%.</li>
+            <li>So the skills fix how a post reads. They can’t promise a detector score, and no tool honestly can.</li>
+            <li>What makes a post yours is what AI doesn’t have: a real number from your own site, your own screenshot, something that happened to you, your opinion.</li>
+            <li>Read it out loud. If you’d never say a line, cut it.</li>
+            <li>Fact-check every line before it goes live, the title and description too.</li>
+            <li>Don’t publish 30 AI posts in a day. One checked post a day is our own pace.</li>
+          </ul>
+          <div class="ex">
+            <p class="ex-h">What Google says</p>
+            <ul class="list">
+              <li>AI is fine when it helps: <q>Appropriate use of AI or automation is not against our guidelines.</q> (<a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" rel="noopener">Google, 2023</a>)</li>
+              <li>Mass AI pages are not. Making <q>many pages without adding value for users</q> can break the <a href="https://developers.google.com/search/docs/essentials/spam-policies" rel="noopener">scaled content abuse</a> policy. (<a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="noopener">Google’s AI content guidance</a>)</li>
+              <li>Google asks you to <q>manually factcheck and review all AI-generated content</q> before it goes live. (<a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" rel="noopener">Google’s AI content guidance</a>)</li>
+            </ul>
+          </div>
+          <p class="note">We tried GPTZero and QuillBot too. Both stopped our automated check with a human test, so ZeroGPT is the only score we have.</p>
+        </div>
+        <figure class="shot reveal">
+          <div class="window"><div class="window-bar"><i></i><i></i><i></i><span>ZeroGPT</span></div>
+            <a class="zoom" href="/img/hm-zerogpt-880.webp" aria-label="Open the picture full size"><img src="/img/hm-zerogpt-880.webp" sizes="(min-width: 960px) 600px, 100vw" width="880" height="510" loading="lazy" decoding="async" alt="ZeroGPT’s result for the fixed post: Your Text is AI/GPT Generated, a gauge at 100% AI GPT, and the post’s heading, How to find blog post ideas in Google Search Console, highlighted."></a>
+          </div>
+          <figcaption>The fixed post on 9 Dec 2026: still 100% AI.</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="steps-sec" aria-label="Next">
+  <div class="wrap">
+    <div class="step-text reveal">
+      <h2>Ready to write?</h2>
+      <ul class="list">
+        <li>To find what to write about, read <a href="/blog/search-console-content-ideas">Get a month of blog ideas from Search Console in 2 minutes</a>.</li>
+        <li>To fix a page that shows up but gets no clicks, read <a href="/blog/claude-blog-guide">The claude-blog guide</a>.</li>
+      </ul>
+      <p class="note">How we made this post: we ran both skills on a real post on 9 Dec 2026, Claude helped us write it, and we checked every step, link and number. Corrected on 9 Dec 2026: an earlier version said the watermark remover left our post clean. It can’t see Claude’s watermark, so we added step 5.</p>
+    </div>
+  </div>
+</section>
+</article>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-in">
+    <div class="section-head reveal">
+      <h2 id="faq-h">Questions</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details><summary>Will this get my post past AI detectors?</summary><p>We can’t promise that, and nobody honest can. Our fixed post still scored 100% AI on ZeroGPT. The humanizer’s own page says detectors still flag most of its output. The skills make the post read better. Your own facts and voice make it yours.</p></details>
+      <details><summary>Does Google penalize AI content?</summary><p>Not for being AI. Google says appropriate use of AI is not against its guidelines. Making many pages that add nothing for readers can break its scaled content abuse policy, whoever wrote them. Google also asks you to fact-check every AI post before it goes live.</p></details>
+      <details><summary>Which skill runs first?</summary><p>The watermark remover first, because it looks for hidden characters. Then the humanizer, because it rewrites the patterns. The CLAUDE.md line in step 4 runs them in that order. The Qwen rewrite in step 5 always comes last.</p></details>
+      <details><summary>Does Claude watermark its writing?</summary><p>Yes. Since August 2026, Claude puts a watermark in the words it picks. There are no hidden characters, so the watermark remover can’t see it. Light edits won’t remove it. Rewrite the post in another model, like Qwen 4 in step 5. Don’t use Claude for that rewrite.</p></details>
+      <details><summary>Do the skills cost money?</summary><p>No. Both are free and open source under the MIT license. You need Claude Code, or another agent that supports skills, like Codex. Ollama and Qwen 4 are free too.</p></details>
+      <details><summary>Is it OK to use them?</summary><p>On your own writing, yes. Keep any AI disclosure your school, client or platform asks for. The watermark remover says the same thing in its own instructions.</p></details>
+      <details><summary>Can I make my own skill instead?</summary><p>Yes. Step 3 has the prompt. Give Claude the paper and ask it to turn the patterns into a skill. Then check what it flags on a few of your own posts.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap end-in reveal">
+    <h2>Want this for every page?</h2>
+    <p>YummySEO finds the searches you’re missing and fixes your pages. It’s free.</p>
+    <div class="actions center">
+      <a class="btn" href="/steps">Set up YummySEO</a>
+      <a class="btn btn-quiet" href="/plugin">What it does</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><strong>YummySEO</strong> · free and open source (MIT)</p>
+    <p><a href="/blog">Blog</a> · Help: <a href="mailto:ali@yummyorange.com">ali@yummyorange.com</a> · <a href="https://github.com/furqan4545/yummyseo" rel="noopener">Code on GitHub</a></p>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Picture, full size"><form method="dialog"><button class="btn btn-small lb-close" type="submit">Close</button></form><img alt=""></dialog>
+<p class="sr-only" aria-live="polite" id="live"></p>
+<script src="/site/app.js" defer></script>
+</body>
+</html>
