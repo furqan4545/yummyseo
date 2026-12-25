@@ -84,7 +84,7 @@ services:
   web:
     # Stay on a stable (even-numbered) nginx line. Old stable lines stop being
     # rebuilt and collect unpatched CVEs; Dependabot refreshes the digest.
-    image: nginx:1.30-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3
+    image: nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     ports: ["127.0.0.1:${PORT:-3001}:80"]
     # Written by init from deploy/standalone/nginx.conf in the image. nocopy
     # keeps nginx's own default.conf (root-owned) out of the shared volume.
